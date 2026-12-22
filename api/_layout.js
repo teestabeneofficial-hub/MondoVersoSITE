@@ -10,6 +10,8 @@ import {
 } from './_offerte.js';
 
 export const VERSIONE_ASSET = '20261222d';
+// Stay22: trasforma da solo i link a Booking, Expedia, Hotels.com, Agoda, Trip.com, Vrbo e GetYourGuide in link affiliati
+const STAY22_ID = process.env.STAY22_LMA_ID || '6b2a68383af9d2595591dac6';
 
 const MENU = [
   ['/', 'Home', 'home'],
@@ -57,6 +59,7 @@ ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robo
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/mv.css?v=${VERSIONE_ASSET}">
 ${ld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n')}
+${STAY22_ID ? `<script>(function (s, t, a, y, twenty, two) { s.Stay22 = s.Stay22 || {}; s.Stay22.params = { lmaID: '${STAY22_ID}' }; twenty = t.createElement(a); two = t.getElementsByTagName(a)[0]; twenty.async = 1; twenty.src = y; two.parentNode.insertBefore(twenty, two); })(window, document, 'script', 'https://lma.stay22.com/letmeallez.js');</script>` : ''}
 </head>
 <body class="${esc(bodyClass)}" data-sb="${esc(SUPABASE_URL)}">
 <a class="skip" href="#main">Vai al contenuto</a>
