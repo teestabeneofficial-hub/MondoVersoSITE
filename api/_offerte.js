@@ -2,8 +2,8 @@
  * MondoVERSO: dati e regole comuni a tutte le pagine generate dal server.
  * Le offerte arrivano da Supabase (tabelle "offerte", "citta", "calendario"), scritte dal radar.
  */
-export const SUPABASE_URL = process.env.SUPABASE_URL || 'https://xssiiwontwrddcexfyvs.supabase.co';
-export const SUPABASE_KEY = process.env.SUPABASE_KEY || 'sb_publishable_x4yu2ZdVMscmzgsN7k1f8Q_zfEyDRNg';
+export const SUPABASE_URL = process.env.MV_SUPABASE_URL || 'https://xssiiwontwrddcexfyvs.supabase.co';
+export const SUPABASE_KEY = process.env.MV_SUPABASE_KEY || 'sb_publishable_x4yu2ZdVMscmzgsN7k1f8Q_zfEyDRNg';
 export const SITE = (process.env.SITE_URL || 'https://www.mondoverso.com').replace(/\/$/, '');
 export const WHATSAPP = process.env.WHATSAPP_CHANNEL || 'https://whatsapp.com/channel/0029Vb9e1TUEawdtD6A6ht2u';
 export const INSTAGRAM = process.env.INSTAGRAM_URL || 'https://www.instagram.com/_mondoverso_/';
