@@ -1,240 +1,1465 @@
 {
- "aggiornato": "2026-12-22T13:05:00+01:00",
- "adulti": 2,
- "offerte": [
-  {
-   "fonte": "settimana",
-   "andata": "2027-01-08",
-   "ritorno": "2027-01-10",
-   "meta": {
-    "citta": "Londra",
-    "paese": "Regno Unito",
-    "voli": {
-     "andata": {
-      "a": "STN",
-      "arrivo": "2027-01-08T21:15",
-      "compagnia": "Ryanair",
-      "da": "CIA",
-      "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-01-08&dateIn=&isConnectedFlight=false&isReturn=false&discount=0&promoCode=&originIata=CIA&destinationIata=STN&tpAdults=2&tpTeens=0&tpChildren=0&tpInfants=0&tpStartDate=2027-01-08&tpEndDate=&tpDiscount=0&tpPromoCode=&tpOriginIata=CIA&tpDestinationIata=STN",
-      "livello": "typical",
-      "numero": "FR 2509",
-      "partenza": "2027-01-08T19:35",
-      "prezzoPersona": 28,
-      "sulSitoCompagnia": true,
-      "tipicoMaxPersona": 135,
-      "tipicoMinPersona": 17.5
-     },
-     "cercaInsieme": "https://www.google.com/travel/flights?hl=it&curr=EUR&q=Flights%20to%20Londra%20from%20Roma%20on%202027-01-08%20through%202027-01-10",
-     "ritorno": {
-      "a": "FCO",
-      "arrivo": "2027-01-11T01:20",
-      "compagnia": "Wizz Air",
-      "da": "LTN",
-      "link": "https://www.wizzair.com/it-it/booking/select-flight/LTN/FCO/2027-01-10/null/2/0/0/null",
-      "livello": "typical",
-      "numero": "W4 6006",
-      "partenza": "2027-01-10T21:45",
-      "prezzoPersona": 48,
-      "sulSitoCompagnia": true,
-      "tipicoMaxPersona": 50,
-      "tipicoMinPersona": 25
-     },
-     "totalePersona": 76,
-     "trolleyIncluso": false
+  "aggiornato": "2026-12-22T13:05:00+01:00",
+  "adulti": 2,
+  "offerte": [
+    {
+      "fonte": "settimana",
+      "andata": "2027-01-08",
+      "ritorno": "2027-01-10",
+      "meta": {
+        "citta": "Londra",
+        "paese": "Regno Unito",
+        "voli": {
+          "andata": {
+            "a": "STN",
+            "arrivo": "2027-01-08T21:15",
+            "compagnia": "Ryanair",
+            "da": "CIA",
+            "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-01-08&dateIn=&isConnectedFlight=false&isReturn=false&discount=0&promoCode=&originIata=CIA&destinationIata=STN&tpAdults=2&tpTeens=0&tpChildren=0&tpInfants=0&tpStartDate=2027-01-08&tpEndDate=&tpDiscount=0&tpPromoCode=&tpOriginIata=CIA&tpDestinationIata=STN",
+            "livello": "typical",
+            "numero": "FR 2509",
+            "partenza": "2027-01-08T19:35",
+            "prezzoPersona": 28,
+            "sulSitoCompagnia": true,
+            "tipicoMaxPersona": 135,
+            "tipicoMinPersona": 17.5
+          },
+          "cercaInsieme": "https://www.google.com/travel/flights?hl=it&curr=EUR&q=Flights%20to%20Londra%20from%20Roma%20on%202027-01-08%20through%202027-01-10",
+          "ritorno": {
+            "a": "FCO",
+            "arrivo": "2027-01-11T01:20",
+            "compagnia": "Wizz Air",
+            "da": "LTN",
+            "link": "https://www.wizzair.com/it-it/booking/select-flight/LTN/FCO/2027-01-10/null/2/0/0/null",
+            "livello": "typical",
+            "numero": "W4 6006",
+            "partenza": "2027-01-10T21:45",
+            "prezzoPersona": 48,
+            "sulSitoCompagnia": true,
+            "tipicoMaxPersona": 50,
+            "tipicoMinPersona": 25
+          },
+          "totalePersona": 76,
+          "trolleyIncluso": false
+        },
+        "hotel": {
+          "camera": "Camera Matrimoniale",
+          "camere": 1,
+          "cancellazione": false,
+          "condizioni": "Non rimborsabile, pagamento online; prezzo con lo sconto Genius (accedendo a Booking.com)",
+          "fonte": "Booking.com, prezzo reale per queste date, rilevato il 21/12",
+          "foto": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/187991344.webp?k=374395e9be4d86bf0b8e3073169b2ec7879668a949191b3d1273f561b85ac28d&o=",
+          "link": "https://www.booking.com/hotel/gb/westbury.html?checkin=2027-01-08&checkout=2027-01-10&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR",
+          "nome": "Westbury Hotel",
+          "notti": 2,
+          "prezzoNotte": 67.75,
+          "recensioni": 4441,
+          "rilevato": "2026-12-21",
+          "stima": false,
+          "totalePersona": 67.75,
+          "totaleSoggiorno": 135.5,
+          "voto": 8.3,
+          "zona": "22-24 Collingham Place, Kensington (Earl's Court), metro Gloucester Road a 500 m"
+        },
+        "pacchettoPersona": 143.75,
+        "daVedere": [
+          "British Museum",
+          "Borough Market",
+          "Tower Bridge",
+          "Westminster e Big Ben",
+          "Saldi a Oxford Street"
+        ],
+        "perche": "I saldi di gennaio e i grandi musei gratuiti, con il volo a 76 € a persona e un hotel a Kensington a 68 € a notte la camera, raro per Londra. È l'unica capitale con voli diretti serali in tutte e due le direzioni a meno di 80 €.",
+        "rilevato": "2026-12-21T17:58:00+01:00",
+        "ricontrollo": {
+          "dopo": 143.75,
+          "nota": "Stessi voli: andata Ryanair FR 2509 scesa di 2 € (ora 28 €), ritorno Wizz Air W4 6006 invariato (48 €); camera \"Camera Matrimoniale\" del Westbury Hotel confermata ma salita a 67,75 € a notte (+4,93 €), non rimborsabile, prezzo con sconto Genius. Didascalie: aggiornati i prezzi in \"perché\" (volo 76 €, hotel 68 € a notte) e nella sintesi (76 € di volo); la \"Camera Doppia con Letti Singoli\" costa 66,41 € a notte con cancellazione gratuita fino al 7/1, se preferita.",
+          "prima": 140.82,
+          "quando": "2026-12-21T17:58:00+01:00",
+          "variazione": 2.93
+        }
+      }
     },
-    "hotel": {
-     "camera": "Camera Matrimoniale",
-     "camere": 1,
-     "cancellazione": false,
-     "condizioni": "Non rimborsabile, pagamento online; prezzo con lo sconto Genius (accedendo a Booking.com)",
-     "fonte": "Booking.com, prezzo reale per queste date, rilevato il 21/12",
-     "foto": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/187991344.webp?k=374395e9be4d86bf0b8e3073169b2ec7879668a949191b3d1273f561b85ac28d&o=",
-     "link": "https://www.booking.com/hotel/gb/westbury.html?checkin=2027-01-08&checkout=2027-01-10&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR",
-     "nome": "Westbury Hotel",
-     "notti": 2,
-     "prezzoNotte": 67.75,
-     "recensioni": 4441,
-     "rilevato": "2026-12-21",
-     "stima": false,
-     "totalePersona": 67.75,
-     "totaleSoggiorno": 135.5,
-     "voto": 8.3,
-     "zona": "22-24 Collingham Place, Kensington (Earl's Court), metro Gloucester Road a 500 m"
+    {
+      "fonte": "settimana",
+      "andata": "2027-01-08",
+      "ritorno": "2027-01-10",
+      "meta": {
+        "citta": "Madrid",
+        "paese": "Spagna",
+        "voli": {
+          "andata": {
+            "a": "MAD",
+            "arrivo": "2027-01-09T00:05",
+            "compagnia": "ITA Airways",
+            "da": "FCO",
+            "link": "https://www.google.com/travel/flights/search?tfs=CBwQAhogEgoyMDI3LTAxLTA4KABqBwgBEgNGQ09yBwgBEgNNQURAAUABSAFwAYIBCwj___________8BmAEC&hl=it&curr=EUR&gl=IT",
+            "livello": "typical",
+            "numero": "AZ 64",
+            "partenza": "2027-01-08T21:30",
+            "prezzoPersona": 98.5,
+            "sulSitoCompagnia": false,
+            "tipicoMaxPersona": 90,
+            "tipicoMinPersona": 30
+          },
+          "cercaInsieme": "https://www.google.com/travel/flights?hl=it&curr=EUR&q=Flights%20to%20Madrid%20from%20Roma%20on%202027-01-08%20through%202027-01-10",
+          "ritorno": {
+            "a": "FCO",
+            "arrivo": "2027-01-10T22:10",
+            "compagnia": "Ryanair",
+            "da": "MAD",
+            "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-01-10&dateIn=&isConnectedFlight=false&isReturn=false&discount=0&promoCode=&originIata=MAD&destinationIata=FCO&tpAdults=2&tpTeens=0&tpChildren=0&tpInfants=0&tpStartDate=2027-01-10&tpEndDate=&tpDiscount=0&tpPromoCode=&tpOriginIata=MAD&tpDestinationIata=FCO",
+            "livello": "typical",
+            "numero": "FR 9602",
+            "partenza": "2027-01-10T19:45",
+            "prezzoPersona": 59,
+            "sulSitoCompagnia": true,
+            "tipicoMaxPersona": 80,
+            "tipicoMinPersona": 22.5
+          },
+          "totalePersona": 157.5,
+          "trolleyIncluso": false
+        },
+        "hotel": {
+          "camera": "Camera Matrimoniale Deluxe",
+          "camere": 1,
+          "cancellazione": false,
+          "condizioni": "Non rimborsabile",
+          "fonte": "Booking.com, prezzo reale per queste date, rilevato il 22/12",
+          "foto": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/935552861.webp?k=43e1f0010c3e19f7874743d8f44e9cbef39d180c45388cf8b55b531e925c743a&o=",
+          "link": "https://www.booking.com/hotel/es/hostal-filabres.html?checkin=2027-01-08&checkout=2027-01-10&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR",
+          "nome": "Hostal Filabres",
+          "notti": 2,
+          "prezzoNotte": 55.46,
+          "recensioni": 25,
+          "rilevato": "2026-12-22",
+          "stima": false,
+          "totalePersona": 55.46,
+          "totaleSoggiorno": 110.91,
+          "voto": 8,
+          "zona": "Calle de la Sierra de los Filabres 71, Puente de Vallecas, 4,1 km dal centro; metro Nueva Numancia (linea 1) a 250 m"
+        },
+        "pacchettoPersona": 212.96,
+        "daVedere": [
+          "Palacio Real",
+          "Prado gratis la sera",
+          "El Rastro",
+          "Mercado de San Miguel",
+          "Saldi in Gran Vía"
+        ],
+        "perche": "Le rebajas di gennaio sono appena partite (dal 7 gennaio) e il sabato sera il Prado è gratis dalle 18:00. Il volo non è economico, ma è l'unica altra meta con voli diretti serali sia all'andata sia al ritorno.",
+        "rilevato": "2026-12-22T09:34:00+01:00",
+        "ricontrollo": {
+          "dopo": 212.96,
+          "nota": "Stessi voli: andata ITA AZ 64 invariata (98,50 €), ritorno Ryanair FR 9602 sceso di 3 € (ora 59 €). Hotel cambiato: CasaGoa - 5 habitaciones Madrid Rio non ha più una camera adatta (tutte le doppie hanno il bagno in comune), ora Hostal Filabres, \"Camera Matrimoniale Deluxe\" a 55,46 € a notte (110,91 € in totale), non rimborsabile, 4,1 km dal centro, metro Nueva Numancia a 250 m. Didascalie: cambiati hotel e zona in WhatsApp e Instagram (\"B&B sul parco Madrid Río\" → hostal a Puente de Vallecas), B&B → hostal in daVerificare, e nell'itinerario check-in, metro e taxi (tariffa fissa 33 € da verificare perché l'hostal può essere fuori dalla M-30).",
+          "prima": 212.05,
+          "quando": "2026-12-22T09:34:00+01:00",
+          "variazione": 0.91
+        }
+      }
     },
-    "pacchettoPersona": 143.75,
-    "daVedere": [
-     "British Museum",
-     "Borough Market",
-     "Tower Bridge",
-     "Westminster e Big Ben",
-     "Saldi a Oxford Street"
-    ],
-    "perche": "I saldi di gennaio e i grandi musei gratuiti, con il volo a 76 € a persona e un hotel a Kensington a 68 € a notte la camera, raro per Londra. È l'unica capitale con voli diretti serali in tutte e due le direzioni a meno di 80 €.",
-    "rilevato": "2026-12-21T17:58:00+01:00",
-    "ricontrollo": {
-     "dopo": 143.75,
-     "nota": "Stessi voli: andata Ryanair FR 2509 scesa di 2 € (ora 28 €), ritorno Wizz Air W4 6006 invariato (48 €); camera \"Camera Matrimoniale\" del Westbury Hotel confermata ma salita a 67,75 € a notte (+4,93 €), non rimborsabile, prezzo con sconto Genius. Didascalie: aggiornati i prezzi in \"perché\" (volo 76 €, hotel 68 € a notte) e nella sintesi (76 € di volo); la \"Camera Doppia con Letti Singoli\" costa 66,41 € a notte con cancellazione gratuita fino al 7/1, se preferita.",
-     "prima": 140.82,
-     "quando": "2026-12-21T17:58:00+01:00",
-     "variazione": 2.93
+    {
+      "fonte": "settimana",
+      "andata": "2027-01-07",
+      "ritorno": "2027-01-10",
+      "meta": {
+        "citta": "Lisbona",
+        "paese": "Portogallo",
+        "voli": {
+          "andata": {
+            "a": "LIS",
+            "arrivo": "2027-01-07T21:50",
+            "compagnia": "TAP Air Portugal",
+            "da": "FCO",
+            "link": "https://www.google.com/travel/flights/search?tfs=CBwQAhogEgoyMDI3LTAxLTA3KABqBwgBEgNGQ09yBwgBEgNMSVNAAUABSAFwAYIBCwj___________8BmAEC&hl=it&curr=EUR&gl=IT",
+            "livello": "typical",
+            "numero": "TP 837",
+            "partenza": "2027-01-07T19:35",
+            "prezzoPersona": 104.5,
+            "sulSitoCompagnia": false,
+            "tipicoMaxPersona": 92.5,
+            "tipicoMinPersona": 27.5
+          },
+          "cercaInsieme": "https://www.google.com/travel/flights?hl=it&curr=EUR&q=Flights%20to%20Lisbona%20from%20Roma%20on%202027-01-07%20through%202027-01-10",
+          "ritorno": {
+            "a": "FCO",
+            "arrivo": "2027-01-10T23:59",
+            "compagnia": "Ryanair",
+            "da": "LIS",
+            "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-01-10&dateIn=&isConnectedFlight=false&isReturn=false&discount=0&promoCode=&originIata=LIS&destinationIata=FCO&tpAdults=2&tpTeens=0&tpChildren=0&tpInfants=0&tpStartDate=2027-01-10&tpEndDate=&tpDiscount=0&tpPromoCode=&tpOriginIata=LIS&tpDestinationIata=FCO",
+            "livello": "typical",
+            "numero": "FR 9904",
+            "partenza": "2027-01-10T20:00",
+            "prezzoPersona": 120,
+            "sulSitoCompagnia": true,
+            "tipicoMaxPersona": 130,
+            "tipicoMinPersona": 30
+          },
+          "totalePersona": 224.5,
+          "trolleyIncluso": false
+        },
+        "hotel": {
+          "camera": "Suite",
+          "camere": 1,
+          "cancellazione": true,
+          "condizioni": "Cancellazione gratuita prima del 31/12/2026; nessun pagamento prima del 29/12; prezzo con sconto Genius",
+          "fonte": "Booking.com, prezzo reale per queste date, rilevato il 22/12",
+          "foto": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/191325127.webp?k=95b449b70705101707ea9492a59cbf5418091346ca588d456a65e43948c56ab5&o=",
+          "link": "https://www.booking.com/hotel/pt/guest-house-avenida-lisboa.html?checkin=2027-01-07&checkout=2027-01-10&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR",
+          "nome": "Guest House Avenida",
+          "notti": 3,
+          "prezzoNotte": 54.64,
+          "recensioni": 157,
+          "rilevato": "2026-12-22",
+          "stima": false,
+          "totalePersona": 81.96,
+          "totaleSoggiorno": 163.92,
+          "voto": 8.1,
+          "zona": "Rua Rodrigues Sampaio 50, Santo António, 1,1 km dal centro; metro Avenida (linea blu) a 400 m"
+        },
+        "pacchettoPersona": 306.46,
+        "daVedere": [
+          "Mosteiro dos Jerónimos",
+          "Castelo de São Jorge",
+          "Tram 28 e Alfama",
+          "Pastéis de Belém",
+          "Feira da Ladra"
+        ],
+        "perche": "Tre notti nella capitale più mite d'Europa a gennaio, con i saldi, la Feira da Ladra il sabato e i pastéis de nata di Belém. Il venerdì sera non ci sono voli diretti: si parte giovedì, e la suite con bagno privato a 55 € a notte compensa un volo caro.",
+        "rilevato": "2026-12-22T09:34:00+01:00",
+        "ricontrollo": {
+          "dopo": 306.46,
+          "nota": "Stessi voli: andata TAP TP 837 invariata (104,50 €), ritorno Ryanair FR 9904 sceso di 6 € (ora 120 €). Camera cambiata: Suite — le camere matrimoniali della Guest House Avenida hanno il bagno in comune, ora \"Suite\" con bagno privato a 54,64 € a notte (163,92 € per 3 notti, +21,86 € a notte), cancellazione gratuita prima del 31/12. Didascalie: in \"perché\" l'hotel a 33 € → la suite a 55 € a notte; in daVerificare la tariffa ora è cancellabile gratis.",
+          "prima": 279.68,
+          "quando": "2026-12-22T09:34:00+01:00",
+          "variazione": 26.78
+        }
+      }
     }
-   }
-  },
-  {
-   "fonte": "settimana",
-   "andata": "2027-01-08",
-   "ritorno": "2027-01-10",
-   "meta": {
-    "citta": "Madrid",
-    "paese": "Spagna",
-    "voli": {
-     "andata": {
-      "a": "MAD",
-      "arrivo": "2027-01-09T00:05",
-      "compagnia": "ITA Airways",
-      "da": "FCO",
-      "link": "https://www.google.com/travel/flights/search?tfs=CBwQAhogEgoyMDI3LTAxLTA4KABqBwgBEgNGQ09yBwgBEgNNQURAAUABSAFwAYIBCwj___________8BmAEC&hl=it&curr=EUR&gl=IT",
-      "livello": "typical",
-      "numero": "AZ 64",
-      "partenza": "2027-01-08T21:30",
-      "prezzoPersona": 98.5,
-      "sulSitoCompagnia": false,
-      "tipicoMaxPersona": 90,
-      "tipicoMinPersona": 30
-     },
-     "cercaInsieme": "https://www.google.com/travel/flights?hl=it&curr=EUR&q=Flights%20to%20Madrid%20from%20Roma%20on%202027-01-08%20through%202027-01-10",
-     "ritorno": {
-      "a": "FCO",
-      "arrivo": "2027-01-10T22:10",
-      "compagnia": "Ryanair",
-      "da": "MAD",
-      "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-01-10&dateIn=&isConnectedFlight=false&isReturn=false&discount=0&promoCode=&originIata=MAD&destinationIata=FCO&tpAdults=2&tpTeens=0&tpChildren=0&tpInfants=0&tpStartDate=2027-01-10&tpEndDate=&tpDiscount=0&tpPromoCode=&tpOriginIata=MAD&tpDestinationIata=FCO",
-      "livello": "typical",
-      "numero": "FR 9602",
-      "partenza": "2027-01-10T19:45",
-      "prezzoPersona": 59,
-      "sulSitoCompagnia": true,
-      "tipicoMaxPersona": 80,
-      "tipicoMinPersona": 22.5
-     },
-     "totalePersona": 157.5,
-     "trolleyIncluso": false
+  ],
+  "citta": {
+    "barcellona": {
+      "citta": "Barcellona",
+      "paese": "Spagna",
+      "esperienze": [
+        {
+          "descrizione": "Vicoli medievali, piazze nascoste e storie della città con una guida italiana: si paga quello che si vuole.",
+          "durata": "circa 2 ore",
+          "link": "https://www.civitatis.com/it/barcellona/free-tour-barcellona/",
+          "prezzoDa": 0,
+          "recensioni": 9843,
+          "sito": "Civitatis",
+          "tipo": "tour",
+          "titolo": "Free tour del Barrio Gotico in italiano",
+          "voto": 4.7
+        },
+        {
+          "descrizione": "Il capolavoro di Gaudí dentro e fuori, con ingresso prioritario e una guida esperta (in inglese).",
+          "durata": "1,5 - 3,5 ore",
+          "link": "https://www.getyourguide.com/it-it/barcellona-l45/barcellona-tour-guidato-della-sagrada-familia-senza-salti-di-linea-t137471/",
+          "prezzoDa": 59,
+          "recensioni": 1053,
+          "sito": "GetYourGuide",
+          "tipo": "museo",
+          "titolo": "Sagrada Familia salta-fila con guida",
+          "voto": 4.6
+        },
+        {
+          "descrizione": "Giro serale nel Quartiere Gotico, tapas con un drink e poi uno spettacolo di flamenco dal vivo.",
+          "durata": "3 - 3,5 ore",
+          "link": "https://www.getyourguide.com/it-it/barcellona-l45/barcellona-tour-delle-tapas-e-spettacolo-di-flamenco-t61366/",
+          "prezzoDa": 55,
+          "recensioni": 241,
+          "sito": "GetYourGuide",
+          "tipo": "cibo",
+          "titolo": "Tapas e flamenco dal vivo",
+          "voto": 4.7
+        },
+        {
+          "descrizione": "La montagna sacra della Catalogna e il suo santuario, con viste spettacolari sulle guglie di roccia.",
+          "durata": "5 ore e 30 min - 7 ore",
+          "link": "https://www.civitatis.com/it/barcellona/escursione-montserrat/",
+          "prezzoDa": 59,
+          "recensioni": 1643,
+          "sito": "Civitatis",
+          "tipo": "gita",
+          "titolo": "Montserrat in treno a cremagliera",
+          "voto": 4.5
+        },
+        {
+          "descrizione": "Visita serale di Casa Batlló illuminata per le feste, con audioguida, giochi di luce e un calice di cava.",
+          "durata": "1 ora",
+          "link": "https://www.getyourguide.com/it-it/barcellona-l45/barcellona-esperienza-con-l-audioguida-della-storia-delle-vacanze-di-casa-batllo-t435109/",
+          "prezzoDa": 45,
+          "recensioni": 557,
+          "sito": "GetYourGuide",
+          "tipo": "sera",
+          "titolo": "Casa Batlló 'Una notte d'inverno'",
+          "voto": 4.5
+        }
+      ],
+      "guida": {
+        "aeroporto": [
+          {
+            "aeroporto": "BCN - Barcellona El Prat",
+            "come": "Aerobús diretto fino a Plaça Catalunya, 24 ore su 24.",
+            "nota": "Biglietto online, alle macchinette delle fermate con carta o dall'autista in contanti (resto fino a 20 €). In alternativa metro L9 Sud con il biglietto aeroporto da 5,90 €.",
+            "prezzo": "7,45 € sola andata, 12,85 € andata e ritorno (tariffe da marzo 2025)"
+          }
+        ],
+        "attenzione": [
+          "Barcellona è famosa per i borseggiatori: attenzione sulla Rambla, in metro e in spiaggia.",
+          "I ristoranti sulla Rambla con le foto dei piatti costano molto e valgono poco: spostati nelle vie laterali.",
+          "Evita il gioco delle tre campanelle per strada: è una truffa.",
+          "La T-casual non vale per la metro dell'aeroporto: serve il biglietto apposito o l'Aerobús."
+        ],
+        "cibo": [
+          "Pa amb tomàquet e patatas bravas nei bar di tapas di El Born.",
+          "Paella o arròs negre nei ristoranti della Barceloneta, a pranzo.",
+          "Un giro al mercato della Boqueria per frutta, jamón e succhi.",
+          "Crema catalana a fine pasto.",
+          "Vermut della domenica a mezzogiorno, come i barcellonesi."
+        ],
+        "documenti": "Basta la carta d'identità valida per l'espatrio (anche elettronica) oppure il passaporto, non scaduti. Niente visto. Controlla eventuali avvisi su viaggiaresicuri.it prima di partire.",
+        "fonti": [
+          "https://aerobusbarcelona.es/en/guia-de-viaje/find-out-about-the-new-aerobus-fares/",
+          "https://www.tmb.cat/en/barcelona-fares-metro-bus/single-and-integrated/choose-ticket"
+        ],
+        "parole": [
+          "Bon dia (bon dìa) - Buongiorno, in catalano",
+          "Gràcies (gràssies) - Grazie",
+          "Si us plau (si us plàu) - Per favore",
+          "Adéu (adèu) - Arrivederci"
+        ],
+        "prese": "Prese tipo F (Schuko): entrano le spine piatte a 2 poli e le Schuko. Per la spina italiana a 3 poli in linea serve un adattatore.",
+        "quartieri": [
+          "Barri Gòtic ed El Born: nel cuore della città, tutto a piedi, vivaci fino a tardi.",
+          "Eixample: elegante e tranquillo, vicino a Casa Batlló e alla Sagrada Familia.",
+          "Gràcia: atmosfera di paese, piazzette e locali, ben collegata in metro.",
+          "Poble Sec: più economico, ottimo per le tapas, ai piedi del Montjuïc."
+        ],
+        "soldi": "Euro. Carte accettate quasi ovunque. La mancia non è obbligatoria: si arrotonda o si lascia il 5-10% se il servizio è piaciuto.",
+        "telefono": "Paese UE: il roaming costa come in Italia, con le soglie del tuo piano. Controlla solo i limiti di traffico dati all'estero.",
+        "trasporti": "Metro e bus sono comodi e frequenti. Per un weekend conviene la T-casual: 10 viaggi a 13 €, ma non vale per le stazioni della metro dell'aeroporto. Biglietto singolo 2,90 €."
+      }
     },
-    "hotel": {
-     "camera": "Camera Matrimoniale Deluxe",
-     "camere": 1,
-     "cancellazione": false,
-     "condizioni": "Non rimborsabile",
-     "fonte": "Booking.com, prezzo reale per queste date, rilevato il 22/12",
-     "foto": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/935552861.webp?k=43e1f0010c3e19f7874743d8f44e9cbef39d180c45388cf8b55b531e925c743a&o=",
-     "link": "https://www.booking.com/hotel/es/hostal-filabres.html?checkin=2027-01-08&checkout=2027-01-10&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR",
-     "nome": "Hostal Filabres",
-     "notti": 2,
-     "prezzoNotte": 55.46,
-     "recensioni": 25,
-     "rilevato": "2026-12-22",
-     "stima": false,
-     "totalePersona": 55.46,
-     "totaleSoggiorno": 110.91,
-     "voto": 8,
-     "zona": "Calle de la Sierra de los Filabres 71, Puente de Vallecas, 4,1 km dal centro; metro Nueva Numancia (linea 1) a 250 m"
+    "bucarest": {
+      "citta": "Bucarest",
+      "paese": "Romania",
+      "esperienze": [
+        {
+          "descrizione": "Dal centro storico ai grandi viali: la piccola Parigi dell'Est raccontata da una guida locale.",
+          "durata": "2 ore e 45 min",
+          "link": "https://www.civitatis.com/it/bucarest/free-tour-bucarest/",
+          "prezzoDa": 0,
+          "recensioni": 11836,
+          "sito": "Civitatis",
+          "tipo": "tour",
+          "titolo": "Free tour di Bucarest",
+          "voto": 4.65
+        },
+        {
+          "descrizione": "Dentro uno degli edifici più grandi del mondo, tra saloni di marmo e lampadari giganti.",
+          "durata": "1 ora - 2 ore e 30 min",
+          "link": "https://www.civitatis.com/it/bucarest/visita-guidata-parlamento-bucarest/",
+          "prezzoDa": 37,
+          "recensioni": 958,
+          "sito": "Civitatis",
+          "tipo": "museo",
+          "titolo": "Visita guidata del Palazzo del Parlamento",
+          "voto": 3.8
+        },
+        {
+          "descrizione": "Mici alla griglia, formaggi, ciambelle e un bicchierino di țuică in giro per i mercati con una guida locale.",
+          "durata": "5 ore",
+          "link": "https://www.getyourguide.com/bucharest-l111/bohemian-bucharest-markets-mahallas-small-group-tour-t72676/",
+          "prezzoDa": 85,
+          "recensioni": 442,
+          "sito": "GetYourGuide",
+          "tipo": "cibo",
+          "titolo": "Tour del cibo tra mercati e quartieri",
+          "voto": 4.8
+        },
+        {
+          "descrizione": "Una giornata in Transilvania tra il castello delle leggende e la fiabesca residenza dei re di Romania.",
+          "durata": "12 - 14 ore",
+          "link": "https://www.civitatis.com/it/bucarest/escursione-castello-dracula/",
+          "prezzoDa": 54,
+          "recensioni": 2990,
+          "sito": "Civitatis",
+          "tipo": "gita",
+          "titolo": "Castello di Dracula (Bran) e Castello Peleș",
+          "voto": 3.6
+        },
+        {
+          "descrizione": "Piscine calde, palme e saune nel grande centro benessere vicino alla città, con trasferimento incluso.",
+          "durata": "6 ore - 12 ore e 30 min",
+          "link": "https://www.civitatis.com/it/bucarest/escursione-centro-benessere-therme/",
+          "prezzoDa": 49,
+          "recensioni": 163,
+          "sito": "Civitatis",
+          "tipo": "sera",
+          "titolo": "Terme Therme con trasporto",
+          "voto": 4.4
+        },
+        {
+          "descrizione": "Bucarest al calar della sera tra storie di fantasmi, vampiri e segreti del centro storico.",
+          "durata": "2 ore",
+          "link": "https://www.civitatis.com/it/bucarest/tour-misteri-leggende/",
+          "prezzoDa": 26,
+          "recensioni": 200,
+          "sito": "Civitatis",
+          "tipo": "sera",
+          "titolo": "Tour dei misteri e delle leggende",
+          "voto": 4.4
+        }
+      ],
+      "guida": {
+        "aeroporto": [
+          {
+            "aeroporto": "OTP - Bucarest Henri Coandă (Otopeni)",
+            "come": "Bus espresso 100 fino al centro, 24 ore su 24: di giorno ogni 15 minuti, di notte ogni 30.",
+            "nota": "Paghi con carta contactless al validatore a bordo, con l'app 24Pay o con la tessera STB (cassa e macchinetta davanti agli Arrivi).",
+            "prezzo": "3 lei a persona (corsa da 90 minuti)"
+          }
+        ],
+        "attenzione": [
+          "Diffida di finti poliziotti in borghese che chiedono di vedere documenti o portafoglio.",
+          "Taxi solo con tassametro o via app: fuori dall'aeroporto e nei luoghi turistici chiedono cifre molto più alte.",
+          "Non accettare inviti in locali notturni da sconosciuti incontrati per strada.",
+          "Al POS e al bancomat scegli di pagare in lei, non in euro: il cambio proposto è peggiore."
+        ],
+        "cibo": [
+          "Mici, le salsicce senza budello con senape, nelle birrerie come Caru' cu Bere e al mercato Obor.",
+          "Sarmale, involtini di cavolo e carne con polenta e panna acida, nei ristoranti tradizionali.",
+          "Ciorbă de burtă o di fagioli servita nella pagnotta.",
+          "Papanași, ciambelle calde con panna acida e marmellata."
+        ],
+        "documenti": "Carta d'identità elettronica (CIE) o passaporto in corso di validità. Niente visto. Per i minori con doppia cittadinanza che viaggiano con un solo genitore può servire il consenso dell'altro: verifica prima.",
+        "fonti": [
+          "https://www.viaggiaresicuri.it/schede_paese/pdf/ROU.pdf",
+          "https://bucharestairports.ro/en/access/bus",
+          "https://tpbi.ro/en/tickets-and-integrated-subscriptions"
+        ],
+        "parole": [
+          "Bună ziua (bù-nă zì-ua) - Buongiorno",
+          "Mulțumesc (mul-tsu-mésc) - Grazie",
+          "Vă rog (vă rog) - Per favore",
+          "Noroc (no-ròc) - Salute (nel brindisi)"
+        ],
+        "prese": "Prese tipo F (Schuko): entrano le spine piatte a 2 poli e le Schuko. Per la spina italiana a 3 poli in linea serve un adattatore.",
+        "quartieri": [
+          "Centro storico (Lipscani): vicoli, locali e ristoranti a due passi da tutto.",
+          "Piața Romană e Calea Victoriei: il centro elegante dei palazzi Belle Époque, ben servito dalla metro.",
+          "Piața Unirii: vicino al Parlamento e alla metro, comodo e con prezzi più bassi."
+        ],
+        "soldi": "Leu romeno (RON, plurale lei), non l'euro. Carte accettate quasi ovunque; quando il POS chiede la valuta scegli lei. Al ristorante si lascia circa il 10%.",
+        "telefono": "Paese UE: il roaming costa come in Italia, con le soglie del tuo piano. Controlla solo i limiti di traffico dati all'estero.",
+        "trasporti": "Metro, tram e bus coprono bene la città. Per un weekend conviene il biglietto integrato superficie + metro da 24 ore (18 lei) o 72 ore (49 lei). Una corsa sui mezzi di superficie costa 3 lei."
+      }
     },
-    "pacchettoPersona": 212.96,
-    "daVedere": [
-     "Palacio Real",
-     "Prado gratis la sera",
-     "El Rastro",
-     "Mercado de San Miguel",
-     "Saldi in Gran Vía"
-    ],
-    "perche": "Le rebajas di gennaio sono appena partite (dal 7 gennaio) e il sabato sera il Prado è gratis dalle 18:00. Il volo non è economico, ma è l'unica altra meta con voli diretti serali sia all'andata sia al ritorno.",
-    "rilevato": "2026-12-22T09:34:00+01:00",
-    "ricontrollo": {
-     "dopo": 212.96,
-     "nota": "Stessi voli: andata ITA AZ 64 invariata (98,50 €), ritorno Ryanair FR 9602 sceso di 3 € (ora 59 €). Hotel cambiato: CasaGoa - 5 habitaciones Madrid Rio non ha più una camera adatta (tutte le doppie hanno il bagno in comune), ora Hostal Filabres, \"Camera Matrimoniale Deluxe\" a 55,46 € a notte (110,91 € in totale), non rimborsabile, 4,1 km dal centro, metro Nueva Numancia a 250 m. Didascalie: cambiati hotel e zona in WhatsApp e Instagram (\"B&B sul parco Madrid Río\" → hostal a Puente de Vallecas), B&B → hostal in daVerificare, e nell'itinerario check-in, metro e taxi (tariffa fissa 33 € da verificare perché l'hostal può essere fuori dalla M-30).",
-     "prima": 212.05,
-     "quando": "2026-12-22T09:34:00+01:00",
-     "variazione": 0.91
+    "budapest": {
+      "citta": "Budapest",
+      "paese": "Ungheria",
+      "esperienze": [
+        {
+          "descrizione": "Il primo giro perfetto: Ponte delle Catene, Parlamento e i luoghi simbolo con una guida italiana.",
+          "durata": "2 ore e 15 min - 2 ore e 30 min",
+          "link": "https://www.civitatis.com/it/budapest/free-tour-budapest/",
+          "prezzoDa": 0,
+          "recensioni": 7282,
+          "sito": "Civitatis",
+          "tipo": "tour",
+          "titolo": "Free tour di Budapest in italiano",
+          "voto": 4.7
+        },
+        {
+          "descrizione": "Dentro il palazzo più famoso sul Danubio, tra la scalinata d'oro e la Sacra Corona, con audioguida in italiano.",
+          "durata": "1 ora e 30 min",
+          "link": "https://www.civitatis.com/it/budapest/biglietti-parlamento-budapest/",
+          "prezzoDa": 36.9,
+          "recensioni": 309,
+          "sito": "Civitatis",
+          "tipo": "museo",
+          "titolo": "Parlamento di Budapest con audioguida",
+          "voto": 4
+        },
+        {
+          "descrizione": "Assaggi di cucina ungherese in quattro locali del Distretto 7, con vino, birra e uno shot.",
+          "durata": "2,5 ore",
+          "link": "https://www.getyourguide.com/it-it/budapest-l29/budapest-tour-gastronomico-guidato-con-vino-birra-e-shottini-t519498/",
+          "prezzoDa": 69,
+          "recensioni": 94,
+          "sito": "GetYourGuide",
+          "tipo": "cibo",
+          "titolo": "Street food tour con bevande locali",
+          "voto": 4.8
+        },
+        {
+          "descrizione": "Una giornata sull'Ansa del Danubio tra la grande basilica, la fortezza e il villaggio degli artisti.",
+          "durata": "9 ore e 30 min",
+          "link": "https://www.civitatis.com/it/budapest/escursione-esztergom-visegrad-szentendre/",
+          "prezzoDa": 109,
+          "recensioni": 99,
+          "sito": "Civitatis",
+          "tipo": "gita",
+          "titolo": "Esztergom, Visegrád e Szentendre",
+          "voto": 4
+        },
+        {
+          "descrizione": "Budapest illuminata dall'acqua: Parlamento, Castello e ponti accesi in un'ora che non si dimentica.",
+          "durata": "1 ora",
+          "link": "https://www.civitatis.com/it/budapest/giro-barca-tramonto-budapest/",
+          "prezzoDa": 25,
+          "recensioni": 18307,
+          "sito": "Civitatis",
+          "tipo": "sera",
+          "titolo": "Giro serale in battello sul Danubio",
+          "voto": 4.1
+        },
+        {
+          "descrizione": "Acqua calda all'aperto anche d'inverno, tra il vapore e i palazzi gialli: il rito più amato della città.",
+          "durata": "1 giorno",
+          "link": "https://www.civitatis.com/it/budapest/biglietto-bagni-termali-szechenyi/",
+          "prezzoDa": 46,
+          "recensioni": 10680,
+          "sito": "Civitatis",
+          "tipo": "sera",
+          "titolo": "Ingresso alle terme Széchenyi",
+          "voto": 4.2
+        }
+      ],
+      "guida": {
+        "aeroporto": [
+          {
+            "aeroporto": "BUD - Budapest Liszt Ferenc",
+            "come": "Bus espresso 100E fino al centro (Deák Ferenc tér), 24 ore su 24.",
+            "durata": "circa 40 minuti",
+            "nota": "Biglietto a bordo con carta contactless, nell'app BudapestGO o alle macchinette. Gli abbonamenti turistici non bastano: con quelli serve il supplemento da 1.000 HUF.",
+            "prezzo": "2.500 fiorini (HUF) a persona"
+          }
+        ],
+        "attenzione": [
+          "Non cambiare soldi per strada e diffida dei cambi con 'commissione zero' in zona turistica: preleva fiorini al bancomat di una banca.",
+          "Al POS e al bancomat scegli sempre di pagare in fiorini, non in euro: il cambio proposto è peggiore.",
+          "Taxi solo ufficiali (gialli) o via app: niente auto che ti avvicinano all'uscita.",
+          "Se qualcuno ti invita in un locale dopo averti conosciuto per strada, rifiuta: è una truffa nota con conti altissimi."
+        ],
+        "cibo": [
+          "Gulyás, la zuppa di manzo e paprika, nei ristoranti tradizionali.",
+          "Lángos, pane fritto con panna acida e formaggio, al primo piano del Mercato Centrale.",
+          "Kürtőskalács, il dolce a camino caldo, nei chioschi e ai mercatini di Natale.",
+          "Torta Dobos e strudel nelle caffetterie storiche.",
+          "Un bicchiere di Tokaji, il vino dolce ungherese."
+        ],
+        "documenti": "Basta la carta d'identità valida per l'espatrio (anche elettronica) oppure il passaporto, non scaduti. Niente visto.",
+        "fonti": [
+          "https://bkk.hu/en/travel-information/airport-express/",
+          "https://bkk.hu/en/tickets-and-passes/prices/travelcards-valid-for-one-or-more-days/"
+        ],
+        "parole": [
+          "Szia (sìa) - Ciao",
+          "Köszönöm (kö-sö-nöm) - Grazie",
+          "Kérem (ché-rem) - Per favore",
+          "Egészségedre (è-ghés-sce-ghed-re) - Salute (nel brindisi)"
+        ],
+        "prese": "Prese tipo F (Schuko): entrano le spine piatte a 2 poli e le Schuko. Per la spina italiana a 3 poli in linea serve un adattatore.",
+        "quartieri": [
+          "Distretto V (Belváros): il centro sul Danubio, comodo per tutto e per il bus dell'aeroporto.",
+          "Distretto VII (quartiere ebraico): ruin bar, ristoranti e vita notturna.",
+          "Distretto VI (Andrássy e Opera): elegante, ben collegato in metro.",
+          "Buda e il Castello: più tranquillo e romantico, ma in salita."
+        ],
+        "soldi": "Fiorino ungherese (HUF), non l'euro. Carte accettate quasi ovunque: quando il POS chiede la valuta, scegli fiorini. Al ristorante controlla se il servizio (szervízdíj) è già nel conto; se no, si lascia circa il 10%.",
+        "telefono": "Paese UE: il roaming costa come in Italia, con le soglie del tuo piano. Controlla solo i limiti di traffico dati all'estero.",
+        "trasporti": "Metro, tram e bus coprono tutto. Per un weekend conviene il Budapest-travelcard da 72 ore a 5.750 HUF (24 ore: 2.750 HUF). Biglietto singolo 500 HUF, 700 HUF se comprato a bordo."
+      }
+    },
+    "cracovia": {
+      "citta": "Cracovia",
+      "paese": "Polonia",
+      "esperienze": [
+        {
+          "descrizione": "Piazza del Mercato, la Basilica di Santa Maria e le leggende della città reale, con guida in italiano.",
+          "durata": "2 ore e 30 min - 3 ore",
+          "link": "https://www.civitatis.com/it/cracovia/tour-centro-storico/",
+          "prezzoDa": 0,
+          "recensioni": 7984,
+          "sito": "Civitatis",
+          "tipo": "tour",
+          "titolo": "Free tour del centro storico",
+          "voto": 4.8
+        },
+        {
+          "descrizione": "Il cuore dei re di Polonia: la cattedrale e il castello sulla collina, con ingressi inclusi e guida.",
+          "durata": "1 ora e 30 min - 2 ore",
+          "link": "https://www.civitatis.com/it/cracovia/tour-collina-wawel/",
+          "prezzoDa": 25,
+          "recensioni": 522,
+          "sito": "Civitatis",
+          "tipo": "museo",
+          "titolo": "Cattedrale e collina di Wawel",
+          "voto": 4.7
+        },
+        {
+          "descrizione": "Kazimierz tra sinagoghe, cortili e caffè bohémien: la Cracovia più autentica e piena di storie.",
+          "durata": "2 ore e 30 min - 2 ore e 45 min",
+          "link": "https://www.civitatis.com/it/cracovia/tour-quartiere-ebraico/",
+          "prezzoDa": 0,
+          "recensioni": 5848,
+          "sito": "Civitatis",
+          "tipo": "tour",
+          "titolo": "Free tour del quartiere ebraico",
+          "voto": 4.75
+        },
+        {
+          "descrizione": "Pierogi, zuppe e specialità polacche assaggiate in giro per il centro con una guida in italiano.",
+          "durata": "1 ora e 30 min",
+          "link": "https://www.civitatis.com/it/cracovia/tour-gastronomico-cracovia/",
+          "prezzoDa": 39,
+          "recensioni": 5,
+          "sito": "Civitatis",
+          "tipo": "cibo",
+          "titolo": "Tour gastronomico di Cracovia",
+          "voto": 4.6
+        },
+        {
+          "descrizione": "Scendere sotto terra tra cappelle e laghi scolpiti nel sale: una meraviglia patrimonio UNESCO.",
+          "durata": "4 ore e 30 min - 5 ore",
+          "link": "https://www.civitatis.com/it/cracovia/tour-miniera-sale-wieliczka/",
+          "prezzoDa": 63.08,
+          "recensioni": 12731,
+          "sito": "Civitatis",
+          "tipo": "gita",
+          "titolo": "Miniera di sale di Wieliczka",
+          "voto": 4.1
+        },
+        {
+          "descrizione": "Una sera di musica di Chopin dal vivo nel cuore della città vecchia: il modo perfetto per chiudere la giornata.",
+          "durata": "50 min",
+          "link": "https://www.civitatis.com/it/cracovia/concerto-pianoforte-musica-chopin/",
+          "prezzoDa": 22,
+          "recensioni": 373,
+          "sito": "Civitatis",
+          "tipo": "sera",
+          "titolo": "Concerto di pianoforte di Chopin",
+          "voto": 4.6
+        }
+      ],
+      "guida": {
+        "aeroporto": [
+          {
+            "aeroporto": "KRK - Cracovia Giovanni Paolo II (Balice)",
+            "come": "Treno Koleje Małopolskie (linea SKA1) dall'aeroporto alla stazione centrale Kraków Główny.",
+            "nota": "Biglietto alla macchinetta sul treno (contanti o carta), dal capotreno, nelle app KOLEO o Jakdojade o sul sito di Koleje Małopolskie.",
+            "prezzo": "20 PLN a persona"
+          }
+        ],
+        "attenzione": [
+          "Non entrare nei locali notturni su invito di sconosciuti per strada: sono segnalati raggiri e conti gonfiati.",
+          "Taxi solo ufficiali o prenotati via app, niente auto abusive.",
+          "Al POS e al bancomat scegli sempre di pagare in złoty, non in euro: il cambio proposto è peggiore.",
+          "Occhio ai borseggi in stazione, in aeroporto e nei luoghi più affollati."
+        ],
+        "cibo": [
+          "Pierogi, i ravioli polacchi, nei bar mleczny (latterie) e nelle trattorie del centro.",
+          "Zapiekanka, la baguette gratinata, ai chioschi di Plac Nowy a Kazimierz.",
+          "Obwarzanek, il ciambellone di pane venduto dai carretti per strada.",
+          "Żurek, la zuppa acida servita nella pagnotta.",
+          "Oscypek, il formaggio affumicato di montagna, ai mercatini e alla Piazza del Mercato."
+        ],
+        "documenti": "Carta d'identità elettronica (CIE) o passaporto in corso di validità; vale anche il documento provvisorio cartaceo valido per l'espatrio rilasciato dal Comune. Niente visto.",
+        "fonti": [
+          "https://www.viaggiaresicuri.it/schede_paese/pdf/POL.pdf",
+          "https://krakowairport.pl/en/train-en",
+          "https://ztp.krakow.pl/en/kmk-public-transport/kmk-ticket-guide",
+          "https://ztp.krakow.pl/wszystkie-aktualnosci/kmk/taryfa-biletowa-od-2-marca-wszystkie-dostepne-bilety.html"
+        ],
+        "parole": [
+          "Dzień dobry (gin dò-bri) - Buongiorno",
+          "Dziękuję (gen-cù-ie) - Grazie",
+          "Proszę (pró-sce) - Per favore / Prego",
+          "Na zdrowie (na zdrò-vie) - Salute (nel brindisi)"
+        ],
+        "prese": "Prese tipo E (con lo spinotto di terra sporgente): entrano le spine piatte a 2 poli; per le spine italiane a 3 poli in linea serve un adattatore.",
+        "quartieri": [
+          "Stare Miasto (città vecchia): tutto a piedi, intorno alla Piazza del Mercato.",
+          "Kazimierz: il quartiere ebraico, pieno di locali, ristoranti e atmosfera.",
+          "Zona della stazione Kraków Główny: comoda per il treno dell'aeroporto e a due passi dal centro.",
+          "Podgórze: oltre il fiume, più tranquillo e con prezzi più bassi."
+        ],
+        "soldi": "Złoty polacco (PLN), non l'euro. Carte e contactless accettati quasi ovunque; quando il POS chiede la valuta scegli złoty. Al ristorante si lascia circa il 10% se il servizio è stato buono.",
+        "telefono": "Paese UE: il roaming costa come in Italia, con le soglie del tuo piano. Controlla solo i limiti di traffico dati all'estero.",
+        "trasporti": "Il centro storico si gira a piedi; tram e bus per Kazimierz e Podgórze. Per un weekend conviene il biglietto 24 ore (20 PLN, zona I) o il 72 ore (55 PLN). Corsa da 60 minuti 8 PLN. I biglietti cartacei vanno convalidati appena saliti."
+      }
+    },
+    "lisbona": {
+      "citta": "Lisbona",
+      "paese": "Portogallo",
+      "esperienze": [
+        {
+          "descrizione": "Da Restauradores a Praça do Comércio: storia, aneddoti e scorci del centro con una guida italiana.",
+          "durata": "2 ore e 30 min - 3 ore",
+          "link": "https://www.civitatis.com/it/lisbona/free-tour-lisbona/",
+          "prezzoDa": 0,
+          "recensioni": 105557,
+          "sito": "Civitatis",
+          "tipo": "tour",
+          "titolo": "Free tour di Lisbona in italiano",
+          "voto": 4.9
+        },
+        {
+          "descrizione": "Tour guidato di Belém con ingresso prioritario al Monastero dos Jerónimos e i famosi pastéis de Belém.",
+          "durata": "3 ore",
+          "link": "https://www.getyourguide.com/it-it/lisbona-l42/lisbona-tour-a-piedi-di-belem-e-biglietto-per-il-monastero-di-jeronimos-t613549/",
+          "prezzoDa": 53,
+          "recensioni": 668,
+          "sito": "GetYourGuide",
+          "tipo": "museo",
+          "titolo": "Belém a piedi e Monastero dos Jerónimos",
+          "voto": 4.7
+        },
+        {
+          "descrizione": "Petiscos, formaggi, vini portoghesi e un bicchierino di ginjinha nelle tasche più autentiche della città.",
+          "durata": "3 ore",
+          "link": "https://www.getyourguide.com/it-it/lisbona-l42/passeggiata-enogastronomica-a-lisbona-t603/",
+          "prezzoDa": 66,
+          "recensioni": 5297,
+          "sito": "GetYourGuide",
+          "tipo": "cibo",
+          "titolo": "Tour enogastronomico in piccolo gruppo",
+          "voto": 4.9
+        },
+        {
+          "descrizione": "Il palazzo da fiaba di Sintra, la scogliera più a ovest d'Europa e il lungomare di Cascais in una giornata.",
+          "durata": "7 ore",
+          "link": "https://www.getyourguide.com/it-it/lisbona-l42/magica-escursione-di-un-giorno-palazzo-pena-sintra-caboda-roca-e-cascais-t713293/",
+          "prezzoDa": 125,
+          "recensioni": 387,
+          "sito": "GetYourGuide",
+          "tipo": "gita",
+          "titolo": "Sintra, Palácio da Pena, Cabo da Roca e Cascais",
+          "voto": 5
+        },
+        {
+          "descrizione": "Due ore in barca a vela con un calice di spumante mentre il sole cala dietro il Ponte 25 de Abril.",
+          "durata": "2 ore",
+          "link": "https://www.getyourguide.com/it-it/lisbona-l42/lisbona-tour-in-barca-a-vela-al-tramonto-di-2-ore-t48358/",
+          "prezzoDa": 60,
+          "recensioni": 172,
+          "sito": "GetYourGuide",
+          "tipo": "sera",
+          "titolo": "Barca a vela al tramonto sul Tago",
+          "voto": 4.9
+        },
+        {
+          "descrizione": "Una serata tra i vicoli con caldo verde, chouriço alla griglia, vino e la voce struggente del fado.",
+          "durata": "3 ore",
+          "link": "https://www.getyourguide.com/it-it/lisbona-l42/fado-tour-musicale-a-piedi-cibo-e-spettacolo-dal-vivo-t48172/",
+          "prezzoDa": 85,
+          "recensioni": 134,
+          "sito": "GetYourGuide",
+          "tipo": "sera",
+          "titolo": "Fado dal vivo con cena tipica",
+          "voto": 5
+        }
+      ],
+      "guida": {
+        "aeroporto": [
+          {
+            "aeroporto": "LIS - Lisbona Humberto Delgado",
+            "come": "Metro linea rossa dalla stazione Aeroporto; per Baixa-Chiado e Rossio si cambia ad Alameda. In alternativa taxi.",
+            "durata": "Circa 25-35 minuti per Rossio e Baixa-Chiado",
+            "nota": "Tessera alle macchinette in stazione, oppure passa la carta contactless o il telefono al tornello.",
+            "prezzo": "1,90 € a corsa (tariffa 2026) più 0,50 € per la tessera Navegante; taxi per il centro circa 10-15 €"
+          }
+        ],
+        "attenzione": [
+          "Borseggi frequenti su tram 28 e 15, in metro e a Baixa, Alfama, Belém e Bairro Alto: zaino davanti e telefono al sicuro.",
+          "In Baixa e Bairro Alto c'è chi offre per strada droga finta: ignora e tira dritto.",
+          "Il tram 28 è sempre pieno: sali al capolinea Martim Moniz o al mattino presto.",
+          "Marciapiedi in pietra liscia, scivolosi con la pioggia: scarpe con buona suola."
+        ],
+        "cibo": [
+          "Pastéis de nata, i più famosi alla Antiga Confeitaria de Belém.",
+          "Bacalhau in tutte le versioni, ad esempio à Brás, nelle tasche tradizionali.",
+          "Bifana, il panino con maiale marinato, nei bar e chioschi del centro.",
+          "Sardine e polpo alla griglia nelle trattorie di Alfama e Mouraria.",
+          "Ginjinha, il liquore di amarene, al bancone di A Ginjinha a Rossio."
+        ],
+        "documenti": "Basta la carta d'identità valida per l'espatrio (meglio la CIE) oppure il passaporto in corso di validità: il Portogallo è nell'UE e in Schengen, niente visto.",
+        "fonti": [
+          "https://www.viaggiaresicuri.it/schede_paese/pdf/PRT.pdf",
+          "https://www.aeroportolisboa.pt/pt/lis/acesso-e-estacionamento/chegar-e-sair-do-aeroporto/transportes-publicos",
+          "https://www.metrolisboa.pt/en/lisboa-by-metro-from-airport/",
+          "https://www.metrolisboa.pt/en/wp-content/uploads/sites/3/2025/12/Tarifas_site_2026_UK-1.pdf"
+        ],
+        "parole": [
+          "Olá (o-LA) - Ciao",
+          "Obrigado / Obrigada (o-bri-GA-du / o-bri-GA-da) - Grazie, detto da un uomo / da una donna",
+          "Por favor (pur fa-VOR) - Per favore",
+          "A conta, por favor (a CON-ta pur fa-VOR) - Il conto, per favore"
+        ],
+        "prese": "Prese di tipo F, come le Schuko: le spine italiane piccole a due poli entrano senza adattatore, quelle a tre poli in fila no.",
+        "quartieri": [
+          "Baixa e Chiado: centralissimi, pianeggianti e ben collegati, comodi per tutto.",
+          "Alfama: vicoli, fado e panorami, ma salite ripide con la valigia.",
+          "Bairro Alto e Príncipe Real: vita notturna e locali; il Bairro Alto è rumoroso la sera.",
+          "Avenida da Liberdade e Marquês de Pombal: hotel più comodi e tranquilli, in metro diretta dall'aeroporto."
+        ],
+        "soldi": "Euro. Carte accettate quasi ovunque, ma qualche contante serve per chioschi e piccole tasche. La mancia non è obbligatoria: si arrotonda se il servizio è piaciuto. Pane, olive e burro portati al tavolo si pagano solo se li mangi.",
+        "telefono": "Portogallo nell'UE: roaming come in Italia, alle condizioni della tua offerta.",
+        "trasporti": "Metro, tram, bus e funicolari Carris con la tessera Navegante: corsa singola 1,90 €; per un weekend conviene caricare il borsellino (zapping) o il pass 24 ore Carris/Metro a 7,25 € (tariffe 2026)."
+      }
+    },
+    "londra": {
+      "citta": "Londra",
+      "paese": "Regno Unito",
+      "esperienze": [
+        {
+          "descrizione": "Westminster, Big Ben e Buckingham Palace in un colpo solo, con una guida in italiano.",
+          "durata": "2 ore e 15 min",
+          "link": "https://www.civitatis.com/it/londra/free-tour-londra/",
+          "prezzoDa": 0,
+          "recensioni": 377,
+          "sito": "Civitatis",
+          "tipo": "tour",
+          "titolo": "Free tour di Londra",
+          "voto": 4.55
+        },
+        {
+          "descrizione": "I gioielli della Corona, i corvi e mille anni di storia nella fortezza più famosa d'Inghilterra.",
+          "durata": null,
+          "link": "https://www.civitatis.com/it/londra/biglietto-torre-londra/",
+          "prezzoDa": 44.1,
+          "recensioni": 2296,
+          "sito": "Civitatis",
+          "tipo": "museo",
+          "titolo": "Biglietti per la Torre di Londra",
+          "voto": 4.45
+        },
+        {
+          "descrizione": "Tè, scones e pasticcini mentre il Tamigi scorre tra Tower Bridge e il Parlamento.",
+          "durata": "1 ora e 30 min",
+          "link": "https://www.civitatis.com/it/londra/giro-barca-te-pomeridiano/",
+          "prezzoDa": 58.41,
+          "recensioni": 68,
+          "sito": "Civitatis",
+          "tipo": "cibo",
+          "titolo": "Giro in barca con tè pomeridiano",
+          "voto": 4.35
+        },
+        {
+          "descrizione": "Set originali, costumi e la Sala Grande di Hogwarts: il sogno di ogni fan, con il trasporto da Londra.",
+          "durata": "6 ore e 20 min - 7 ore e 30 min",
+          "link": "https://www.civitatis.com/it/londra/tour-harry-potter-warner-bros/",
+          "prezzoDa": 101.8,
+          "recensioni": 4928,
+          "sito": "Civitatis",
+          "tipo": "gita",
+          "titolo": "Warner Bros. Studio Tour Harry Potter",
+          "voto": 4.35
+        },
+        {
+          "descrizione": "Londra che si accende sul fiume: ponti, grattacieli e monumenti illuminati in due ore.",
+          "durata": "2 ore",
+          "link": "https://www.civitatis.com/it/londra/crociera-londra-tramonto/",
+          "prezzoDa": 47.68,
+          "recensioni": 828,
+          "sito": "Civitatis",
+          "tipo": "sera",
+          "titolo": "Crociera sul Tamigi al tramonto",
+          "voto": 4.25
+        },
+        {
+          "descrizione": "Mezz'ora sospesi sopra il Tamigi con tutta Londra ai tuoi piedi, magica all'ora del tramonto.",
+          "durata": "30 min",
+          "link": "https://www.civitatis.com/it/londra/biglietti-london-eye/",
+          "prezzoDa": 34.57,
+          "recensioni": 4809,
+          "sito": "Civitatis",
+          "tipo": "sera",
+          "titolo": "Biglietti per il London Eye",
+          "voto": 4.55
+        }
+      ],
+      "guida": {
+        "aeroporto": [
+          {
+            "aeroporto": "STN - Londra Stansted",
+            "come": "Treno Stansted Express fino a Liverpool Street, ogni 15 minuti circa.",
+            "durata": "circa 48-50 minuti",
+            "nota": "Prenota sul sito Stansted Express per le tariffe più basse (biglietto sul telefono); all'ultimo momento ci sono macchinette e biglietterie in stazione.",
+            "prezzo": "da 9,90 sterline a persona comprando in anticipo online (andata e ritorno da 19,80)"
+          }
+        ],
+        "attenzione": [
+          "Borseggi frequenti nelle strade turistiche e sui mezzi pubblici: zaino davanti nella folla.",
+          "Non partire senza ETA: senza autorizzazione la compagnia aerea può non farti imbarcare.",
+          "Paga i mezzi con la stessa carta contactless entrando e uscendo, altrimenti paghi la tariffa massima.",
+          "Richiedi l'ETA solo su gov.uk: altri siti fanno pagare molto di più."
+        ],
+        "cibo": [
+          "Fish and chips nei pub e nelle friggitorie tradizionali.",
+          "English breakfast completa nei caffè di quartiere.",
+          "Afternoon tea con scones, panna e marmellata nelle sale da tè e negli hotel.",
+          "Sunday roast la domenica a pranzo nei pub.",
+          "Street food a Borough Market e a Camden Market."
+        ],
+        "documenti": "Serve il passaporto valido per tutta la permanenza: la carta d'identità non basta. Prima di partire serve anche l'ETA (autorizzazione elettronica di viaggio), 20 sterline, da chiedere sul sito ufficiale gov.uk/eta e collegata al passaporto con cui si viaggia. Diffida dei siti non ufficiali che fanno pagare di più.",
+        "fonti": [
+          "https://www.viaggiaresicuri.it/schede_paese/pdf/GBR.pdf",
+          "https://www.gov.uk/eta",
+          "https://stanstedairport.com/getting-to-and-from/by-stansted-express",
+          "https://tfl.gov.uk/travel-information/visiting-london/getting-around-london/best-ways-for-visitors-to-pay",
+          "https://content.tfl.gov.uk/adult-fares.pdf"
+        ],
+        "prese": "Prese tipo G (britanniche, a 3 poli rettangolari): serve sempre un adattatore per le spine italiane.",
+        "quartieri": [
+          "South Bank e Westminster: a piedi verso Big Ben, London Eye e il Tamigi.",
+          "Covent Garden e Soho: teatri, ristoranti e vita serale nel cuore della città.",
+          "Zona di Liverpool Street e Shoreditch: comoda per il treno di Stansted, con street food e locali di tendenza.",
+          "Kensington: elegante e tranquilla, vicino ai grandi musei gratuiti."
+        ],
+        "soldi": "Sterlina britannica (GBP), non l'euro. Si paga con carta o contactless quasi ovunque, anche per piccole spese; i contanti servono poco. Al ristorante spesso il servizio (12,5%) è già nel conto: controlla prima di lasciare la mancia.",
+        "telefono": "Il Regno Unito non è nell'UE: il roaming non è garantito alle tariffe italiane. Controlla il pacchetto estero del tuo operatore o usa una eSIM.",
+        "trasporti": "Metro, bus e Overground con il pagamento a consumo: avvicina la carta contactless o il telefono ai tornelli, entrando e uscendo. Il costo si ferma a un tetto giornaliero (zone 1-2: 8,90 sterline). Usa sempre la stessa carta e controlla le commissioni della tua banca sulle carte non britanniche."
+      }
+    },
+    "madrid": {
+      "citta": "Madrid",
+      "paese": "Spagna",
+      "esperienze": [
+        {
+          "descrizione": "Da Puerta del Sol a Plaza Mayor e al Palazzo Reale, la storia della capitale con una guida italiana.",
+          "durata": "2 ore - 2 ore e 30 min",
+          "link": "https://www.civitatis.com/it/madrid/free-tour-madrid/",
+          "prezzoDa": 0,
+          "recensioni": 9813,
+          "sito": "Civitatis",
+          "tipo": "tour",
+          "titolo": "Free tour di Madrid in italiano",
+          "voto": 4.7
+        },
+        {
+          "descrizione": "Velázquez, Goya ed El Greco raccontati in italiano: i capolavori del Prado senza perdersi tra le sale.",
+          "durata": "1 ora e 30 min - 2 ore",
+          "link": "https://www.civitatis.com/it/madrid/visita-guidata-museo-prado/",
+          "prezzoDa": 45,
+          "recensioni": 619,
+          "sito": "Civitatis",
+          "tipo": "museo",
+          "titolo": "Visita guidata del Museo del Prado",
+          "voto": 4.7
+        },
+        {
+          "descrizione": "Tre locali del centro con tapas e vino, poi un brindisi con cava su una terrazza affacciata su Madrid.",
+          "durata": "4 ore",
+          "link": "https://www.getyourguide.com/it-it/madrid-l46/madrid-tour-guidato-di-tapas-e-vino-con-vista-panoramica-t200740/",
+          "prezzoDa": 100,
+          "recensioni": 664,
+          "sito": "GetYourGuide",
+          "tipo": "cibo",
+          "titolo": "Tapas, vino e terrazza panoramica",
+          "voto": 4.8
+        },
+        {
+          "descrizione": "La città delle tre culture, tra cattedrale, sinagoghe e vicoli medievali sul Tago, con guida italiana.",
+          "durata": "8 ore",
+          "link": "https://www.civitatis.com/it/madrid/escursione-toledo-un-giorno/",
+          "prezzoDa": 79,
+          "recensioni": 164,
+          "sito": "Civitatis",
+          "tipo": "gita",
+          "titolo": "Escursione di un giorno a Toledo",
+          "voto": 4.4
+        },
+        {
+          "descrizione": "Un'ora di flamenco puro, chitarra, voce e ballo a pochi metri dal palco: la serata spagnola per eccellenza.",
+          "durata": "1 ora",
+          "link": "https://www.civitatis.com/it/madrid/spettacolo-flamenco-madrid/",
+          "prezzoDa": 32,
+          "recensioni": 860,
+          "sito": "Civitatis",
+          "tipo": "sera",
+          "titolo": "Spettacolo al Teatro Flamenco Madrid",
+          "voto": 4.7
+        }
+      ],
+      "guida": {
+        "aeroporto": [
+          {
+            "aeroporto": "MAD - Madrid Barajas",
+            "come": "Bus Exprés Aeropuerto (EMT) fino a Cibeles e Atocha, 24 ore su 24; in alternativa metro linea 8.",
+            "nota": "Il bus si paga a bordo. Con il Billete Turístico zona A la metro dall'aeroporto non paga il supplemento, ma il Bus Exprés non è incluso.",
+            "prezzo": "Bus Exprés 5 € a corsa; in metro si paga un supplemento aeroporto di 3 € oltre al biglietto"
+          }
+        ],
+        "attenzione": [
+          "Borseggiatori a Puerta del Sol, in metro e al Rastro: zaino davanti e telefono al sicuro.",
+          "I ristoranti con vista su Plaza Mayor costano molto: per mangiare spostati di qualche via.",
+          "A Madrid si cena tardi: molte cucine aprono alle 20:30-21, prenota se vuoi un posto preciso.",
+          "Il Billete Turístico non vale sul Bus Exprés per l'aeroporto: quel biglietto si paga a parte."
+        ],
+        "cibo": [
+          "Bocadillo de calamares nei bar intorno a Plaza Mayor.",
+          "Churros con chocolate, il rito della colazione o del dopo serata.",
+          "Tapas e cañas lungo Cava Baja, a La Latina.",
+          "Cocido madrileño, lo stufato di ceci e carni, nelle tabernas tradizionali.",
+          "Huevos rotos con jamón, semplici e irresistibili."
+        ],
+        "documenti": "Basta la carta d'identità valida per l'espatrio (anche elettronica) oppure il passaporto, non scaduti. Niente visto. Controlla eventuali avvisi su viaggiaresicuri.it prima di partire.",
+        "fonti": [
+          "https://crtm.es/billetes-transporte-publico-aeropuerto-madrid",
+          "https://crtm.es/billete-turistico"
+        ],
+        "prese": "Prese tipo F (Schuko): entrano le spine piatte a 2 poli e le Schuko. Per la spina italiana a 3 poli in linea serve un adattatore.",
+        "quartieri": [
+          "Sol e Centro: tutto a piedi, ideale per un primo viaggio.",
+          "Barrio de las Letras (Huertas): vicino al Prado, pieno di bar e locali storici.",
+          "La Latina: il quartiere delle tapas, animatissimo la domenica.",
+          "Malasaña: giovane e alternativo, con caffè e vita notturna."
+        ],
+        "soldi": "Euro. Carte accettate quasi ovunque. La mancia non è obbligatoria: si arrotonda o si lascia il 5-10% se il servizio è piaciuto.",
+        "telefono": "Paese UE: il roaming costa come in Italia, con le soglie del tuo piano. Controlla solo i limiti di traffico dati all'estero.",
+        "trasporti": "Metro capillare e veloce. Per un weekend conviene il Billete Turístico zona A: 1 giorno 10,30 €, 2 giorni 17,50 €, 3 giorni 23,10 €, valido su metro e bus (escluso il Bus Exprés)."
+      }
+    },
+    "parigi": {
+      "citta": "Parigi",
+      "paese": "Francia",
+      "esperienze": [
+        {
+          "descrizione": "Le stradine degli artisti, da Place Blanche a Place du Tertre, con una guida italiana: si paga quello che si vuole.",
+          "durata": "2 ore e 15 min - 2 ore e 30 min",
+          "link": "https://www.civitatis.com/it/parigi/tour-montmartre/",
+          "prezzoDa": 0,
+          "recensioni": 6025,
+          "sito": "Civitatis",
+          "tipo": "tour",
+          "titolo": "Free tour di Montmartre in italiano",
+          "voto": 4.7
+        },
+        {
+          "descrizione": "Dritti dentro senza code: Gioconda, Venere di Milo e Nike di Samotracia con una guida esperta (in inglese).",
+          "durata": "1-2 ore",
+          "link": "https://www.getyourguide.com/it-it/parigi-l16/salta-la-fila-tour-guidato-semi-privato-louvre-highlights-t140871/",
+          "prezzoDa": 69,
+          "recensioni": 1369,
+          "sito": "GetYourGuide",
+          "tipo": "museo",
+          "titolo": "Louvre salta-fila: tour dei capolavori",
+          "voto": 4.4
+        },
+        {
+          "descrizione": "10 assaggi in 6 tappe: formaggi, zuppa di cipolle, bœuf bourguignon e crêpe, con vino e sidro inclusi.",
+          "durata": "3 ore",
+          "link": "https://www.getyourguide.com/it-it/parigi-l16/tour-gastronomico-del-marais-con-zuppa-di-cipolle-francese-formaggio-e-vino-t582686/",
+          "prezzoDa": 79,
+          "recensioni": 55,
+          "sito": "GetYourGuide",
+          "tipo": "cibo",
+          "titolo": "Tour gastronomico del Marais con vino",
+          "voto": 4.5
+        },
+        {
+          "descrizione": "La Galleria degli Specchi e i giardini del Re Sole, con ingresso a orario prenotato e treno da Parigi.",
+          "durata": "3 ore",
+          "link": "https://www.getyourguide.com/it-it/parigi-l16/tour-della-reggia-di-versailles-e-dei-giardini-con-trasferimento-e-salta-coda-t199048/",
+          "prezzoDa": 84,
+          "recensioni": 1535,
+          "sito": "GetYourGuide",
+          "tipo": "gita",
+          "titolo": "Reggia di Versailles con trasferimento",
+          "voto": 4.6
+        },
+        {
+          "descrizione": "Cena a bordo di un battello-ristorante mentre scorrono Notre-Dame e la Torre Eiffel illuminata.",
+          "durata": "1 ora e 15 min - 2 ore",
+          "link": "https://www.civitatis.com/it/parigi/giro-in-barca-cena-parigi/",
+          "prezzoDa": 87,
+          "recensioni": 2194,
+          "sito": "Civitatis",
+          "tipo": "sera",
+          "titolo": "Crociera sulla Senna con cena",
+          "voto": 4.2
+        }
+      ],
+      "guida": {
+        "aeroporto": [
+          {
+            "aeroporto": "ORY - Parigi Orly",
+            "come": "Metro linea 14, diretta fino al centro (Châtelet).",
+            "durata": "circa 25 minuti",
+            "nota": "Serve il biglietto 'Paris Région <> Aéroport': il biglietto normale della metro non vale. Si compra alle macchinette o nell'app Île-de-France Mobilités. Metro fino all'1:15 circa, il venerdì e sabato fino alle 2:15.",
+            "prezzo": "Biglietto aeroporto 14 € (2026), 14,90 € dal 1° gennaio 2027"
+          }
+        ],
+        "attenzione": [
+          "Borseggiatori in metro e intorno a Torre Eiffel, Louvre e Sacré-Cœur: zaino davanti e telefono in tasca interna.",
+          "Finte raccolte firme e 'braccialetti dell'amicizia' a Montmartre: tira dritto senza fermarti.",
+          "In aeroporto prendi solo i taxi ufficiali in fila: rifiuta chi ti avvicina nella sala arrivi.",
+          "Dall'aeroporto non usare il biglietto normale della metro: serve quello aeroporto, altrimenti rischi la multa."
+        ],
+        "cibo": [
+          "Croissant e pain au chocolat appena sfornati in una boulangerie di quartiere.",
+          "Crêpe dolci e galette salate, ottime nelle crêperie di Montparnasse.",
+          "Zuppa di cipolle e bœuf bourguignon in un bistrot tradizionale.",
+          "Formaggi e vino al bancone di una fromagerie o di un bar à vin del Marais.",
+          "Macaron nelle pasticcerie storiche del centro."
+        ],
+        "documenti": "Basta la carta d'identità valida per l'espatrio (anche elettronica) oppure il passaporto, non scaduti. Niente visto.",
+        "fonti": [
+          "https://www.iledefrance-mobilites.fr/it/titres-et-tarifs/detail/tickets-aeroport-orly",
+          "https://www.bonjour-ratp.fr/en/aeroports/orly/acces/metro/",
+          "https://www.bonjour-ratp.fr/en/actualites/articles/tarifs-forfaits-navigo-tickets-2027/"
+        ],
+        "parole": [
+          "Bonjour (bon-giùr) - Buongiorno",
+          "Merci (mer-sì) - Grazie",
+          "S'il vous plaît (sil vu plè) - Per favore",
+          "L'addition, s'il vous plaît (la-di-siòn sil vu plè) - Il conto, per favore"
+        ],
+        "prese": "Prese tipo E: entrano le spine piatte a 2 poli e le Schuko. Per la spina italiana a 3 poli in linea serve un adattatore.",
+        "quartieri": [
+          "Le Marais: centrale, vivace la sera, pieno di botteghe e locali.",
+          "Quartiere Latino e Saint-Germain: atmosfera classica, a piedi da Notre-Dame e dal Louvre.",
+          "Montmartre: più economico e romantico, ma in salita e un po' fuori mano.",
+          "Opéra e Grands Boulevards: comodo per la metro e per lo shopping."
+        ],
+        "soldi": "Euro. La carta si usa ovunque, anche per piccole spese. Il servizio è già compreso nel conto: lasciare qualche euro in più è un gesto gradito, non un obbligo.",
+        "telefono": "Paese UE: il roaming costa come in Italia, con le soglie del tuo piano. Controlla solo i limiti di traffico dati all'estero.",
+        "trasporti": "Metro e RER sono il modo più veloce. Biglietto singolo 2,55 € (2,60 € dal 2027). Per un giorno intenso conviene il Navigo Jour, 12,30 € (12,60 € dal 2027), che però non vale per gli aeroporti."
+      }
+    },
+    "tirana": {
+      "citta": "Tirana",
+      "paese": "Albania",
+      "esperienze": [
+        {
+          "descrizione": "Piazza Skanderbeg, la Piramide e il Blloku: la capitale colorata che si è reinventata dopo il regime.",
+          "durata": "2 ore e 15 min",
+          "link": "https://www.civitatis.com/it/tirana/free-tour-tirana/",
+          "prezzoDa": 0,
+          "recensioni": 8761,
+          "sito": "Civitatis",
+          "tipo": "tour",
+          "titolo": "Free tour di Tirana",
+          "voto": 4.75
+        },
+        {
+          "descrizione": "Un rifugio antiatomico segreto in pieno centro, oggi museo sulla polizia politica: indimenticabile.",
+          "durata": null,
+          "link": "https://bunkart.al/2/home",
+          "prezzoDa": null,
+          "sito": "Bunk'Art (sito ufficiale)",
+          "tipo": "museo",
+          "titolo": "Bunk'Art 2, il bunker del regime"
+        },
+        {
+          "descrizione": "Byrek, formaggi, miele, un pranzo albanese e un bicchiere di raki: Tirana si scopre a tavola.",
+          "durata": "3 ore",
+          "link": "https://www.getyourguide.com/tirana-l2468/tirana-local-food-experience-walking-tour-t699187",
+          "prezzoDa": 58,
+          "recensioni": 278,
+          "sito": "GetYourGuide",
+          "tipo": "cibo",
+          "titolo": "Food tour di Tirana",
+          "voto": 4.9
+        },
+        {
+          "descrizione": "La città dalle mille finestre, patrimonio UNESCO, con il suo castello abitato sopra il fiume.",
+          "durata": "7 ore",
+          "link": "https://www.civitatis.com/it/tirana/escursione-berat/",
+          "prezzoDa": 84.15,
+          "recensioni": 135,
+          "sito": "Civitatis",
+          "tipo": "gita",
+          "titolo": "Escursione a Berat",
+          "voto": 4.5
+        },
+        {
+          "descrizione": "Il castello dell'eroe Skanderbeg e il bazar ottomano tra le montagne, a un'ora da Tirana.",
+          "durata": "7 ore - 8 ore e 30 min",
+          "link": "https://www.civitatis.com/it/tirana/escursione-kruja/",
+          "prezzoDa": 23,
+          "recensioni": 77,
+          "sito": "Civitatis",
+          "tipo": "gita",
+          "titolo": "Escursione a Kruja",
+          "voto": 4.05
+        },
+        {
+          "descrizione": "Canti polifonici, danze e costumi tradizionali per una serata che racconta l'anima dell'Albania.",
+          "durata": "1 ora e 15 min - 2 ore e 15 min",
+          "link": "https://www.civitatis.com/it/tirana/spettacolo-folcloristico-albanese/",
+          "prezzoDa": 45,
+          "recensioni": 9,
+          "sito": "Civitatis",
+          "tipo": "sera",
+          "titolo": "Spettacolo folcloristico albanese",
+          "voto": 4.1
+        }
+      ],
+      "guida": {
+        "aeroporto": [
+          {
+            "aeroporto": "TIA - Tirana Madre Teresa (Rinas)",
+            "come": "Bus navetta dell'aeroporto (LU-NA) fino al centro, dietro il Palazzo dell'Opera.",
+            "durata": "30-40 minuti",
+            "nota": "Corre 24 ore su 24, con una partenza ogni ora in entrambe le direzioni.",
+            "prezzo": "400 lek (circa 4,50 €) a persona"
+          }
+        ],
+        "attenzione": [
+          "Il traffico è caotico: attraversa con molta attenzione anche sulle strisce.",
+          "Taxi solo con tassametro o via app, e concorda il prezzo prima se non c'è il tassametro.",
+          "Paga in lek: in euro i prezzi sono arrotondati a tuo svantaggio.",
+          "Diffida di offerte di cure dentali o estetiche low cost proposte a turisti: non sono sempre affidabili."
+        ],
+        "cibo": [
+          "Byrek, la sfoglia ripiena di formaggio, spinaci o carne, nei forni (furra) del centro.",
+          "Tavë kosi, agnello al forno con yogurt, nei ristoranti tradizionali.",
+          "Fërgesë, peperoni, pomodori e ricotta cotti in terracotta.",
+          "Qofte, polpettine alla griglia, al Pazari i Ri.",
+          "Un bicchierino di raki, l'acquavite d'uva, per chiudere il pasto."
+        ],
+        "documenti": "Passaporto o carta d'identità elettronica (CIE) con almeno 3 mesi di validità oltre la data di rientro, in buono stato. Dal 30 luglio 2026 vale anche il documento provvisorio cartaceo per l'espatrio rilasciato dal Comune. Niente visto.",
+        "fonti": [
+          "https://www.viaggiaresicuri.it/schede_paese/pdf/ALB.pdf",
+          "https://tirana-airport.com/en/transport-and-directions/15/By-Bus",
+          "https://tirana.al/en/points-of-interest/museums/bunk-art-2"
+        ],
+        "parole": [
+          "Përshëndetje (pər-scen-dét-ie) - Salve",
+          "Faleminderit (fa-le-min-dé-rit) - Grazie",
+          "Ju lutem (iu lù-tem) - Per favore",
+          "Gëzuar (ghe-zù-ar) - Salute (nel brindisi)"
+        ],
+        "prese": "Prese tipo C e F: entrano le spine piatte a 2 poli e le Schuko. Per la spina italiana a 3 poli in linea serve un adattatore.",
+        "quartieri": [
+          "Centro, intorno a Piazza Skanderbeg: tutto a piedi e vicino al bus dell'aeroporto.",
+          "Blloku: l'ex quartiere dei gerarchi, oggi il cuore di bar, ristoranti e vita notturna.",
+          "Zona del Pazari i Ri (Nuovo Bazar): mercato, ristorantini e atmosfera locale."
+        ],
+        "soldi": "Lek albanese (ALL), circa 110 lek per 1 euro; non si cambia fuori dall'Albania. L'euro è accettato qua e là ma con un cambio sfavorevole: paga in lek e tieni un po' di contanti per bar e mercati. Al ristorante si lascia circa il 10%.",
+        "telefono": "L'Albania non è nell'UE: il roaming non è compreso come in Italia. Attiva il pacchetto estero del tuo operatore o una eSIM prima di partire; bar e ristoranti hanno spesso il Wi-Fi gratuito.",
+        "trasporti": "Il centro (Piazza Skanderbeg, Blloku, Piramide) si gira bene a piedi. Per tratte più lunghe usa taxi con tassametro o prenotati via app."
+      }
+    },
+    "valencia": {
+      "citta": "Valencia",
+      "paese": "Spagna",
+      "esperienze": [
+        {
+          "descrizione": "I monumenti e le curiosità del centro storico raccontati da una guida italiana: si paga quello che si vuole.",
+          "durata": "1 ora e 30 min - 2 ore",
+          "link": "https://www.civitatis.com/it/valencia/free-tour-valencia/",
+          "prezzoDa": 0,
+          "recensioni": 3406,
+          "sito": "Civitatis",
+          "tipo": "tour",
+          "titolo": "Free tour di Valencia in italiano",
+          "voto": 4.6
+        },
+        {
+          "descrizione": "Un giorno nella Città delle Arti e delle Scienze: il grande acquario, il cinema e il museo con un solo biglietto.",
+          "durata": "1 giorno",
+          "link": "https://www.getyourguide.com/it-it/valencia-l49/valencia-oceanografic-hemisferic-e-museo-della-scienza-combo-t488113/",
+          "prezzoDa": 46,
+          "recensioni": 3577,
+          "sito": "GetYourGuide",
+          "tipo": "museo",
+          "titolo": "Oceanogràfic, Hemisfèric e Museo della Scienza",
+          "voto": 4.5
+        },
+        {
+          "descrizione": "Prepari una vera paella con uno chef, tra antipasti mediterranei e sangria, poi la mangi tutti insieme.",
+          "durata": "2 ore",
+          "link": "https://www.getyourguide.com/it-it/valencia-l49/impara-l-arte-della-paella-in-un-autentica-cucina-valenciana-t432808/",
+          "prezzoDa": 89,
+          "recensioni": 58,
+          "sito": "GetYourGuide",
+          "tipo": "cibo",
+          "titolo": "Corso di paella con cena",
+          "voto": 4.9
+        },
+        {
+          "descrizione": "Risaie, lagune e un giro in barca nel parco naturale della paella: meglio al pomeriggio, per il tramonto.",
+          "durata": "3 - 4 ore e 30 min",
+          "link": "https://www.civitatis.com/it/valencia/escursione-albufera/",
+          "prezzoDa": 55,
+          "recensioni": 946,
+          "sito": "Civitatis",
+          "tipo": "gita",
+          "titolo": "Escursione all'Albufera con guida italiana",
+          "voto": 4.5
+        },
+        {
+          "descrizione": "Un'ora di flamenco dal vivo in un tablao raccolto, con chitarra, cante e baile a pochi passi dal palco.",
+          "durata": "1 ora",
+          "link": "https://www.civitatis.com/it/valencia/spettacolo-flamenco-tablao-palosanto/",
+          "prezzoDa": 21,
+          "recensioni": 99,
+          "sito": "Civitatis",
+          "tipo": "sera",
+          "titolo": "Flamenco al tablao Palosanto",
+          "voto": 4.8
+        }
+      ],
+      "guida": {
+        "aeroporto": [
+          {
+            "aeroporto": "VLC - Valencia Manises",
+            "come": "Metro linee 3 e 5, dirette verso il centro.",
+            "durata": "circa 20 minuti",
+            "nota": "Corse ogni 15-20 minuti. Biglietti alle macchinette della stazione. In alternativa la Valencia Tourist Card include la metro dall'aeroporto.",
+            "prezzo": "4,80 € per la corsa dall'aeroporto, più 1,10 € per la tessera ricaricabile"
+          }
+        ],
+        "attenzione": [
+          "La paella si mangia a pranzo: diffida dei locali che la servono a qualsiasi ora con le foto sul menu.",
+          "Borseggiatori in metro e nelle piazze affollate del centro: tieni d'occhio borse e telefono."
+        ],
+        "cibo": [
+          "Paella valenciana (pollo, coniglio e fagioli), a pranzo, nei ristoranti sulla spiaggia della Malvarrosa.",
+          "Horchata con fartons nelle horchaterías del centro.",
+          "Il Mercato Centrale per assaggi di jamón, formaggi e frutta.",
+          "Agua de Valencia, il cocktail locale a base di arancia e cava, nei bar del Carmen."
+        ],
+        "documenti": "Basta la carta d'identità valida per l'espatrio (anche elettronica) oppure il passaporto, non scaduti. Niente visto. Controlla eventuali avvisi su viaggiaresicuri.it prima di partire.",
+        "fonti": [
+          "https://www.visitvalencia.com/planifica-tu-viaje-a-valencia/como-moverse/metro"
+        ],
+        "prese": "Prese tipo F (Schuko): entrano le spine piatte a 2 poli e le Schuko. Per la spina italiana a 3 poli in linea serve un adattatore.",
+        "quartieri": [
+          "Ciutat Vella ed El Carmen: il centro storico, tutto a piedi, con tanti locali la sera.",
+          "Ruzafa: quartiere alla moda, pieno di ristoranti e caffè, vicino alla stazione.",
+          "El Cabanyal e Malvarrosa: vicino al mare, più tranquillo, comodo per la paella in spiaggia."
+        ],
+        "soldi": "Euro. Carte accettate quasi ovunque. La mancia non è obbligatoria: si arrotonda o si lascia il 5-10% se il servizio è piaciuto.",
+        "telefono": "Paese UE: il roaming costa come in Italia, con le soglie del tuo piano. Controlla solo i limiti di traffico dati all'estero.",
+        "trasporti": "Il centro si gira a piedi; per Città delle Arti e spiaggia ci sono bus e metro. Con tanti spostamenti conviene la Valencia Tourist Card da 24, 48 o 72 ore, che include anche la metro dall'aeroporto."
+      }
+    },
+    "zurigo": {
+      "citta": "Zurigo",
+      "paese": "Svizzera",
+      "esperienze": [
+        {
+          "descrizione": "La città vecchia, il lago e le chiese di Chagall e Giacometti raccontate da una guida in italiano.",
+          "durata": "1 ora e 30 min",
+          "link": "https://www.civitatis.com/it/zurigo/free-tour-zurigo/",
+          "prezzoDa": 0,
+          "recensioni": 1998,
+          "sito": "Civitatis",
+          "tipo": "tour",
+          "titolo": "Free tour di Zurigo",
+          "voto": 4.65
+        },
+        {
+          "descrizione": "Il museo del cioccolato con la fontana di cioccolato più alta del mondo e le degustazioni libere.",
+          "durata": "1 ora",
+          "link": "https://www.getyourguide.com/zurich-l55/lindt-home-of-chocolate-museum-entry-ticket-t396265/",
+          "prezzoDa": null,
+          "recensioni": 12068,
+          "sito": "GetYourGuide",
+          "tipo": "museo",
+          "titolo": "Lindt Home of Chocolate",
+          "voto": 4.6
+        },
+        {
+          "descrizione": "Più di 8 assaggi svizzeri: rösti, fonduta, formaggi, cioccolato e distillati locali in giro per Zurigo.",
+          "durata": "3 ore e 30 min",
+          "link": "https://www.getyourguide.com/zurich-l55/zurich-food-tour-of-8-tastings-with-cheeses-chocolates-t844272/",
+          "prezzoDa": null,
+          "recensioni": 160,
+          "sito": "GetYourGuide",
+          "tipo": "cibo",
+          "titolo": "Food tour con formaggi e cioccolato",
+          "voto": 4.8
+        },
+        {
+          "descrizione": "Le cascate più grandi d'Europa da vicino, con il loro rombo e il castello sullo sperone di roccia.",
+          "durata": "4 ore",
+          "link": "https://www.civitatis.com/it/zurigo/escursione-cascate-reno/",
+          "prezzoDa": 59.03,
+          "recensioni": 470,
+          "sito": "Civitatis",
+          "tipo": "gita",
+          "titolo": "Escursione alle Cascate del Reno",
+          "voto": 4.55
+        },
+        {
+          "descrizione": "Neve e ghiacciai a 3.000 metri con la funivia rotante, poi il ponte di legno di Lucerna.",
+          "durata": "10 ore",
+          "link": "https://www.civitatis.com/it/zurigo/escursione-monte-titlis/",
+          "prezzoDa": 220.03,
+          "recensioni": 667,
+          "sito": "Civitatis",
+          "tipo": "gita",
+          "titolo": "Monte Titlis e Lucerna",
+          "voto": 4.7
+        },
+        {
+          "descrizione": "Città, giro sul lago e funivia fino al belvedere: Zurigo e le Alpi viste dall'alto.",
+          "durata": "4 ore e 30 min",
+          "link": "https://www.civitatis.com/it/zurigo/tour-completo-zurigo/",
+          "prezzoDa": 71.37,
+          "recensioni": 803,
+          "sito": "Civitatis",
+          "tipo": "tour",
+          "titolo": "Zurigo, traghetto e belvedere di Felsenegg",
+          "voto": 4.25
+        }
+      ],
+      "guida": {
+        "aeroporto": [
+          {
+            "aeroporto": "ZRH - Zurigo Kloten",
+            "come": "Treno SBB dalla stazione sotto l'aeroporto fino a Zürich Hauptbahnhof, circa ogni 10 minuti.",
+            "durata": "circa 15 minuti",
+            "nota": "Biglietto alle macchinette, nell'app ZVV o SBB o sul ticketshop ZVV, prima di salire: a bordo non si compra.",
+            "prezzo": "7,40 CHF a persona (biglietto ZVV a 3 zone: la città vale 2 zone, l'aeroporto 1)"
+          }
+        ],
+        "attenzione": [
+          "Compra il biglietto prima di salire su tram e treni: i controlli sono frequenti e la multa è salata.",
+          "Al bancomat e al POS scegli di pagare in franchi, non in euro: il cambio proposto è peggiore.",
+          "Disattiva i dati in roaming se non hai un pacchetto estero: la Svizzera è fuori dalle tariffe UE.",
+          "Zurigo è cara: controlla i prezzi prima di ordinare e bevi l'acqua delle fontane, che è potabile."
+        ],
+        "cibo": [
+          "Zürcher Geschnetzeltes, spezzatino di vitello alla panna con rösti, nei ristoranti tradizionali della città vecchia.",
+          "Fonduta di formaggio nelle stube d'inverno.",
+          "Cioccolato svizzero alla Lindt Home of Chocolate o nelle cioccolaterie della Bahnhofstrasse.",
+          "Luxemburgerli, i macaron di Sprüngli, a Paradeplatz.",
+          "Bratwurst con pane ai chioschi in giro per la città."
+        ],
+        "documenti": "Carta d'identità elettronica (CIE) o passaporto in corso di validità. Non è accettata una CIE scaduta prorogata con un foglio cartaceo. Niente visto (la Svizzera è nell'area Schengen).",
+        "fonti": [
+          "https://www.viaggiaresicuri.it/schede_paese/pdf/CHE.pdf",
+          "https://www.flughafen-zuerich.ch/de/passagiere/praktisches/parking-und-transport/zug-tram-und-bus",
+          "https://www.zvv.ch/en/travelcards-and-tickets/tickets/single-tickets.html",
+          "https://www.zvv.ch/en/travelcards-and-tickets/tickets/24h-tickets.html"
+        ],
+        "parole": [
+          "Grüezi (grü-e-tsi) - Buongiorno (svizzero tedesco)",
+          "Merci (mèr-si) - Grazie",
+          "Bitte (bì-te) - Per favore / Prego",
+          "Prost (prost) - Salute (nel brindisi)"
+        ],
+        "prese": "Prese tipo J (svizzere, a 3 fori): entrano le spine piatte a 2 poli, ma per le Schuko e le spine italiane a 3 poli serve un adattatore svizzero.",
+        "quartieri": [
+          "Altstadt (città vecchia): vicoli medievali, negozi e lago a due passi.",
+          "Zona della stazione centrale (Hauptbahnhof): comodissima per il treno dell'aeroporto e le gite.",
+          "Seefeld: elegante e tranquillo, lungo il lago.",
+          "Zürich West: ex area industriale, locali di tendenza e prezzi un po' più bassi."
+        ],
+        "soldi": "Franco svizzero (CHF), non l'euro. Carte e contactless accettati quasi ovunque; quando il POS chiede la valuta scegli franchi. Il servizio è già compreso nel conto: si arrotonda solo se si è soddisfatti.",
+        "telefono": "La Svizzera non è nell'UE: il roaming non è compreso come in Italia e può costare caro. Meglio una eSIM o il pacchetto estero del tuo operatore.",
+        "trasporti": "Tram, bus, treni S-Bahn e battelli sul lago con lo stesso biglietto ZVV. In città (zona 110) la corsa singola da 1 ora costa 4,80 CHF e il biglietto 24 ore 9,60 CHF. Per girare anche fuori città c'è il 24 ore a tutte le zone (36,80 CHF)."
+      }
     }
-   }
-  },
-  {
-   "fonte": "settimana",
-   "andata": "2027-01-07",
-   "ritorno": "2027-01-10",
-   "meta": {
-    "citta": "Lisbona",
-    "paese": "Portogallo",
-    "voli": {
-     "andata": {
-      "a": "LIS",
-      "arrivo": "2027-01-07T21:50",
-      "compagnia": "TAP Air Portugal",
-      "da": "FCO",
-      "link": "https://www.google.com/travel/flights/search?tfs=CBwQAhogEgoyMDI3LTAxLTA3KABqBwgBEgNGQ09yBwgBEgNMSVNAAUABSAFwAYIBCwj___________8BmAEC&hl=it&curr=EUR&gl=IT",
-      "livello": "typical",
-      "numero": "TP 837",
-      "partenza": "2027-01-07T19:35",
-      "prezzoPersona": 104.5,
-      "sulSitoCompagnia": false,
-      "tipicoMaxPersona": 92.5,
-      "tipicoMinPersona": 27.5
-     },
-     "cercaInsieme": "https://www.google.com/travel/flights?hl=it&curr=EUR&q=Flights%20to%20Lisbona%20from%20Roma%20on%202027-01-07%20through%202027-01-10",
-     "ritorno": {
-      "a": "FCO",
-      "arrivo": "2027-01-10T23:59",
-      "compagnia": "Ryanair",
-      "da": "LIS",
-      "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-01-10&dateIn=&isConnectedFlight=false&isReturn=false&discount=0&promoCode=&originIata=LIS&destinationIata=FCO&tpAdults=2&tpTeens=0&tpChildren=0&tpInfants=0&tpStartDate=2027-01-10&tpEndDate=&tpDiscount=0&tpPromoCode=&tpOriginIata=LIS&tpDestinationIata=FCO",
-      "livello": "typical",
-      "numero": "FR 9904",
-      "partenza": "2027-01-10T20:00",
-      "prezzoPersona": 120,
-      "sulSitoCompagnia": true,
-      "tipicoMaxPersona": 130,
-      "tipicoMinPersona": 30
-     },
-     "totalePersona": 224.5,
-     "trolleyIncluso": false
-    },
-    "hotel": {
-     "camera": "Suite",
-     "camere": 1,
-     "cancellazione": true,
-     "condizioni": "Cancellazione gratuita prima del 31/12/2026; nessun pagamento prima del 29/12; prezzo con sconto Genius",
-     "fonte": "Booking.com, prezzo reale per queste date, rilevato il 22/12",
-     "foto": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/191325127.webp?k=95b449b70705101707ea9492a59cbf5418091346ca588d456a65e43948c56ab5&o=",
-     "link": "https://www.booking.com/hotel/pt/guest-house-avenida-lisboa.html?checkin=2027-01-07&checkout=2027-01-10&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR",
-     "nome": "Guest House Avenida",
-     "notti": 3,
-     "prezzoNotte": 54.64,
-     "recensioni": 157,
-     "rilevato": "2026-12-22",
-     "stima": false,
-     "totalePersona": 81.96,
-     "totaleSoggiorno": 163.92,
-     "voto": 8.1,
-     "zona": "Rua Rodrigues Sampaio 50, Santo António, 1,1 km dal centro; metro Avenida (linea blu) a 400 m"
-    },
-    "pacchettoPersona": 306.46,
-    "daVedere": [
-     "Mosteiro dos Jerónimos",
-     "Castelo de São Jorge",
-     "Tram 28 e Alfama",
-     "Pastéis de Belém",
-     "Feira da Ladra"
-    ],
-    "perche": "Tre notti nella capitale più mite d'Europa a gennaio, con i saldi, la Feira da Ladra il sabato e i pastéis de nata di Belém. Il venerdì sera non ci sono voli diretti: si parte giovedì, e la suite con bagno privato a 55 € a notte compensa un volo caro.",
-    "rilevato": "2026-12-22T09:34:00+01:00",
-    "ricontrollo": {
-     "dopo": 306.46,
-     "nota": "Stessi voli: andata TAP TP 837 invariata (104,50 €), ritorno Ryanair FR 9904 sceso di 6 € (ora 120 €). Camera cambiata: Suite — le camere matrimoniali della Guest House Avenida hanno il bagno in comune, ora \"Suite\" con bagno privato a 54,64 € a notte (163,92 € per 3 notti, +21,86 € a notte), cancellazione gratuita prima del 31/12. Didascalie: in \"perché\" l'hotel a 33 € → la suite a 55 € a notte; in daVerificare la tariffa ora è cancellabile gratis.",
-     "prima": 279.68,
-     "quando": "2026-12-22T09:34:00+01:00",
-     "variazione": 26.78
-    }
-   }
   }
- ]
 }
