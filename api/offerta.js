@@ -89,6 +89,7 @@ function offerPage(o, x) {
     haHotel ? ['Prenota l\'hotel', o.hotel ? `Premi "Prenota l'hotel": si apre Booking con ${esc(o.hotel)}, le date e le persone già inseriti.` : 'Premi "Cerca l\'hotel": si apre Booking con le date e le persone già inserite.'] : null,
     ['Chiedi la guida gratis', 'Compila il modulo della guida: ti mandiamo su WhatsApp il programma ora per ora, partendo dai tuoi orari.'],
   ].filter(Boolean);
+  const msgAndrea = `Ciao Andrea! Mi interessa: ${t} a ${o.citta}, ${quando}, ${euro(p)} a persona. ${url}`;
 
   const body = `
 ${scaduta ? `<p class="banner-old">Questa offerta è passata. Guarda le <a href="${cityPath(o.citta_slug)}">date nuove per ${esc(o.citta)}</a> o le <a href="/offerte">offerte di oggi</a>.</p>` : ''}
@@ -120,6 +121,11 @@ ${bc.html}
 <section class="sezione" id="prenota" aria-labelledby="prenotaTitle">
   <h2 id="prenotaTitle">Come prenotare, passo per passo</h2>
   ${come(passi, 'I passi da seguire', true)}
+  <div class="card">
+    <h3>Preferisci che prenoti io per te?</h3>
+    <p class="nota">Scrivimi su WhatsApp: ricontrollo il prezzo di oggi e ti mando il PDF con volo, hotel e consigli. Se vuoi, prenoto io per te con un piccolo servizio, sempre detto prima.</p>
+    <div class="bottoni"><a class="btn btn-wa" href="${esc(WHATSAPP_CHAT)}?text=${encodeURIComponent(msgAndrea)}" target="_blank" rel="noopener">${waIcon()}<span>Mi interessa: scrivimi</span></a></div>
+  </div>
 </section>
 
 <section class="sezione" aria-labelledby="voliTitle">

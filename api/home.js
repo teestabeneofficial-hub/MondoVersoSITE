@@ -4,7 +4,7 @@
  * poi mostra le offerte. Stile della Bacheca: schede bianche su azzurro chiaro.
  */
 import {
-  SITE, WHATSAPP, INSTAGRAM, esc, euro, price, today, offerteValide, caricaCitta, fotoPerOfferte, perCitta, send, monthName, RACCOLTE,
+  SITE, WHATSAPP, WHATSAPP_CHAT, INSTAGRAM, esc, euro, price, today, offerteValide, caricaCitta, fotoPerOfferte, perCitta, send, monthName, RACCOLTE,
 } from './_offerte.js';
 import { page, card, board, avvisiForm, faq, faqJsonld, cityTile, waIcon, itemList, empty } from './_layout.js';
 
@@ -13,7 +13,8 @@ const DOMANDE = [
   ['Prenoto da voi?', 'No. Su ogni offerta trovi i pulsanti per prenotare: si apre il sito della compagnia aerea (o di Booking per l\'hotel) con date e passeggeri già inseriti. Prenoti e paghi lì, come faresti da solo. Noi non vediamo i tuoi dati di pagamento.'],
   ['Il prezzo è a persona?', 'Sì, sempre a persona e andata e ritorno. Nelle offerte volo + hotel comprende anche l\'hotel, diviso per il numero di persone indicato nell\'offerta.'],
   ['Il prezzo può cambiare?', 'Sì, i voli low cost cambiano prezzo anche più volte al giorno. Su ogni offerta scriviamo quando l\'abbiamo controllata: più è recente, più è probabile che il prezzo sia ancora quello.'],
-  ['Quanto costa usare MondoVERSO?', 'Niente. Alcuni link (per esempio quelli degli hotel) sono affiliati: se prenoti da lì, il sito partner ci riconosce una piccola commissione. Tu paghi lo stesso prezzo.'],
+  ['Quanto costa usare MondoVERSO?', 'Niente. Alcuni link (per esempio quelli degli hotel) sono affiliati: se prenoti da lì, il sito partner ci riconosce una piccola commissione. Tu paghi lo stesso prezzo. Se preferisci che prenoti io per te, ti chiedo un piccolo servizio, sempre detto prima.'],
+  ['Queste offerte non le trovo da solo su Skyscanner?', 'Il volo sì, se hai tempo di cercarlo ogni giorno. Noi scartiamo gli orari scomodi, uniamo volo e hotel quando conviene e ti diamo i link pronti, con le date già inserite.'],
   ['Come vengo a sapere delle nuove offerte?', 'Il modo più veloce è il canale WhatsApp: un messaggio al mattino con le offerte migliori. Su Instagram trovi idee di viaggio e reel. Oppure attiva un avviso di prezzo per la città che ti interessa: ti scriviamo noi quando scende.'],
 ];
 
@@ -88,6 +89,16 @@ ${mete.length ? `<section class="sezione" aria-labelledby="meteTitle">
 </section>
 
 ${avvisiForm()}
+
+<section class="card chi" aria-labelledby="chiTitle">
+  <img src="/assets/andrea.jpg" alt="Andrea in viaggio" width="96" height="96" loading="lazy">
+  <div>
+    <h2 id="chiTitle">Chi c'è dietro</h2>
+    <p><b>Sono Andrea</b>, travel designer a Roma. Il radar l'ho costruito per trovare i viaggi che si possono fare davvero, partendo il venerdì dopo il lavoro.</p>
+    <p class="nota"><b>Come guadagno, detto chiaro:</b> il sito è gratis e prenoti da solo con i link. Se preferisci, prenoto io per te e mi paghi un piccolo servizio, sempre detto prima. Nessun costo nascosto sui prezzi che vedi.</p>
+    <div class="bottoni"><a class="btn btn-wa" href="${esc(WHATSAPP_CHAT)}" target="_blank" rel="noopener">${waIcon()}<span>Scrivimi su WhatsApp</span></a></div>
+  </div>
+</section>
 
 <section class="card" aria-labelledby="faqTitle">
   <h2 id="faqTitle">Domande frequenti</h2>

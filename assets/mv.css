@@ -350,6 +350,12 @@ a.giorno small { font-size: 11px; }
 .budget output { font-size: 46px; font-weight: 800; color: var(--arancio-ink); line-height: 1; }
 .budget input[type=range] { width: 100%; accent-color: var(--arancio); }
 
+/* Chi c'è dietro */
+.card.chi { grid-template-columns: 96px minmax(0, 1fr); align-items: start; gap: 18px; }
+.card.chi img { width: 96px; height: 96px; border-radius: 50%; border: 3px solid var(--arancio); object-fit: cover; background: #fff; }
+.card.chi > div { display: grid; gap: 8px; }
+@media (max-width: 520px) { .card.chi { grid-template-columns: 1fr; } }
+
 /* Testi lunghi */
 .testo { max-width: 760px; }
 .testo h2 { font-size: 21px; margin: 22px 0 8px; }

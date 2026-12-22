@@ -82,6 +82,15 @@ const pagine = {
     <li><b>Chiedi la guida gratis</b><span>Compili il modulo della guida e ti mandiamo su WhatsApp il programma ora per ora, di solito entro 2 giorni.</span></li>
   </ol>
 </section>
+<section class="card chi">
+  <img src="/assets/andrea.jpg" alt="Andrea in viaggio" width="96" height="96">
+  <div>
+    <h2>Chi c'è dietro</h2>
+    <p><b>Sono Andrea</b>, travel designer a Roma. Il radar l'ho costruito per trovare i viaggi che si possono fare davvero, partendo il venerdì dopo il lavoro.</p>
+    <p class="nota">Se preferisci non prenotare da solo, scrivimi: ricontrollo il prezzo del giorno e prenoto io per te con un piccolo servizio, sempre detto prima.</p>
+    <div class="bottoni"><a class="btn btn-wa" href="${esc(WHATSAPP_CHAT)}" target="_blank" rel="noopener">${waIcon()}<span>Scrivimi su WhatsApp</span></a></div>
+  </div>
+</section>
 <section class="card testo">
   <h2>Cosa vuol dire...</h2>
   <p><b>Prezzo a persona.</b> È sempre il prezzo per una persona, andata e ritorno. Nelle offerte volo + hotel comprende anche l'hotel, diviso per il numero di persone dell'offerta.</p>
@@ -89,7 +98,7 @@ const pagine = {
   <p><b>Prezzo indicativo.</b> Nel calendario alcune date hanno il bordo tratteggiato: il prezzo viene dal calendario di Google Voli e non l'abbiamo ancora controllato noi. Va verificato.</p>
   <p><b>−30% sul solito.</b> Google Voli conosce il prezzo abituale di ogni tratta: se oggi costa molto meno, lo scriviamo.</p>
   <h2>Come guadagniamo</h2>
-  <p>Alcuni link, per esempio quelli degli hotel e delle esperienze, sono affiliati: se prenoti da lì, il partner ci riconosce una piccola commissione. Tu paghi lo stesso prezzo. I link dei voli non sono affiliati: portano alle compagnie aeree o a Google Voli, così accumuli i punti dei programmi fedeltà.</p>
+  <p>Il sito è gratis. Alcuni link, per esempio quelli degli hotel e delle esperienze, sono affiliati: se prenoti da lì, il partner ci riconosce una piccola commissione. Tu paghi lo stesso prezzo. Se prenoto io per te, ti chiedo un piccolo servizio, sempre detto prima: nessun costo nascosto sui prezzi che vedi. I link dei voli non sono affiliati: portano alle compagnie aeree o a Google Voli, così accumuli i punti dei programmi fedeltà.</p>
   <div class="bottoni"><a class="btn primario" href="/offerte">Guarda le offerte di oggi</a><a class="btn btn-wa" href="${esc(WHATSAPP)}" target="_blank" rel="noopener">${waIcon()}<span>Canale WhatsApp</span></a><a class="btn btn-ig" href="${esc(INSTAGRAM)}" target="_blank" rel="noopener">${igIcon()}<span>Instagram</span></a></div>
 </section>`,
   },

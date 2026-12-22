@@ -230,7 +230,7 @@ export function avvisiForm({ citta = '', titolo = 'Il radar dei weekend: ti scri
     <p class="nota">Dicci dove vuoi andare, quando e quanto vuoi spendere. Quando da Roma troviamo il viaggio giusto, con volo serale e hotel già controllati, ti scriviamo su WhatsApp. È gratis.</p>
   <div class="cosa-succede">
     <b>Cosa succede dopo</b>
-    <ul><li>Ogni mattina confrontiamo le offerte con quello che ci hai chiesto.</li><li>Quando ne troviamo una adatta a te, ti scriviamo noi su WhatsApp, con i link per prenotare.</li><li>Nessuna pubblicità e nessun costo. Per cancellarti basta rispondere STOP.</li></ul>
+    <ul><li>Ogni mattina confrontiamo le offerte con quello che ci hai chiesto.</li><li>Quando ne troviamo una adatta a te, ti scriviamo noi su WhatsApp, con i link per prenotare.</li><li>Al massimo un messaggio a settimana, nessuna pubblicità e nessun costo. Per cancellarti basta rispondere STOP.</li></ul>
   </div>
   </div>
   <form class="form griglia2" data-form="radar" action="${MODULO_GOOGLE}" method="post" novalidate>
