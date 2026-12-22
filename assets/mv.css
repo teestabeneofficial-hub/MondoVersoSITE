@@ -358,6 +358,10 @@ a.giorno small { font-size: 11px; }
 
 /* Testi lunghi */
 .testo { max-width: 760px; }
+.card.testo { display: block; }
+.testo h2:first-child { margin-top: 0; }
+.testo h3 { margin: 16px 0 6px; font-size: 16px; }
+.testo ul + p, .testo p + ul { margin-top: 10px; }
 .testo h2 { font-size: 21px; margin: 22px 0 8px; }
 .testo p + p { margin-top: 10px; }
 .testo ul { padding-left: 20px; }

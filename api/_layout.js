@@ -9,7 +9,7 @@ import {
   nightsWord, relTime, isLastMinute, isDeal, sconto, num, RACCOLTE,
 } from './_offerte.js';
 
-export const VERSIONE_ASSET = '20261222c';
+export const VERSIONE_ASSET = '20261222d';
 
 const MENU = [
   ['/', 'Home', 'home'],
@@ -135,9 +135,9 @@ export function footer() {
         <li><a href="${esc(WHATSAPP)}" target="_blank" rel="noopener">Canale WhatsApp</a></li>
         <li><a href="${esc(INSTAGRAM)}" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="/contatti">Contatti</a></li>
-        <li><a href="/privacy">Privacy</a></li>
-        <li><a href="/cookie">Cookie</a></li>
-        <li><a href="/termini">Termini</a></li>
+        <li><a href="/policy#privacy">Privacy</a></li>
+        <li><a href="/policy#cookie">Cookie</a></li>
+        <li><a href="/policy#condizioni">Condizioni d'uso</a></li>
       </ul></nav>
     </div>
     <p class="nota foot-note">Alcuni link sono affiliati: se prenoti da lì, MondoVERSO riceve una piccola commissione e tu paghi lo stesso prezzo. I prezzi sono controllati al momento della pubblicazione e possono cambiare sul sito della compagnia o dell'hotel. Foto delle città: Pixabay.</p>
@@ -240,7 +240,7 @@ export function avvisiForm({ citta = '', titolo = 'Il radar dei weekend: ti scri
     <div class="largo"><span class="etichetta">Quanto vuoi spendere a persona, volo + hotel?</span><div class="scelte-chip">${radio('entry.1178654667', ['Fino a 150€', 'Fino a 200€', 'Fino a 300€', 'Non importa'])}</div></div>
     <div class="largo"><span class="etichetta">Quando vorresti partire? <small class="nota">puoi sceglierne più di uno</small></span><div class="scelte-chip">${MESI.map((m) => `<label class="scelta-chip"><input type="checkbox" name="entry.241943860" value="${m}"><span>${m}</span></label>`).join('')}</div></div>
     <div class="largo"><span class="etichetta">Quante persone siete?</span><div class="scelte-chip">${radio('entry.1699115483', ['1', '2', '3', '4', '5'], '2')}<label class="scelta-chip"><input type="radio" name="entry.1699115483" value="__other_option__" data-altro="6 o più"><span>6 o più</span></label></div></div>
-    <label class="spunta largo"><input type="checkbox" name="entry.1266025366" value="Accetto di ricevere su WhatsApp da MondoVERSO le offerte adatte a me. Posso cancellarmi quando voglio scrivendo STOP" required><span>Accetto di ricevere su WhatsApp da MondoVERSO le offerte adatte a me. Posso cancellarmi quando voglio scrivendo STOP. <a href="/privacy">Privacy</a></span></label>
+    <label class="spunta largo"><input type="checkbox" name="entry.1266025366" value="Accetto di ricevere su WhatsApp da MondoVERSO le offerte adatte a me. Posso cancellarmi quando voglio scrivendo STOP" required><span>Accetto di ricevere su WhatsApp da MondoVERSO le offerte adatte a me. Posso cancellarmi quando voglio scrivendo STOP. <a href="/policy#privacy">Privacy</a></span></label>
     <div class="largo"><button class="btn primario btn-grande" type="submit">Iscrivimi al radar</button></div>
     <p class="form-msg largo" role="status" aria-live="polite"></p>
   </form>
