@@ -189,6 +189,11 @@ async function main() {
   if (!APIFY_TOKEN) throw new Error('Manca il segreto APIFY_TOKEN');
   if (!SB_KEY && !PROVA) throw new Error('Manca il segreto SUPABASE_SERVICE_KEY');
   nota(`Radar automatico MondoVERSO, ${oggi}${PROVA ? ' (prova: non scrive sul sito)' : ''}`);
+  // La chiave di Supabase funziona? (una lettura con la chiave segreta: se è sbagliata risponde 401)
+  if (SB_KEY) {
+    try { await sb('offerte?select=id&limit=1'); nota('Sito: collegato al database.'); }
+    catch (e) { throw new Error(`la chiave SUPABASE_SERVICE_KEY non funziona (${e.message.slice(0, 80)})`); }
+  }
   const spesa = await spesaDelMese();
   if (spesa) {
     nota(`Apify questo mese: ${spesa.usato.toFixed(2)} $ usati${spesa.limite ? ` su ${spesa.limite} $` : ''}.`);
