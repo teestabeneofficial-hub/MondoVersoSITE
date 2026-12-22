@@ -1,0 +1,54 @@
+# Radar automatico MondoVERSO: ogni mattina alle 6:30 (ora italiana) cerca i voli da Roma
+# e pubblica le offerte sul sito. Si può avviare anche a mano: Actions > Radar automatico > Run workflow.
+name: Radar automatico
+
+on:
+  schedule:
+    # GitHub usa l'ora UTC: 5:30 UTC = 6:30 in inverno, 4:30 UTC = 6:30 con l'ora legale.
+    - cron: '30 5 * * *'
+    - cron: '30 4 * * *'
+  workflow_dispatch:
+    inputs:
+      solo:
+        description: 'Solo alcune ricerche (weekend, gite, ponti, calendario), separate da virgole. Vuoto = il piano di oggi.'
+        required: false
+        default: ''
+      prova:
+        description: 'Prova: cerca ma non pubblica sul sito'
+        type: boolean
+        default: false
+
+concurrency:
+  group: radar
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: È l'ora giusta?
+        id: ora
+        run: |
+          OFFSET=$(TZ=Europe/Rome date +%z)
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "via=si" >> "$GITHUB_OUTPUT";
+          elif [ "${{ github.event.schedule }}" = "30 5 * * *" ] && [ "$OFFSET" = "+0100" ]; then echo "via=si" >> "$GITHUB_OUTPUT";
+          elif [ "${{ github.event.schedule }}" = "30 4 * * *" ] && [ "$OFFSET" = "+0200" ]; then echo "via=si" >> "$GITHUB_OUTPUT";
+          else echo "via=no" >> "$GITHUB_OUTPUT"; echo "Non è l'ora giusta in Italia: salto."; fi
+      - uses: actions/checkout@v4
+        if: steps.ora.outputs.via == 'si'
+      - uses: actions/setup-node@v4
+        if: steps.ora.outputs.via == 'si'
+        with:
+          node-version: 20
+      - name: Cerca e pubblica
+        if: steps.ora.outputs.via == 'si'
+        env:
+          TZ: Europe/Rome
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          MAX_RIGHE: ${{ vars.MAX_RIGHE }}
+          SOGLIA_MESE_USD: ${{ vars.SOGLIA_MESE_USD }}
+          SOLO: ${{ github.event.inputs.solo }}
+          PROVA: ${{ github.event.inputs.prova == 'true' && '1' || '' }}
+        run: node radar/automatico.mjs

@@ -51,3 +51,25 @@ portano alla pagina iniziale.
   in quel file. Nelle pagine legali restano da completare `[DATA]` e `[INDIRIZZO]`.
 - Per un indirizzo Instagram nel piè di pagina: su Vercel, *Settings*, *Environment Variables*,
   aggiungi `INSTAGRAM_URL` con l'indirizzo del profilo.
+
+## Radar automatico (ogni mattina alle 6:30)
+
+Il file `.github/workflows/radar.yml` fa girare `radar/automatico.mjs` su GitHub ogni mattina alle 6:30,
+anche a computer spento. Cerca i voli da Roma con Apify e pubblica le offerte sul sito:
+
+- ogni giorno: il prossimo weekend e, a rotazione, uno dei tre successivi (le 2 mete più economiche);
+- a giorni alterni: una gita in giornata del prossimo sabato o domenica, a rotazione tra 14 città;
+- il lunedì: il prossimo ponte;
+- la domenica il calendario dei weekend di una città, il mercoledì quello delle gite (a rotazione).
+
+Resta nel piano gratuito di Apify: al massimo 110 righe al giorno (circa 0,11 $), e si ferma da solo
+quando la spesa del mese arriva a 3,50 $, così il resto del credito resta per il radar sul computer.
+Le offerte con l'hotel che pubblichi dal radar restano: il radar automatico aggiorna solo il volo.
+Le offerte di solo volo non più controllate da 5 giorni vengono tolte.
+
+**Da fare una volta**, su GitHub: *Settings*, *Secrets and variables*, *Actions*, *New repository secret*:
+- `APIFY_TOKEN`: la chiave API di Apify (Apify Console, *Settings*, *API & Integrations*);
+- `SUPABASE_SERVICE_KEY`: la chiave segreta di Supabase (*Project Settings*, *API Keys*, *Secret keys*).
+
+Per provarlo subito: *Actions*, *Radar automatico*, *Run workflow* (con "Prova" non pubblica nulla).
+Il riepilogo di ogni mattina è nella pagina del giro, su *Actions*.
