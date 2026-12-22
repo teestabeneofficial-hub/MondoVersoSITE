@@ -21,9 +21,9 @@ export default async function handler(req, res) {
   if (!SLUG_OK.test(slug) || !key) { res.statusCode = 404; res.setHeader('Cache-Control', 's-maxage=3600'); res.end(); return; }
   const nome = slug.replace(/-/g, ' ');
   try {
-    // Prima le foto di viaggio e di edifici della città, poi qualsiasi foto con il suo nome
-    let hits = await cerca(nome, key, { category: 'travel' });
-    if (!hits.length) hits = await cerca(nome, key, { category: 'buildings' });
+    // Prima le foto di edifici e monumenti della città, poi quelle di viaggio, poi qualsiasi foto con il suo nome
+    let hits = await cerca(nome, key, { category: 'buildings' });
+    if (!hits.length) hits = await cerca(nome, key, { category: 'travel' });
     if (!hits.length) hits = await cerca(nome, key, {});
     const h = hits.find((x) => String(x.tags || '').toLowerCase().includes(nome.split(' ')[0])) || hits[0];
     if (!h) { res.statusCode = 404; res.setHeader('Cache-Control', 's-maxage=86400'); res.end(); return; }

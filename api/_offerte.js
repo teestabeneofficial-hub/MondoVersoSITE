@@ -121,7 +121,7 @@ export async function fotoCitta(nome, paese, salvata) {
   if (!process.env.PIXABAY_KEY && !process.env.MV_FOTO_PROVA) return null;
   const slug = slugify(nome);
   if (!slug) return null;
-  const u = `${process.env.MV_FOTO_PROVA || SITE}/foto/${slug}.jpg`;
+  const u = `${process.env.MV_FOTO_PROVA || SITE}/foto/${slug}.jpg?v=2`;
   return { foto: u, grande: u, credito: 'Pixabay', pagina: 'https://pixabay.com/' };
 }
 // Le foto di tutte le città di un elenco di offerte, in parallelo
