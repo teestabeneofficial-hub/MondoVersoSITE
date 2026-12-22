@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-22T13:05:00+01:00",
+  "aggiornato": "2026-12-22T18:14:06+01:00",
   "adulti": 2,
   "offerte": [
     {
@@ -112,34 +112,34 @@
             "livello": "typical",
             "numero": "FR 9602",
             "partenza": "2027-01-10T19:45",
-            "prezzoPersona": 59,
+            "prezzoPersona": 61,
             "sulSitoCompagnia": true,
             "tipicoMaxPersona": 80,
             "tipicoMinPersona": 22.5
           },
-          "totalePersona": 157.5,
+          "totalePersona": 159.5,
           "trolleyIncluso": false
         },
         "hotel": {
           "camera": "Camera Matrimoniale Deluxe",
           "camere": 1,
           "cancellazione": false,
-          "condizioni": "Non rimborsabile",
+          "condizioni": "Non rimborsabile, pagamento online al momento della prenotazione",
           "fonte": "Booking.com, prezzo reale per queste date, rilevato il 22/12",
           "foto": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/935552861.webp?k=43e1f0010c3e19f7874743d8f44e9cbef39d180c45388cf8b55b531e925c743a&o=",
           "link": "https://www.booking.com/hotel/es/hostal-filabres.html?checkin=2027-01-08&checkout=2027-01-10&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR",
           "nome": "Hostal Filabres",
           "notti": 2,
-          "prezzoNotte": 55.46,
+          "prezzoNotte": 55.45,
           "recensioni": 25,
           "rilevato": "2026-12-22",
           "stima": false,
-          "totalePersona": 55.46,
+          "totalePersona": 55.45,
           "totaleSoggiorno": 110.91,
           "voto": 8,
           "zona": "Calle de la Sierra de los Filabres 71, Puente de Vallecas, 4,1 km dal centro; metro Nueva Numancia (linea 1) a 250 m"
         },
-        "pacchettoPersona": 212.96,
+        "pacchettoPersona": 214.95,
         "daVedere": [
           "Palacio Real",
           "Prado gratis la sera",
@@ -148,13 +148,13 @@
           "Saldi in Gran Vía"
         ],
         "perche": "Le rebajas di gennaio sono appena partite (dal 7 gennaio) e il sabato sera il Prado è gratis dalle 18:00. Il volo non è economico, ma è l'unica altra meta con voli diretti serali sia all'andata sia al ritorno.",
-        "rilevato": "2026-12-22T09:34:00+01:00",
+        "rilevato": "2026-12-22T15:47:00+01:00",
         "ricontrollo": {
-          "dopo": 212.96,
-          "nota": "Stessi voli: andata ITA AZ 64 invariata (98,50 €), ritorno Ryanair FR 9602 sceso di 3 € (ora 59 €). Hotel cambiato: CasaGoa - 5 habitaciones Madrid Rio non ha più una camera adatta (tutte le doppie hanno il bagno in comune), ora Hostal Filabres, \"Camera Matrimoniale Deluxe\" a 55,46 € a notte (110,91 € in totale), non rimborsabile, 4,1 km dal centro, metro Nueva Numancia a 250 m. Didascalie: cambiati hotel e zona in WhatsApp e Instagram (\"B&B sul parco Madrid Río\" → hostal a Puente de Vallecas), B&B → hostal in daVerificare, e nell'itinerario check-in, metro e taxi (tariffa fissa 33 € da verificare perché l'hostal può essere fuori dalla M-30).",
-          "prima": 212.05,
-          "quando": "2026-12-22T09:34:00+01:00",
-          "variazione": 0.91
+          "dopo": 214.95,
+          "nota": "Stessi voli: andata ITA AZ 64 invariata (98,50 €), ritorno Ryanair FR 9602 salito di 2 € (ora 61 €); camera \"Camera Matrimoniale Deluxe\" dell'Hostal Filabres confermata a 55,45 € a notte (110,91 € in totale, invariato), non rimborsabile. Didascalie: solo prezzi e ora di rilevazione, le frasi restano vere.",
+          "prima": 212.96,
+          "quando": "2026-12-22T15:47:00+01:00",
+          "variazione": 1.99
         }
       }
     },
@@ -190,19 +190,19 @@
             "livello": "typical",
             "numero": "FR 9904",
             "partenza": "2027-01-10T20:00",
-            "prezzoPersona": 120,
+            "prezzoPersona": 107,
             "sulSitoCompagnia": true,
             "tipicoMaxPersona": 130,
             "tipicoMinPersona": 30
           },
-          "totalePersona": 224.5,
+          "totalePersona": 211.5,
           "trolleyIncluso": false
         },
         "hotel": {
           "camera": "Suite",
           "camere": 1,
-          "cancellazione": true,
-          "condizioni": "Cancellazione gratuita prima del 31/12/2026; nessun pagamento prima del 29/12; prezzo con sconto Genius",
+          "cancellazione": false,
+          "condizioni": "Non rimborsabile, pagamento online; prezzo con lo sconto Genius (serve accedere a Booking). La stessa Suite con cancellazione gratuita fino al 30/12 costa 60,71 € a notte",
           "fonte": "Booking.com, prezzo reale per queste date, rilevato il 22/12",
           "foto": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/191325127.webp?k=95b449b70705101707ea9492a59cbf5418091346ca588d456a65e43948c56ab5&o=",
           "link": "https://www.booking.com/hotel/pt/guest-house-avenida-lisboa.html?checkin=2027-01-07&checkout=2027-01-10&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR",
@@ -217,7 +217,7 @@
           "voto": 8.1,
           "zona": "Rua Rodrigues Sampaio 50, Santo António, 1,1 km dal centro; metro Avenida (linea blu) a 400 m"
         },
-        "pacchettoPersona": 306.46,
+        "pacchettoPersona": 293.46,
         "daVedere": [
           "Mosteiro dos Jerónimos",
           "Castelo de São Jorge",
@@ -226,13 +226,13 @@
           "Feira da Ladra"
         ],
         "perche": "Tre notti nella capitale più mite d'Europa a gennaio, con i saldi, la Feira da Ladra il sabato e i pastéis de nata di Belém. Il venerdì sera non ci sono voli diretti: si parte giovedì, e la suite con bagno privato a 55 € a notte compensa un volo caro.",
-        "rilevato": "2026-12-22T09:34:00+01:00",
+        "rilevato": "2026-12-22T15:47:00+01:00",
         "ricontrollo": {
-          "dopo": 306.46,
-          "nota": "Stessi voli: andata TAP TP 837 invariata (104,50 €), ritorno Ryanair FR 9904 sceso di 6 € (ora 120 €). Camera cambiata: Suite — le camere matrimoniali della Guest House Avenida hanno il bagno in comune, ora \"Suite\" con bagno privato a 54,64 € a notte (163,92 € per 3 notti, +21,86 € a notte), cancellazione gratuita prima del 31/12. Didascalie: in \"perché\" l'hotel a 33 € → la suite a 55 € a notte; in daVerificare la tariffa ora è cancellabile gratis.",
-          "prima": 279.68,
-          "quando": "2026-12-22T09:34:00+01:00",
-          "variazione": 26.78
+          "dopo": 293.46,
+          "nota": "Stessi voli: andata TAP TP 837 invariata (104,50 €), ritorno Ryanair FR 9904 sceso di 13 € (ora 107 €); camera \"Suite\" della Guest House Avenida confermata a 54,64 € a notte (163,92 € per 3 notti), ma questa tariffa è non rimborsabile con sconto Genius: la Suite con cancellazione gratuita fino al 30/12 costa 60,71 € a notte. Didascalie: nel blocco hotel e in daVerificare \"cancellazione gratuita\" → \"non rimborsabile\".",
+          "prima": 306.46,
+          "quando": "2026-12-22T15:47:00+01:00",
+          "variazione": -13
         }
       }
     },
@@ -328,10 +328,10 @@
             "livello": "typical",
             "numero": "U24942",
             "partenza": "2027-01-08T19:30",
-            "prezzoPersona": 35,
+            "prezzoPersona": 50,
             "sulSitoCompagnia": true,
             "tipicoMaxPersona": 150,
-            "tipicoMinPersona": 35
+            "tipicoMinPersona": 37.5
           },
           "ritorno": {
             "a": "FCO",
@@ -342,7 +342,7 @@
             "livello": "typical",
             "numero": "FR200",
             "partenza": "2027-01-10T22:20",
-            "prezzoPersona": 90,
+            "prezzoPersona": 78,
             "sulSitoCompagnia": true,
             "tipicoMaxPersona": 95,
             "tipicoMinPersona": 32.5
@@ -352,24 +352,24 @@
         "hotel": {
           "camera": "Camera Matrimoniale",
           "camere": 1,
-          "cancellazione": true,
-          "condizioni": "Cancellazione gratuita fino al 05/01 compreso, nessun pagamento prima del 04/01; prezzo con lo sconto Offerta Inizio 2027 e Booking.com paga",
-          "fonte": "Booking.com, prezzo reale per queste date (camera per 2 adulti, tasse come mostrate da Booking), rilevato il 15/12",
+          "cancellazione": false,
+          "condizioni": "Non rimborsabile, pagamento online; prezzo con lo sconto Offerta Inizio 2027 e Booking.com paga",
+          "fonte": "Booking.com, prezzo reale per queste date (camera per 2 adulti, tasse come mostrate da Booking), rilevato il 22/12",
           "foto": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/223806109.webp?k=09bce85a22083b16df8a4e1f582a281fea38815834747b331a429d2198c6d120&o=",
           "link": "https://www.booking.com/hotel/fr/grand-des-gobelins.html?checkin=2027-01-08&checkout=2027-01-10&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR",
           "nome": "Grand Hôtel Des Gobelins",
           "notti": 2,
-          "prezzoNotte": 95.01,
-          "recensioni": 2089,
-          "rilevato": "2026-12-15",
+          "prezzoNotte": 93.01,
+          "recensioni": 2094,
+          "rilevato": "2026-12-22",
           "stima": false,
-          "totalePersona": 95.01,
-          "totaleSoggiorno": 190.03,
+          "totalePersona": 93.01,
+          "totaleSoggiorno": 186.01,
           "voto": 8.2,
           "zona": "57 bd Saint-Marcel, XIII arrondissement, 2,1 km dal centro, metro Les Gobelins"
         },
-        "pacchettoPersona": 220.01,
-        "prezzoPersona": 125,
+        "pacchettoPersona": 221.01,
+        "prezzoPersona": 128,
         "daVedere": [
           "Torre Eiffel",
           "Museo del Louvre",
@@ -377,15 +377,15 @@
           "Notre-Dame e Île de la Cité",
           "Crêpes e croissant"
         ],
-        "rilevato": "2026-12-15T18:36:00+01:00",
+        "sogliaMotivo": "Il 20% dei 18 prezzi visti negli ultimi 60 giorni è sotto questa cifra.",
+        "rilevato": "2026-12-22T15:47:00+01:00",
         "ricontrollo": {
-          "dopo": 220.01,
-          "nota": "Andata easyJet U24942 scesa di 6 € (ora 35 €), ritorno Ryanair FR200 salito di 20 € (ora 90 €); camera \"Camera Matrimoniale\" confermata ma salita a 95,01 € a notte (+21,41 €, sopra il limite di 80 €), con cancellazione gratuita fino al 05/01; tolta l'alternativa Residhome non ricontrollata.",
-          "prima": 184.6,
-          "quando": "2026-12-15T18:36:00+01:00",
-          "variazione": 35.41
-        },
-        "sogliaMotivo": "Il 20% dei 18 prezzi visti negli ultimi 60 giorni è sotto questa cifra."
+          "dopo": 221.01,
+          "nota": "Stessi voli: andata easyJet U24942 salita di 15 € (ora 50 €), ritorno Ryanair FR200 sceso di 12 € (ora 78 €); camera \"Camera Matrimoniale\" confermata e scesa a 93,01 € a notte (−2 €, ancora sopra il limite di 80 €), ma la tariffa a questo prezzo è non rimborsabile (con cancellazione gratuita fino al 31/12 costa 132,73 € a notte). Didascalie: \"Sotto il prezzo abituale\" → \"Prezzo nella media\" (128 € è sopra la soglia di 127 €) e titolo dell'offerta a 128 €; corretto il blocco hotel (tariffa non rimborsabile).",
+          "prima": 220.01,
+          "quando": "2026-12-22T15:47:00+01:00",
+          "variazione": 1
+        }
       }
     },
     {
@@ -454,6 +454,7 @@
           "Grossmünster",
           "Fonduta e cioccolato"
         ],
+        "sogliaMotivo": "Il 20% dei 18 prezzi visti negli ultimi 60 giorni è sotto questa cifra.",
         "rilevato": "2026-12-18T10:06:00+01:00",
         "ricontrollo": {
           "dopo": 205.78,
@@ -461,8 +462,7 @@
           "prima": 181.4,
           "quando": "2026-12-18T10:06:00+01:00",
           "variazione": 24.38
-        },
-        "sogliaMotivo": "Il 20% dei 18 prezzi visti negli ultimi 60 giorni è sotto questa cifra."
+        }
       }
     },
     {
@@ -531,6 +531,7 @@
           "Mercato della Boqueria",
           "Tapas e paella"
         ],
+        "sogliaMotivo": "Il 20% dei 22 prezzi visti negli ultimi 60 giorni è sotto questa cifra.",
         "rilevato": "2026-12-18T07:12:00+01:00",
         "ricontrollo": {
           "dopo": 131.69,
@@ -538,8 +539,7 @@
           "prima": 114.55,
           "quando": "2026-12-18T07:12:00+01:00",
           "variazione": 17.14
-        },
-        "sogliaMotivo": "Il 20% dei 22 prezzi visti negli ultimi 60 giorni è sotto questa cifra."
+        }
       }
     },
     {
@@ -609,6 +609,7 @@
           "Notre-Dame e Île de la Cité",
           "Crêpes e croissant"
         ],
+        "sogliaMotivo": "Il 20% dei 23 prezzi visti negli ultimi 60 giorni è sotto questa cifra.",
         "rilevato": "2026-12-22T09:34:00+01:00",
         "ricontrollo": {
           "dopo": 236.27,
@@ -616,8 +617,7 @@
           "prima": 212.32,
           "quando": "2026-12-22T09:34:00+01:00",
           "variazione": 23.95
-        },
-        "sogliaMotivo": "Il 20% dei 23 prezzi visti negli ultimi 60 giorni è sotto questa cifra."
+        }
       }
     }
   ],
@@ -2044,5 +2044,7 @@
       "nome": "Pasqua e Pasquetta",
       "ritorno": "2027-03-29"
     }
-  ]
+  ],
+  "righe": [],
+  "calendari": []
 }
