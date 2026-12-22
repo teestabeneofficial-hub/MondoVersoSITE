@@ -73,3 +73,11 @@ Le offerte di solo volo non più controllate da 5 giorni vengono tolte.
 
 Per provarlo subito: *Actions*, *Radar automatico*, *Run workflow* (con "Prova" non pubblica nulla).
 Il riepilogo di ogni mattina è nella pagina del giro, su *Actions*.
+
+## Offerte della Bacheca MondoVERSO (automatico)
+
+Ogni giorno alle 12:13 e alle 18:13 un'attività programmata di Claude ("Offerte della Bacheca sul sito")
+legge le offerte già verificate della Bacheca su claude.ai (proposte della settimana e last minute) e le
+scrive in `radar/bacheca.json`. Quando il file cambia, GitHub (`.github/workflows/bacheca.yml`) lancia
+`radar/importa-bacheca.mjs`, che le pubblica sul sito con volo, hotel, link per prenotare e cose da vedere.
+Non costa credito Apify: i prezzi sono quelli della Bacheca.
