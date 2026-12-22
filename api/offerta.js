@@ -7,7 +7,7 @@ import {
   SITE, WHATSAPP_CHAT, esc, euro, price, priceNote, offerPath, cityPath, today, fmtDayLong, fmtRange, nightsWord,
   rest, daysBetween, fotoCitta, caricaCitta, fotoPerOfferte, sconto, num, isLastMinute, send, relTime,
 } from './_offerte.js';
-import { affiliato, campagna, cercaHotel, cercaEsperienze, cercaVoli } from './_affiliati.js';
+import { affiliato, campagna, cercaHotel, cercaEsperienze, cercaVoli, kiwiVoli } from './_affiliati.js';
 import { page, card, tipo, saveButton, avvisiForm, breadcrumbs, empty, waIcon, come, esperienze, guidaPratica, servizi } from './_layout.js';
 
 const ID_OK = /^[A-Za-z0-9][A-Za-z0-9-]{2,120}$/;
@@ -151,8 +151,9 @@ ${bc.html}
     ${volo('Ritorno', o.ritorno, o.ora_ritorno, o.arrivo_ritorno, o.aeroporto_ritorno || o.destinazione, o.origine, o.compagnia_ritorno || o.compagnia, o.volo_ritorno, o.prezzo_ritorno, linkBack, 'Prenota il ritorno')}
   </div>
   <div class="card confronta">
-    <div class="riga-testa"><h3>Altri orari e compagnie</h3><a class="btn" href="${esc(linkConfronta)}" target="_blank" rel="sponsored noopener">Confronta su Kayak</a></div>
-    <p class="nota">Si apre Kayak con le stesse date e gli stessi aeroporti: vedi tutti i voli e le compagnie, anche con scalo. Il nostro volo qui sopra è il più conveniente con orari comodi che abbiamo trovato.</p>
+    <h3>Altri orari e compagnie</h3>
+    <p class="nota">Si apre la ricerca con le stesse date e gli stessi aeroporti: vedi tutti i voli e le compagnie, anche con scalo. Il nostro volo qui sopra è il più conveniente con orari comodi che abbiamo trovato.</p>
+    <div class="bottoni"><a class="btn" href="${esc(linkConfronta)}" target="_blank" rel="sponsored noopener">Confronta su Kayak</a><a class="btn" href="${esc(kiwiVoli({ da: o.origine, a: dest, andata: o.andata, ritorno: o.ritorno, adulti: nAd, sub: `sito_${o.citta_slug}` }))}" target="_blank" rel="sponsored noopener">Cerca su Kiwi.com</a></div>
   </div>
   <div class="card">
     <h3>Bagagli</h3>

@@ -9,7 +9,19 @@ export const STAY22_AID = process.env.STAY22_AID || 'mondoverso';
 // Tutti i link affiliati di MondoVERSO in un posto solo.
 // Stay22 (codice "mondoverso"): hotel, esperienze GetYourGuide, ricerche voli Kayak → funzioni qui sotto.
 // Travelpayouts: link brevi già pronti, creati da Andre nel suo account.
-export const KIWI = 'https://kiwi.tpx.gr/OncimOIu';           // Kiwi.com: voli scontati da Roma
+export const TP_MARKER = process.env.TP_MARKER || '713942';  // Partner ID Travelpayouts di Andre
+export const KIWI = 'https://kiwi.tpx.gr/OncimOIu';           // Kiwi.com: voli scontati da Roma (pagina generale)
+
+// Kiwi.com con tratta, date e persone già inserite (link affiliato Travelpayouts, formato verificato:
+// porta alla ricerca di Kiwi con affilid che contiene il Partner ID)
+export function kiwiVoli({ da, a, andata, ritorno, adulti = 1, sub = 'sito' }) {
+  if (!/^[A-Z]{3}$/.test(String(da || '')) || !/^[A-Z]{3}$/.test(String(a || '')) || !andata) return KIWI;
+  const k = new URLSearchParams({ from: da, to: a, departure: andata });
+  if (ritorno) k.set('return', ritorno);
+  k.set('adults', String(adulti)); k.set('lang', 'it'); k.set('currency', 'EUR');
+  const s = String(sub).replace(/[^A-Za-z0-9_]/g, '_').slice(0, 40);
+  return `https://c111.travelpayouts.com/click?shmarker=${TP_MARKER}.${s}&promo_id=3791&source_type=customlink&type=click&custom_url=${encodeURIComponent('https://www.kiwi.com/deep?' + k.toString())}`;
+}
 export const SERVIZI = [                                       // servizi utili per il viaggio (Travelpayouts)
   { nome: 'Airalo', ico: '📱', testo: 'eSIM per internet all\'estero, senza costi di roaming', url: 'https://airalo.tpx.gr/OPVeiRJJ' },
   { nome: 'Welcome Pickups', ico: '🚕', testo: 'Transfer prenotato dall\'aeroporto all\'hotel', url: 'https://tpx.gr/mYYGygma' },
