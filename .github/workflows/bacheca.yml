@@ -1,0 +1,28 @@
+# Offerte della Bacheca MondoVERSO sul sito: parte da sola quando l'attività programmata di Claude
+# aggiorna radar/bacheca.json (ogni giorno), oppure a mano da Actions > Offerte dalla Bacheca > Run workflow.
+name: Offerte dalla Bacheca
+
+on:
+  push:
+    branches: [main]
+    paths: ['radar/bacheca.json']
+  workflow_dispatch:
+
+concurrency:
+  group: bacheca
+  cancel-in-progress: false
+
+jobs:
+  importa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Pubblica sul sito
+        env:
+          TZ: Europe/Rome
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: node radar/importa-bacheca.mjs
