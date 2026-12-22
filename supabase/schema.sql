@@ -122,6 +122,47 @@ drop policy if exists "admin gestisce le foto" on storage.objects;
 create policy "admin gestisce le foto" on storage.objects for delete using (bucket_id = 'racconti' and public.is_admin());
 
 -- =====================================================================
+--  Versione 2 (radar dei voli 10): pagine offerta, formati, calendario prezzi.
+--  Aggiunge solo colonne e tabelle nuove: i dati già pubblicati restano.
+-- =====================================================================
+alter table public.offerte add column if not exists link_andata text;
+alter table public.offerte add column if not exists link_ritorno text;
+alter table public.offerte add column if not exists compagnia_ritorno text;
+alter table public.offerte add column if not exists volo_ritorno text;
+alter table public.offerte add column if not exists aeroporto_andata text;
+alter table public.offerte add column if not exists aeroporto_ritorno text;
+alter table public.offerte add column if not exists prezzo_andata numeric;
+alter table public.offerte add column if not exists prezzo_ritorno numeric;
+alter table public.offerte add column if not exists trolley boolean;
+alter table public.offerte add column if not exists persone int default 1;
+alter table public.offerte add column if not exists ricorrenza text;          -- nome della festa, per i ponti
+alter table public.offerte add column if not exists livello_prezzo text;      -- basso, nella norma, alto (Google)
+alter table public.offerte add column if not exists hotel_info text;          -- stelle, voto, distanza dal centro
+alter table public.offerte add column if not exists hotel_fonte text;         -- sito su cui prenotare l'hotel
+alter table public.offerte add column if not exists attivita jsonb default '[]'::jsonb;
+alter table public.offerte add column if not exists ristoranti jsonb default '[]'::jsonb;
+create index if not exists offerte_citta_idx on public.offerte (citta_slug, andata);
+create index if not exists offerte_formula_idx on public.offerte (formula, andata);
+
+-- Calendario dei prezzi: il volo andata e ritorno più economico per ogni data
+create table if not exists public.calendario (
+  id text primary key,
+  origine text not null, origine_nome text,
+  citta text not null, citta_slug text not null, paese text,
+  formula text not null default 'ven',          -- ven = weekend, giorno = gita in giornata
+  data date not null, ritorno date not null, notti int,
+  prezzo numeric not null,                      -- a persona, andata e ritorno, a qualsiasi orario
+  piu_economico boolean default false,
+  aggiornato_il timestamptz default now()
+);
+create index if not exists calendario_citta_idx on public.calendario (citta_slug, formula, data);
+alter table public.calendario enable row level security;
+drop policy if exists "calendario visibile a tutti" on public.calendario;
+create policy "calendario visibile a tutti" on public.calendario for select using (true);
+drop policy if exists "calendario gestito dall'admin" on public.calendario;
+create policy "calendario gestito dall'admin" on public.calendario for all using (public.is_admin()) with check (public.is_admin());
+
+-- =====================================================================
 --  ULTIMO PASSO: diventa amministratore.
 --  1. Registrati sul sito (pagina Accedi) con la tua email.
 --  2. Sostituisci qui sotto LA_TUA_EMAIL e premi di nuovo Run.

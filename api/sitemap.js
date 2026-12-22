@@ -1,21 +1,22 @@
-/**
- * MondoVERSO: mappa del sito sempre aggiornata.
- * Le pagine città arrivano da Supabase (tabella "citta"), pubblicate dal radar.
- */
-const SUPABASE_URL = process.env.SUPABASE_URL || 'https://xssiiwontwrddcexfyvs.supabase.co';
-const SUPABASE_KEY = process.env.SUPABASE_KEY || 'sb_publishable_x4yu2ZdVMscmzgsN7k1f8Q_zfEyDRNg';
-const SITE = 'https://www.mondoverso.com';
+/** MondoVERSO: mappa del sito per Google, /sitemap.xml, con le offerte e le città di oggi. */
+import { SITE, offerteValide, caricaCitta, caricaCalendario, RACCOLTE, offerPath, cityPath, today } from './_offerte.js';
 
 export default async function handler(req, res) {
-  const pages = ['/', '/guida', '/racconta', '/privacy', '/cookie', '/termini', '/contatti'];
-  let cities = [];
-  try {
-    const r = await fetch(`${SUPABASE_URL}/rest/v1/citta?select=slug,aggiornata_il`, { headers: { apikey: SUPABASE_KEY } });
-    if (r.ok) cities = await r.json();
-  } catch (e) { cities = []; }
-  const urls = pages.map((p) => `<url><loc>${SITE}${p}</loc><changefreq>${p === '/' ? 'daily' : 'monthly'}</changefreq></url>`)
-    .concat(cities.map((c) => `<url><loc>${SITE}/citta/${encodeURIComponent(c.slug)}</loc>${c.aggiornata_il ? `<lastmod>${String(c.aggiornata_il).slice(0, 10)}</lastmod>` : ''}<changefreq>daily</changefreq></url>`));
+  const [offers, citta, cal] = await Promise.all([offerteValide(), caricaCitta(), caricaCalendario()]);
+  const oggi = today();
+  const slugs = new Set([...offers.map((o) => o.citta_slug), ...cal.map((c) => c.citta_slug), ...citta.map((c) => c.slug)]);
+  const urls = [
+    ['/', 'daily', '1.0'], ['/offerte', 'daily', '0.9'],
+    ...RACCOLTE.filter((r) => r.slug && !r.privata).map((r) => [`/offerte/${r.slug}`, 'daily', '0.8']),
+    ['/calendario', 'daily', '0.8'], ['/destinazioni', 'daily', '0.7'], ['/sorprendimi', 'weekly', '0.5'],
+    ['/guida', 'monthly', '0.5'], ['/come-funziona', 'monthly', '0.4'], ['/contatti', 'yearly', '0.2'],
+    ...[...slugs].filter(Boolean).map((s) => [cityPath(s), 'daily', '0.8']),
+    ...offers.map((o) => [offerPath(o.id), 'daily', '0.6', (o.pubblicata_il || oggi).slice(0, 10)]),
+  ];
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
-  res.setHeader('Cache-Control', 's-maxage=3600, stale-while-revalidate=86400');
-  res.status(200).send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join('')}</urlset>`);
+  res.setHeader('Cache-Control', 's-maxage=3600');
+  res.end(`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(([p, f, pr, lm]) => `<url><loc>${SITE}${p.replace(/&/g, '&amp;')}</loc><lastmod>${lm || oggi}</lastmod><changefreq>${f}</changefreq><priority>${pr}</priority></url>`).join('\n')}
+</urlset>`);
 }
