@@ -1,36 +1,47 @@
 /**
  * MondoVERSO: la pagina di un'offerta, /offerta/<id>.
  * Generata dal server, così WhatsApp, Instagram e Google vedono titolo, prezzo e foto senza JavaScript.
+ * Spiega passo per passo come si prenota e cosa succede dopo ogni clic.
  */
 import {
-  SITE, WHATSAPP, esc, euro, price, priceNote, offerPath, cityPath, today, fmtDay, fmtDayLong, fmtRange, nightsWord,
+  SITE, WHATSAPP_CHAT, esc, euro, price, priceNote, offerPath, cityPath, today, fmtDayLong, fmtRange, nightsWord,
   rest, daysBetween, fotoCitta, caricaCitta, fotoPerOfferte, sconto, num, isLastMinute, send, relTime,
 } from './_offerte.js';
-import { page, card, tipo, saveButton, avvisiForm, breadcrumbs, empty, waIcon } from './_layout.js';
+import { page, card, tipo, saveButton, avvisiForm, breadcrumbs, empty, waIcon, come } from './_layout.js';
 
 const ID_OK = /^[A-Za-z0-9][A-Za-z0-9-]{2,120}$/;
 const persone = (o) => Math.max(1, Number(o.persone) || 1);
+const compagniaDi = (link) => {
+  const u = String(link || '');
+  if (/ryanair\./.test(u)) return 'Ryanair';
+  if (/easyjet\./.test(u)) return 'easyJet';
+  if (/wizzair\./.test(u)) return 'Wizz Air';
+  if (/google\.[a-z.]+\/travel/.test(u)) return 'Google Voli';
+  return '';
+};
 
-function leg(label, day, dep, arr, from, to, airline, flight, perPerson, link, cta) {
-  return `<article class="leg">
-  <header><h3>${esc(label)}</h3><p>${esc(fmtDayLong(day))}</p></header>
-  <div class="leg-route">
+function volo(label, day, dep, arr, from, to, airline, flight, perPerson, link, cta) {
+  const sito = compagniaDi(link);
+  return `<article class="card volo">
+  <div class="volo-testa"><h3>${esc(label)}</h3><span>${esc(fmtDayLong(day))}</span></div>
+  <div class="rotta">
     <div><strong>${esc(dep || '--:--')}</strong><span>${esc(from || '')}</span></div>
     <svg viewBox="0 0 64 16" aria-hidden="true"><path d="M2 8h52" stroke="currentColor" stroke-width="2" stroke-dasharray="3 4"/><path d="M50 3l8 5-8 5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
     <div><strong>${esc(arr || '--:--')}</strong><span>${esc(to || '')}</span></div>
   </div>
-  <p class="leg-meta">${esc([airline, flight].filter(Boolean).join(', volo ') || 'Compagnia sul link')}</p>
-  <footer>
-    ${num(perPerson) != null ? `<p class="leg-price">${esc(euro(perPerson))}<span>a persona</span></p>` : '<p></p>'}
-    ${link ? `<a class="btn btn-orange" href="${esc(link)}" target="_blank" rel="sponsored noopener">${esc(cta)}</a>` : ''}
-  </footer>
+  <p class="dettaglio">${esc([airline, flight ? `volo ${flight}` : ''].filter(Boolean).join(', ') || 'La compagnia è indicata sul sito di prenotazione')}</p>
+  <div class="piede">
+    ${num(perPerson) != null ? `<span class="euro">${esc(euro(perPerson))}<small>a persona</small></span>` : '<span></span>'}
+    ${link ? `<a class="btn primario" href="${esc(link)}" target="_blank" rel="sponsored noopener">${esc(cta)}</a>` : ''}
+  </div>
+  ${link && sito ? `<p class="nota">Si apre ${sito === 'Google Voli' ? 'Google Voli, con la ricerca di questo volo' : `il sito di ${esc(sito)}`} in una nuova scheda.</p>` : ''}
 </article>`;
 }
 
-function places(list, citta) {
-  return `<ul class="places">${list.slice(0, 10).map((p) => {
+function luoghi(list, citta) {
+  return `<ul class="luoghi">${list.slice(0, 10).map((p) => {
     const maps = p.maps || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.nome} ${citta}`)}`;
-    const voto = num(p.voto) != null ? `${String(p.voto).replace('.', ',')} su 5${p.recensioni ? `, ${Number(p.recensioni).toLocaleString('it-IT')} recensioni` : ''}` : '';
+    const voto = num(p.voto) != null ? `${String(p.voto).replace('.', ',')} su 5${p.recensioni ? `, ${Number(p.recensioni).toLocaleString('it-IT')} recensioni su Google` : ''}` : '';
     return `<li><a href="${esc(maps)}" target="_blank" rel="noopener">${esc(p.nome)}</a>${voto ? `<span>${esc(voto)}</span>` : ''}</li>`;
   }).join('')}</ul>`;
 }
@@ -54,7 +65,7 @@ function offerPage(o, x) {
   ].filter(Boolean).join(' ');
   const share = `${t} a ${o.citta} da ${da}, ${quando}: ${euro(p)} a persona. ${url}`;
   const linkOut = o.link_andata || o.link_volo, linkBack = o.link_ritorno || '';
-  const bc = breadcrumbs([['/', 'MondoVERSO'], [cityPath(o.citta_slug), `Voli per ${o.citta}`], [path, `${t}, ${quando}`]]);
+  const bc = breadcrumbs([['/', 'Home'], [cityPath(o.citta_slug), `Voli per ${o.citta}`], [path, `${t}, ${quando}`]]);
   const jsonld = {
     '@context': 'https://schema.org', '@type': 'TouristTrip', name: `${t} a ${o.citta}`, description: descr, url,
     image: foto || undefined, touristType: sameDay ? 'Day trip' : 'City break',
@@ -69,112 +80,106 @@ function offerPage(o, x) {
   const att = Array.isArray(o.attivita) ? o.attivita : [], ris = Array.isArray(o.ristoranti) ? o.ristoranti : [];
   const altre = x.dates.filter((d) => d.id !== o.id).slice(0, 14);
   const guida = `/guida?citta=${encodeURIComponent(o.citta)}&codice=${encodeURIComponent(o.id)}`;
+  const haHotel = !sameDay && (o.hotel || o.link_hotel);
+
+  // I passi per prenotare, nell'ordine giusto per questa offerta
+  const passi = [
+    [linkBack ? 'Prenota il volo di andata' : 'Prenota il volo', `Premi ${linkBack ? '"Prenota l\'andata"' : '"Prenota andata e ritorno"'} qui sotto: si apre il sito della compagnia con data e passeggeri già inseriti. Scegli i bagagli e paghi lì.`],
+    linkBack ? ['Prenota il volo di ritorno', 'Torna su questa pagina e premi "Prenota il ritorno". È un volo separato, scelto perché è il più economico con orari comodi.'] : null,
+    haHotel ? ['Prenota l\'hotel', o.hotel ? `Premi "Prenota l'hotel": si apre Booking con ${esc(o.hotel)}, le date e le persone già inseriti.` : 'Premi "Cerca l\'hotel": si apre Booking con le date e le persone già inserite.'] : null,
+    ['Chiedi la guida gratis', 'Compila il modulo della guida: ti mandiamo su WhatsApp il programma ora per ora, partendo dai tuoi orari.'],
+  ].filter(Boolean);
 
   const body = `
-${scaduta ? `<p class="banner-old"><span class="wrap">Questa offerta è passata. Guarda le <a href="${cityPath(o.citta_slug)}">date nuove per ${esc(o.citta)}</a> o le <a href="/offerte">offerte di oggi</a>.</span></p>` : ''}
-<section class="offer-head">
-  <div class="wrap">
-    ${bc.html}
-    <div class="offer-grid">
-      <div class="offer-photo">
-        ${foto ? `<img src="${esc(foto)}" alt="${esc(o.citta)}" width="960" height="640" fetchpriority="high" onerror="this.remove()">` : ''}
-        <span class="card-initial">${esc(String(o.citta).slice(0, 1))}</span>
-        <span class="tag">${esc(t)}</span>
-        ${sc >= 10 ? `<span class="tag tag-deal">−${sc}% rispetto al solito</span>` : isLastMinute(o, oggi) ? '<span class="tag tag-hot">Last minute</span>' : ''}
-      </div>
-      <div class="offer-info">
-        <h1><span class="offer-type">${esc(t)} a</span> ${esc(o.citta)}</h1>
-        <p class="offer-when">${esc(quando)}, ${esc(nightsWord(notti))}, da ${esc(da)}</p>
-        <div class="offer-price">
-          <span class="price">${esc(euro(p))}</span>
-          <span class="price-note">${esc(priceNote(o))}${n > 1 ? `, controllato per ${n} persone` : ''}</span>
-          ${num(o.prezzo_abituale) && num(o.prezzo_abituale) > p ? `<span class="price-was">di solito ${esc(euro(o.prezzo_abituale))}</span>` : o.affare ? `<span class="price-was is-low">${esc(o.affare)}</span>` : ''}
-        </div>
-        <ul class="offer-facts">
-          ${o.ora_andata ? `<li>Andata alle ${esc(o.ora_andata)}${o.compagnia ? ` con ${esc(o.compagnia)}` : ''}</li>` : ''}
-          ${o.ora_ritorno ? `<li>Ritorno alle ${esc(o.ora_ritorno)}${o.compagnia_ritorno && o.compagnia_ritorno !== o.compagnia ? ` con ${esc(o.compagnia_ritorno)}` : ''}</li>` : ''}
-          <li>${o.trolley ? 'Trolley in cabina incluso' : o.trolley === false ? 'Trolley in cabina da aggiungere' : 'Borsa piccola inclusa, trolley da controllare'}</li>
-          ${o.completo && o.hotel ? `<li>Hotel ${esc(o.hotel)}</li>` : ''}
-        </ul>
-        <div class="offer-actions">
-          ${linkOut ? `<a class="btn btn-orange btn-big" href="#volo">Prenota il volo</a>` : ''}
-          ${saveButton(o.id, true)}
-          <a class="btn btn-line" href="https://wa.me/?text=${encodeURIComponent(share)}" target="_blank" rel="noopener">${waIcon()}<span>Invia a un amico</span></a>
-          <button class="btn btn-line" type="button" data-copy-link="${esc(url)}" data-share-text="${esc(share)}">Copia il link</button>
-        </div>
-        <p class="offer-checked">${o.pubblicata_il ? `Prezzo controllato ${esc(relTime(o.pubblicata_il))}. ` : ''}Può cambiare sul sito della compagnia.</p>
-      </div>
+${scaduta ? `<p class="banner-old">Questa offerta è passata. Guarda le <a href="${cityPath(o.citta_slug)}">date nuove per ${esc(o.citta)}</a> o le <a href="/offerte">offerte di oggi</a>.</p>` : ''}
+${bc.html}
+<section class="card offerta-testa">
+  <div class="foto">
+    ${foto ? `<img src="${esc(foto)}" alt="${esc(o.citta)}" fetchpriority="high" onerror="this.remove()">` : ''}
+    <span class="su"><span class="chip">${esc(t)}</span>${sc >= 10 ? `<span class="chip arancio">−${sc}% rispetto al solito</span>` : isLastMinute(o, oggi) ? '<span class="chip arancio">Last minute</span>' : ''}</span>
+  </div>
+  <div class="info">
+    <span class="tipo">${esc(t)} da ${esc(da)}</span>
+    <h1>${esc(o.citta)}</h1>
+    <p class="quando">📅 ${esc(quando)}, ${esc(nightsWord(notti))}</p>
+    <div class="prezzo-box">
+      <b>${esc(euro(p))}</b>
+      <span>${esc(priceNote(o))}${n > 1 ? `. Prezzo controllato per ${n} persone e diviso a testa` : ''}</span>
+      ${num(o.prezzo_abituale) && num(o.prezzo_abituale) > p ? `<span class="ok">Di solito costa ${esc(euro(o.prezzo_abituale))}</span>` : o.affare ? `<span class="ok">${esc(o.affare)}</span>` : ''}
     </div>
+    <div class="bottoni">
+      ${linkOut ? '<a class="btn primario btn-grande" href="#prenota">Come prenotare</a>' : ''}
+      ${saveButton(o.id, true)}
+      <a class="btn btn-wa" href="https://wa.me/?text=${encodeURIComponent(share)}" target="_blank" rel="noopener">${waIcon()}<span>Invia a un amico</span></a>
+      <button class="btn" type="button" data-copy-link="${esc(url)}" data-share-text="${esc(share)}">Copia il link</button>
+    </div>
+    <p class="aggiornata-box">${o.pubblicata_il ? `Prezzo controllato ${esc(relTime(o.pubblicata_il))}. ` : ''}Sul sito della compagnia il prezzo può essere cambiato: controllalo prima di pagare.</p>
   </div>
 </section>
 
-<section class="section" id="volo" aria-labelledby="vTitle">
-  <div class="wrap">
-    <div class="section-head"><h2 id="vTitle">${sameDay ? 'I voli della giornata' : 'I voli'}</h2></div>
-    <p class="section-intro">${linkBack ? 'Andata e ritorno si prenotano separatamente, ognuno con il suo link: date e passeggeri sono già inseriti.' : 'Il link apre la prenotazione con date e passeggeri già inseriti.'}${n > 1 ? ` Prezzi controllati per ${n} persone e divisi a testa.` : ''}${sameDay ? ' Il volo di ritorno parte la sera dello stesso giorno.' : ''}</p>
-    <div class="legs">
-      ${leg('Andata', o.andata, o.ora_andata, o.arrivo_andata, o.origine, o.aeroporto_andata || o.destinazione, o.compagnia, o.volo, o.prezzo_andata, linkOut, linkBack ? 'Prenota l’andata' : 'Prenota andata e ritorno')}
-      ${leg('Ritorno', o.ritorno, o.ora_ritorno, o.arrivo_ritorno, o.aeroporto_ritorno || o.destinazione, o.origine, o.compagnia_ritorno || o.compagnia, o.volo_ritorno, o.prezzo_ritorno, linkBack, 'Prenota il ritorno')}
-    </div>
-    <ul class="bags">
-      <li class="is-yes">Borsa piccola sotto il sedile: inclusa</li>
-      <li class="${o.trolley ? 'is-yes' : 'is-maybe'}">${o.trolley ? 'Trolley in cabina: incluso nel prezzo' : o.trolley === false ? 'Trolley in cabina: da aggiungere sul sito della compagnia' : 'Trolley in cabina: controlla sul sito della compagnia'}</li>
-      <li class="is-maybe">Bagaglio da stiva: da aggiungere se ti serve</li>
+<section class="sezione" id="prenota" aria-labelledby="prenotaTitle">
+  <h2 id="prenotaTitle">Come prenotare, passo per passo</h2>
+  ${come(passi, 'I passi da seguire', true)}
+</section>
+
+<section class="sezione" aria-labelledby="voliTitle">
+  <h2 id="voliTitle">${sameDay ? 'I voli della giornata' : 'I voli'}</h2>
+  <p class="nota">${linkBack ? 'Andata e ritorno sono due voli separati, ognuno con il suo pulsante.' : 'Un solo pulsante per andata e ritorno.'}${sameDay ? ' Il ritorno parte la sera dello stesso giorno.' : ''} Gli orari sono quelli di partenza e di arrivo, ora locale.</p>
+  <div class="voli">
+    ${volo('Andata', o.andata, o.ora_andata, o.arrivo_andata, o.origine, o.aeroporto_andata || o.destinazione, o.compagnia, o.volo, o.prezzo_andata, linkOut, linkBack ? 'Prenota l’andata' : 'Prenota andata e ritorno')}
+    ${volo('Ritorno', o.ritorno, o.ora_ritorno, o.arrivo_ritorno, o.aeroporto_ritorno || o.destinazione, o.origine, o.compagnia_ritorno || o.compagnia, o.volo_ritorno, o.prezzo_ritorno, linkBack, 'Prenota il ritorno')}
+  </div>
+  <div class="card">
+    <h3>Bagagli</h3>
+    <ul class="bagagli">
+      <li class="si">✓ Borsa piccola sotto il sedile: inclusa</li>
+      <li${o.trolley ? ' class="si"' : ''}>${o.trolley ? '✓ Trolley in cabina: incluso nel prezzo' : o.trolley === false ? 'Trolley in cabina: da aggiungere quando prenoti' : 'Trolley in cabina: controlla quando prenoti'}</li>
+      <li>Valigia da stiva: da aggiungere se ti serve</li>
     </ul>
+    <p class="nota">I bagagli in più si scelgono sul sito della compagnia durante la prenotazione, e costano di più se li aggiungi in aeroporto.</p>
   </div>
 </section>
 
-${o.hotel || (o.link_hotel && !sameDay) ? `<section class="section section-wash" aria-labelledby="hTitle">
-  <div class="wrap">
-    <div class="section-head"><h2 id="hTitle">Dove dormire</h2></div>
-    <div class="hotel">
-      <div>
-        <h3>${esc(o.hotel || `Gli hotel di ${o.citta} per queste date`)}</h3>
-        ${o.hotel_info ? `<p>${esc(o.hotel_info)}</p>` : ''}
-        ${num(o.prezzo_hotel) != null ? `<p><strong>${esc(euro(o.prezzo_hotel))}</strong> a persona per ${esc(nightsWord(notti))}${o.hotel_fonte ? ` su ${esc(o.hotel_fonte)}` : ''}.</p>` : '<p>Il link apre Booking con date e persone già inserite.</p>'}
-      </div>
-      ${o.link_hotel ? `<a class="btn btn-orange" href="${esc(o.link_hotel)}" target="_blank" rel="sponsored noopener">${o.hotel ? 'Prenota l’hotel' : 'Cerca l’hotel'}</a>` : ''}
-    </div>
-    ${conto.length > 1 ? `<table class="bill"><caption>Il conto, a persona</caption><tbody>
-      ${conto.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(euro(v))}</td></tr>`).join('')}
-      <tr class="bill-total"><th scope="row">Totale</th><td>${esc(euro(p))}</td></tr>
-      ${n > 1 ? `<tr><th scope="row">Per ${n} persone</th><td>${esc(euro(p * n))}</td></tr>` : ''}
+${haHotel ? `<section class="sezione" aria-labelledby="hotelTitle">
+  <h2 id="hotelTitle">Dove dormire</h2>
+  <div class="card">
+    <div class="riga-testa"><h3>${esc(o.hotel || `Gli hotel di ${o.citta} per queste date`)}</h3>${o.link_hotel ? `<a class="btn primario" href="${esc(o.link_hotel)}" target="_blank" rel="sponsored noopener">${o.hotel ? 'Prenota l’hotel' : 'Cerca l’hotel'}</a>` : ''}</div>
+    ${o.hotel_info ? `<p class="nota">${esc(o.hotel_info)}</p>` : ''}
+    <p>${num(o.prezzo_hotel) != null ? `<b>${esc(euro(o.prezzo_hotel))}</b> a persona per ${esc(nightsWord(notti))}${o.hotel_fonte ? ` su ${esc(o.hotel_fonte)}` : ''}. ` : ''}Il pulsante apre Booking con date e persone già inserite: scegli la camera e prenoti lì.</p>
+    ${conto.length > 1 ? `<table class="conto"><caption class="visually-hidden">Il conto a persona</caption><tbody>
+      ${conto.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(euro(v))}</td></tr>`).join('')}
+      <tr class="tot"><td>Totale a persona</td><td>${esc(euro(p))}</td></tr>
+      ${n > 1 ? `<tr><td>Per ${n} persone</td><td>${esc(euro(p * n))}</td></tr>` : ''}
     </tbody></table>` : ''}
   </div>
 </section>` : ''}
 
-<section class="section" aria-labelledby="fTitle">
-  <div class="wrap">
-    <div class="section-head"><h2 id="fTitle">Cosa fare a ${esc(o.citta)}</h2><a class="link-more" href="${cityPath(o.citta_slug)}">Tutto su ${esc(o.citta)}</a></div>
-    ${att.length || ris.length ? `<div class="two-cols">
-      ${att.length ? `<div><h3>Da vedere</h3>${places(att, o.citta)}</div>` : ''}
-      ${ris.length ? `<div><h3>Dove mangiare</h3>${places(ris, o.citta)}</div>` : ''}
-    </div>` : ''}
-    <div class="guide-box">
-      <div><h3>Il programma ${sameDay ? 'della giornata' : 'del weekend'}, ora per ora</h3><p>Hai prenotato con i nostri link? Ti mandiamo gratis cosa vedere, dove mangiare e come muoverti, partendo dai tuoi orari.</p></div>
-      <a class="btn btn-ink" href="${guida}">Chiedi la guida gratis</a>
-    </div>
-    ${o.link_esperienze ? `<p class="more-links"><a href="${esc(o.link_esperienze)}" target="_blank" rel="sponsored noopener">Tour ed esperienze a ${esc(o.citta)}</a></p>` : ''}
+<section class="sezione" aria-labelledby="fareTitle">
+  <div class="riga-testa"><h2 id="fareTitle">Cosa fare a ${esc(o.citta)}</h2><a class="link" href="${cityPath(o.citta_slug)}">Tutto su ${esc(o.citta)}</a></div>
+  ${att.length || ris.length ? `<div class="card"><div class="due-colonne">
+    ${att.length ? `<div><h3>Da vedere</h3>${luoghi(att, o.citta)}</div>` : ''}
+    ${ris.length ? `<div><h3>Dove mangiare</h3>${luoghi(ris, o.citta)}</div>` : ''}
+  </div><p class="nota">I posti con le recensioni migliori su Google. Toccane uno per aprirlo su Google Maps.</p></div>` : ''}
+  <div class="card">
+    <h3>🗺️ Il programma ${sameDay ? 'della giornata' : 'del weekend'}, ora per ora: gratis</h3>
+    <p class="nota">Hai prenotato con i nostri link? Rispondi a qualche domanda (cosa ti piace, con chi viaggi, il tuo hotel): ti mandiamo su WhatsApp o per email il programma in PDF, di solito entro 2 giorni.</p>
+    <div class="bottoni"><a class="btn primario" href="${guida}">Chiedi la guida gratis</a>${o.link_esperienze ? `<a class="btn" href="${esc(o.link_esperienze)}" target="_blank" rel="sponsored noopener">Tour ed esperienze a ${esc(o.citta)}</a>` : ''}</div>
   </div>
 </section>
 
-${altre.length ? `<section class="section section-wash" aria-labelledby="odTitle">
-  <div class="wrap">
-    <div class="section-head"><h2 id="odTitle">Altre date per ${esc(o.citta)}</h2><a class="link-more" href="/calendario?citta=${encodeURIComponent(o.citta_slug)}">Calendario prezzi</a></div>
-    <div class="dates">${altre.map((d) => `<a class="date" href="${offerPath(d.id)}"><span>${esc(fmtRange(d.andata, d.ritorno))}</span><strong>${esc(euro(price(d)))}</strong><small>${esc(tipo(d))}</small></a>`).join('')}</div>
-  </div>
+${altre.length ? `<section class="sezione" aria-labelledby="dateTitle">
+  <div class="riga-testa"><h2 id="dateTitle">Altre date per ${esc(o.citta)}</h2><a class="link" href="/calendario?citta=${encodeURIComponent(o.citta_slug)}">Calendario prezzi</a></div>
+  <div class="date">${altre.map((d) => `<a class="data" href="${offerPath(d.id)}"><span>${esc(fmtRange(d.andata, d.ritorno))}</span><strong>${esc(euro(price(d)))}</strong><small>${esc(tipo(d))}</small></a>`).join('')}</div>
 </section>` : ''}
 
-${x.similar.length ? `<section class="section" aria-labelledby="simTitle">
-  <div class="wrap">
-    <div class="section-head"><h2 id="simTitle">Stesse date, altre città</h2><a class="link-more" href="/offerte">Tutte le offerte</a></div>
-    <div class="cards cards-4">${x.similar.slice(0, 4).map((s) => card(s, { oggi, foto: x.fotoSimili.get(s.citta_slug) })).join('')}</div>
-  </div>
+${x.similar.length ? `<section class="sezione" aria-labelledby="simTitle">
+  <div class="riga-testa"><h2 id="simTitle">Stesse date, altre città</h2><a class="link" href="/offerte">Tutte le offerte</a></div>
+  <div class="offerte-griglia">${x.similar.slice(0, 3).map((s) => card(s, { oggi, foto: x.fotoSimili.get(s.citta_slug) })).join('')}</div>
 </section>` : ''}
 
 ${avvisiForm({ citta: o.citta, titolo: `Avvisami quando ${o.citta} costa meno` })}
 
-<p class="wrap fine-print">Alcuni link sono affiliati: se prenoti da lì MondoVERSO riceve una piccola commissione, senza costi in più per te. I prezzi possono cambiare sul sito della compagnia o dell'hotel.</p>`;
+<p class="nota">Hai un dubbio su questa offerta? <a href="${esc(WHATSAPP_CHAT)}?text=${encodeURIComponent(`Ciao, ho una domanda sull'offerta ${url}`)}" target="_blank" rel="noopener">Scrivici su WhatsApp</a>. Alcuni link sono affiliati: se prenoti da lì MondoVERSO riceve una piccola commissione, senza costi in più per te.</p>`;
 
   return page({ title, description: descr, path, image: foto, noindex: scaduta, jsonld: [jsonld, bc.jsonld], body, bodyClass: 'page-offer' });
 }
@@ -182,7 +187,7 @@ ${avvisiForm({ citta: o.citta, titolo: `Avvisami quando ${o.citta} costa meno` }
 function notFound() {
   return page({
     title: 'Offerta non trovata | MondoVERSO', description: 'Questa offerta non c’è più. Guarda le offerte di oggi.', path: '/offerte', noindex: true,
-    body: `<section class="section"><div class="wrap narrow">${empty('<strong>Questa offerta non c\'è più.</strong> I prezzi dei voli cambiano in fretta: l\'abbiamo tolta perché non era più valida.', '<a class="btn btn-orange" href="/offerte">Le offerte di oggi</a> <a class="btn btn-line" href="/calendario">Calendario prezzi</a>')}</div></section>`,
+    body: empty('<strong>Questa offerta non c\'è più.</strong> I prezzi dei voli cambiano in fretta: l\'abbiamo tolta perché non era più valida. Le offerte di oggi sono state controllate stamattina.', '<a class="btn primario" href="/offerte">Le offerte di oggi</a> <a class="btn" href="/calendario">Calendario prezzi</a>'),
   });
 }
 
@@ -202,7 +207,7 @@ export default async function handler(req, res) {
   const city = citta.filter((c) => c.slug === o.citta_slug);
   const [foto, fotoSimili] = await Promise.all([
     fotoCitta(o.citta, o.paese || (city[0] && city[0].paese), (city[0] && city[0].foto) || o.foto),
-    fotoPerOfferte(similar.slice(0, 4), citta),
+    fotoPerOfferte(similar.slice(0, 3), citta),
   ]);
   send(res, 200, offerPage(o, { foto, dates, similar, fotoSimili }));
 }

@@ -6,7 +6,9 @@ export const SUPABASE_URL = process.env.SUPABASE_URL || 'https://xssiiwontwrddce
 export const SUPABASE_KEY = process.env.SUPABASE_KEY || 'sb_publishable_x4yu2ZdVMscmzgsN7k1f8Q_zfEyDRNg';
 export const SITE = (process.env.SITE_URL || 'https://www.mondoverso.com').replace(/\/$/, '');
 export const WHATSAPP = process.env.WHATSAPP_CHANNEL || 'https://whatsapp.com/channel/0029Vb9e1TUEawdtD6A6ht2u';
-export const INSTAGRAM = process.env.INSTAGRAM_URL || '';
+export const INSTAGRAM = process.env.INSTAGRAM_URL || 'https://www.instagram.com/_mondoverso_/';
+// Chat WhatsApp diretta con MondoVERSO (numero dalla Bacheca), per domande e per la guida
+export const WHATSAPP_CHAT = process.env.WHATSAPP_CHAT || 'https://wa.me/393492445048';
 export const EMAIL = process.env.CONTACT_EMAIL || 'andrea.lampitto@borsaviaggi.net';
 export const ORIGINE = 'Roma';
 // Il sito mostra solo le partenze da Roma (Fiumicino, Ciampino o "tutti gli aeroporti di Roma")

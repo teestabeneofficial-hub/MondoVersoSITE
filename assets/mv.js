@@ -91,17 +91,24 @@
   }
   const say = (f, text, tone) => { const m = $('.form-msg', f); if (m) { m.textContent = text; m.dataset.tone = tone || ''; } };
 
-  $$('form[data-form="avvisi"]').forEach((f) => f.addEventListener('submit', async (e) => {
+  // Il radar dei weekend: le risposte vanno al modulo Google di MondoVERSO (e una copia su Supabase)
+  $$('form[data-form="radar"]').forEach((f) => f.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const v = (n) => String((f.elements[n] && f.elements[n].value) || '').trim();
+    if (!v('entry.283203242')) { say(f, 'Scrivi il tuo nome.', 'warn'); return; }
+    if (v('entry.1818849766').replace(/\D/g, '').length < 8) { say(f, 'Scrivi il tuo numero WhatsApp.', 'warn'); return; }
+    if (!v('entry.681789548')) { say(f, 'Scrivi dove vorresti andare (anche "ovunque").', 'warn'); return; }
+    if (!f.querySelector('input[name="entry.1266025366"]').checked) { say(f, 'Spunta il consenso per ricevere le offerte su WhatsApp.', 'warn'); return; }
     const d = new FormData(f);
-    if (!String(d.get('nome') || '').trim() || !/^\S+@\S+\.\S+$/.test(String(d.get('email') || ''))) { say(f, 'Scrivi il nome e un\'email valida.', 'warn'); return; }
-    if (!String(d.get('citta') || '').trim() || !(Number(d.get('budget')) > 0)) { say(f, 'Scegli la città e il prezzo massimo.', 'warn'); return; }
-    if (!d.get('consenso')) { say(f, 'Spunta il consenso per ricevere gli avvisi.', 'warn'); return; }
-    const btn = $('button[type="submit"]', f); btn.disabled = true; say(f, 'Attivo l\'avviso…');
+    const altro = f.querySelector('input[data-altro]:checked');
+    if (altro) d.append('entry.1699115483.other_option_response', altro.dataset.altro);
+    const btn = $('button[type="submit"]', f); btn.disabled = true; say(f, 'Ti iscrivo…');
     try {
-      await insert('avvisi', { nome: d.get('nome'), email: d.get('email'), whatsapp: d.get('whatsapp') || null, partenza: 'Roma', citta: d.get('citta'), budget: Number(d.get('budget')), consenso: true });
-      f.reset(); say(f, 'Avviso attivo. Ti scriviamo quando troviamo quel prezzo.', 'ok');
-    } catch (err) { say(f, 'Non sono riuscito a salvare l\'avviso. Riprova tra poco.', 'warn'); }
+      await fetch(f.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(d) });
+      const budget = Number((String(d.get('entry.1178654667') || '').match(/\d+/) || [])[0]) || null;
+      insert('avvisi', { nome: d.get('entry.283203242'), whatsapp: d.get('entry.1818849766'), partenza: 'Roma', citta: d.get('entry.681789548'), budget, consenso: true }).catch(() => {});
+      f.reset(); say(f, 'Fatto, sei iscritto. Ti scriviamo su WhatsApp quando troviamo il viaggio giusto per te.', 'ok');
+    } catch (err) { say(f, 'Non sono riuscito a iscriverti: controlla la connessione e riprova.', 'warn'); }
     btn.disabled = false;
   }));
 

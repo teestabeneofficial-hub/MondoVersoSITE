@@ -46,7 +46,7 @@ portano alla pagina iniziale.
   `PIXABAY_KEY` con la tua chiave (la trovi su pixabay.com/api/docs quando sei entrato), poi
   *Redeploy*. Il sito scarica una foto per città e la tiene in cache 30 giorni: Pixabay non permette
   di collegare le sue immagini per sempre. Se nella tabella `citta` metti una foto tua, vince quella.
-- I moduli "Avvisami quando scende" scrivono nella tabella `avvisi`.
+- Il modulo "Il radar dei weekend" del sito manda le risposte al tuo modulo Google (stesso foglio di prima) e ne salva una copia nella tabella `avvisi`.
 - Le pagine fisse (guida, privacy...) si rigenerano con `node tools/statiche.mjs` se cambi i testi
   in quel file. Nelle pagine legali restano da completare `[DATA]` e `[INDIRIZZO]`.
 - Per un indirizzo Instagram nel piè di pagina: su Vercel, *Settings*, *Environment Variables*,

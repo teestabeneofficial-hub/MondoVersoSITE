@@ -3,7 +3,7 @@
  * un'offerta tra quelle che rispettano le scelte e porta alla sua pagina.
  */
 import { esc, price, offerteValide, send, fmtMonth, offerPath } from './_offerte.js';
-import { page, breadcrumbs, empty } from './_layout.js';
+import { page, breadcrumbs, empty, intro } from './_layout.js';
 
 export default async function handler(req, res) {
   const q = req.query || {};
@@ -26,29 +26,30 @@ export default async function handler(req, res) {
     nessuna = true;
   }
   const minimo = offers.length ? Math.min(...offers.map(price)) : 50;
-  const bc = breadcrumbs([['/', 'MondoVERSO'], ['/sorprendimi', 'Sorprendimi']]);
+  const bc = breadcrumbs([['/', 'Home'], ['/sorprendimi', 'Sorprendimi']]);
   const body = `
-<section class="surprise">
-  <div class="wrap">
-    ${bc.html}
-    <div class="surprise-grid">
-      <div>
-        <h1>Sorprendimi</h1>
-        <p class="lead">Dicci quanto vuoi spendere al massimo. Peschiamo a caso una meta tra le ${offers.length} offerte di oggi, e scopri dove vai solo quando premi il pulsante.</p>
-      </div>
-      <form class="surprise-form" action="/sorprendimi" method="get">
-        <input type="hidden" name="vai" value="1">
-        <label class="budget"><span>Al massimo, a persona</span><output id="budgetOut" for="budget">${budget} €</output>
-          <input type="range" id="budget" name="budget" min="${Math.max(20, Math.floor(minimo / 10) * 10)}" max="400" step="10" value="${budget}" data-output="budgetOut"></label>
-        <label><span>Tipo di viaggio</span><select name="tipo"><option value="">Qualsiasi</option><option value="ven"${tipo === 'ven' ? ' selected' : ''}>Weekend</option><option value="giorno"${tipo === 'giorno' ? ' selected' : ''}>Gita in giornata</option><option value="ponte"${tipo === 'ponte' ? ' selected' : ''}>Ponte</option></select></label>
-        <label><span>Quando</span><select name="mese"><option value="">Quando capita</option>${mesi.map((m) => `<option value="${m}"${m === mese ? ' selected' : ''}>${esc(fmtMonth(m))}</option>`).join('')}</select></label>
-        <button class="btn btn-orange btn-big" type="submit">Dove mi porti?</button>
-        ${nessuna ? `<p class="form-msg" data-tone="warn" role="status">Nessuna offerta sotto ${budget} € con queste scelte. Alza il budget o togli il mese.</p>` : ''}
-      </form>
-    </div>
-  </div>
+${intro({
+    crumbs: bc.html, titolo: 'Sorprendimi',
+    testo: `Non sai dove andare? Dicci quanto vuoi spendere al massimo e quando: peschiamo a caso una meta tra le ${offers.length} offerte di oggi. Scopri dove vai solo quando premi il pulsante.`,
+    passi: [
+      ['Scegli quanto spendere', 'Sposta il cursore: è il prezzo massimo a persona dell\'offerta.'],
+      ['Scegli tipo e mese, se vuoi', 'Weekend, gita in giornata o ponte; un mese preciso o quando capita.'],
+      ['Premi "Dove mi porti?"', 'Si apre un\'offerta a caso tra quelle che vanno bene. Non ti convince? Torna indietro e riprova: esce un\'altra meta.'],
+    ],
+  })}
+<section class="card sorpresa">
+  <form class="form" action="/sorprendimi" method="get">
+    <input type="hidden" name="vai" value="1">
+    <label class="campo budget">Spendo al massimo, a persona<output id="budgetOut" for="budget">${budget} €</output>
+      <input type="range" id="budget" name="budget" min="${Math.max(20, Math.floor(minimo / 10) * 10)}" max="400" step="10" value="${budget}" data-output="budgetOut"></label>
+    <label class="campo">Tipo di viaggio<select name="tipo"><option value="">Qualsiasi</option><option value="ven"${tipo === 'ven' ? ' selected' : ''}>Weekend</option><option value="giorno"${tipo === 'giorno' ? ' selected' : ''}>Gita in giornata</option><option value="ponte"${tipo === 'ponte' ? ' selected' : ''}>Ponte</option></select></label>
+    <label class="campo">Quando<select name="mese"><option value="">Quando capita</option>${mesi.map((m) => `<option value="${m}"${m === mese ? ' selected' : ''}>${esc(fmtMonth(m))}</option>`).join('')}</select></label>
+    <button class="btn primario btn-grande" type="submit">🎲 Dove mi porti?</button>
+    ${nessuna ? `<p class="form-msg" data-tone="warn" role="status">Nessuna offerta sotto ${budget} € con queste scelte. Alza il budget o scegli "Quando capita".</p>` : ''}
+  </form>
+  <div class="cosa-succede"><b>Da sapere</b><ul><li>Peschiamo solo tra le offerte controllate oggi.</li><li>Il prezzo è a persona, andata e ritorno (con l'hotel, se l'offerta lo comprende).</li><li>La meta è davvero a caso: ogni volta che premi può uscire una città diversa.</li></ul></div>
 </section>
-${offers.length ? '' : `<section class="section"><div class="wrap">${empty('Il radar sta cercando le offerte di oggi: torna tra poco.')}</div></section>`}`;
+${offers.length ? '' : empty('Il radar sta cercando le offerte di oggi: torna tra poco.')}`;
   send(res, 200, page({
     title: 'Sorprendimi: un viaggio a caso da Roma dentro il tuo budget | MondoVERSO',
     description: 'Scegli quanto vuoi spendere e peschiamo per te una meta tra i voli low cost da Roma controllati oggi.',

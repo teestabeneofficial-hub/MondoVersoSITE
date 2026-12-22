@@ -6,7 +6,7 @@ import {
   esc, euro, price, today, offerteValide, caricaCitta, caricaCalendario, fotoCitta, fotoPerOfferte, perCitta, send,
   fmtRange, offerPath, cityPath, weekday, googleFlights,
 } from './_offerte.js';
-import { page, card, avvisiForm, breadcrumbs, faq, faqJsonld, itemList, empty, cityTile } from './_layout.js';
+import { page, card, avvisiForm, breadcrumbs, faq, faqJsonld, itemList, empty, cityTile, come } from './_layout.js';
 
 const SLUG_OK = /^[a-z0-9][a-z0-9-]{0,60}$/;
 
@@ -25,8 +25,8 @@ function strip(offers, cal, formula) {
 }
 function stripHtml(s, titolo) {
   if (!s.list.length) return '';
-  return `<h3 class="strip-title">${esc(titolo)}</h3><div class="dates">${s.list.map((d) => `<a class="date${d.prezzo === s.min ? ' is-best' : ''}${d.controllato ? '' : ' is-hint'}" href="${esc(d.link)}"${d.controllato ? '' : ' target="_blank" rel="noopener"'}>
-  <span>${esc(fmtRange(d.data, d.ritorno))}</span><strong>${esc(euro(d.prezzo))}</strong><small>${d.controllato ? 'controllato' : 'indicativo'}</small></a>`).join('')}</div>`;
+  return `<h3>${esc(titolo)}</h3><div class="date">${s.list.map((d) => `<a class="data${d.prezzo === s.min ? ' migliore' : ''}${d.controllato ? '' : ' indicativo'}" href="${esc(d.link)}"${d.controllato ? '' : ' target="_blank" rel="noopener"'}>
+  <span>${esc(fmtRange(d.data, d.ritorno))}</span><strong>${esc(euro(d.prezzo))}</strong><small>${d.controllato ? 'apre la nostra offerta' : 'da controllare su Google'}</small></a>`).join('')}</div>`;
 }
 
 export default async function handler(req, res) {
@@ -43,7 +43,7 @@ export default async function handler(req, res) {
     const fm = await fotoPerOfferte(mete, citta);
     send(res, 404, page({
       title: 'Destinazione non trovata | MondoVERSO', description: 'Non abbiamo ancora offerte per questa città.', path: '/destinazioni', noindex: true,
-      body: `<section class="section"><div class="wrap">${empty('Non abbiamo ancora offerte per questa città. Ecco dove si vola oggi da Roma.')}<div class="tiles">${mete.map((o) => cityTile(o, fm.get(o.citta_slug))).join('')}</div></div></section>`,
+      body: `${empty('Non abbiamo ancora offerte per questa città. Ecco dove si vola oggi da Roma.')}<div class="mete-griglia">${mete.map((o) => cityTile(o, fm.get(o.citta_slug))).join('')}</div>`,
     }));
     return;
   }
@@ -53,79 +53,69 @@ export default async function handler(req, res) {
   const fotoAltre = await fotoPerOfferte(altre, citta);
   const minimo = offers.length ? Math.min(...offers.map((o) => Number(o.prezzo_volo) || price(o))) : null;
   const calMin = cal.length ? Math.min(...cal.map((x) => Number(x.prezzo))) : null;
-  const piuBasso = [minimo, calMin].filter((v) => v != null);
-  const prezzoMin = piuBasso.length ? Math.min(...piuBasso) : null;
+  const valori = [minimo, calMin].filter((v) => v != null);
+  const prezzoMin = valori.length ? Math.min(...valori) : null;
   const compagnie = [...new Set(offers.flatMap((o) => [o.compagnia, o.compagnia_ritorno]).filter(Boolean))];
   const aeroporti = [...new Set(offers.map((o) => o.aeroporto_andata || o.destinazione).filter(Boolean))];
   const weekend = strip(offers, cal, 'ven'), gite = strip(offers, cal, 'giorno');
   const bestVen = weekend.list.find((d) => d.prezzo === weekend.min);
-  const luoghi = [];
-  offers.forEach((o) => (Array.isArray(o.attivita) ? o.attivita : []).forEach((p) => { if (!luoghi.some((l) => l.nome === p.nome)) luoghi.push(p); }));
-  (c && Array.isArray(c.luoghi) ? c.luoghi : []).forEach((p) => { if (p && p.nome && !luoghi.some((l) => l.nome === p.nome)) luoghi.push(p); });
+  const posti = [];
+  offers.forEach((o) => (Array.isArray(o.attivita) ? o.attivita : []).forEach((p) => { if (!posti.some((l) => l.nome === p.nome)) posti.push(p); }));
+  (c && Array.isArray(c.luoghi) ? c.luoghi : []).forEach((p) => { if (p && p.nome && !posti.some((l) => l.nome === p.nome)) posti.push(p); });
   const consigli = c && Array.isArray(c.consigli) ? c.consigli.filter(Boolean) : [];
   const path = cityPath(slug);
-  const bc = breadcrumbs([['/', 'MondoVERSO'], ['/destinazioni', 'Destinazioni'], [path, `Voli Roma – ${nome}`]]);
+  const bc = breadcrumbs([['/', 'Home'], ['/destinazioni', 'Destinazioni'], [path, `Voli Roma – ${nome}`]]);
 
   const domande = [
-    [`Quanto costa un volo Roma – ${nome}?`, prezzoMin != null ? `Il prezzo più basso che abbiamo trovato per le prossime date è ${euro(prezzoMin)} a persona, andata e ritorno${bestVen ? `; il weekend più economico è quello di ${fmtRange(bestVen.data, bestVen.ritorno)}, a ${euro(bestVen.prezzo)}` : ''}. I prezzi cambiano ogni giorno: qui sopra trovi quelli controllati oggi.` : `In questo momento non abbiamo prezzi per ${nome}. Attiva un avviso: ti scriviamo quando troviamo un volo al prezzo che vuoi.`],
+    [`Quanto costa un volo Roma – ${nome}?`, prezzoMin != null ? `Il prezzo più basso che abbiamo trovato per le prossime date è ${euro(prezzoMin)} a persona, andata e ritorno${bestVen ? `; il weekend più economico è quello di ${fmtRange(bestVen.data, bestVen.ritorno)}, a ${euro(bestVen.prezzo)}` : ''}. I prezzi cambiano ogni giorno: qui sopra trovi quelli di oggi.` : `In questo momento non abbiamo prezzi per ${nome}. Attiva un avviso: ti scriviamo quando troviamo un volo al prezzo che vuoi.`],
     compagnie.length ? [`Quali compagnie volano da Roma a ${nome}?`, `Nelle offerte di questi giorni: ${compagnie.join(', ')}.`] : null,
-    aeroporti.length ? [`In quale aeroporto si arriva?`, `I voli delle nostre offerte atterrano a ${aeroporti.join(' e ')}. Gli orari di arrivo sono in ogni offerta.`] : null,
-    [`Si può fare ${nome} in giornata?`, gite.list.length ? `Sì: ci sono voli che partono da Roma la mattina e tornano la sera, con almeno sei ore in città. Li trovi nel calendario delle gite in giornata qui sopra.` : `Dipende dagli orari dei voli: quando troviamo un volo di andata la mattina e uno di ritorno la sera dello stesso giorno, lo pubblichiamo tra le gite in giornata.`],
-    [`Quando conviene prenotare?`, `Di solito tra 3 e 8 settimane prima. Il calendario mostra, venerdì per venerdì, i prezzi dei prossimi mesi: i prezzi "indicativi" vengono da Google Voli e vanno controllati, quelli "controllati" sono offerte che abbiamo verificato.`],
+    aeroporti.length ? ['In quale aeroporto si arriva?', `I voli delle nostre offerte atterrano a ${aeroporti.join(' e ')}. Gli orari di arrivo sono in ogni offerta.`] : null,
+    [`Si può fare ${nome} in giornata?`, gite.list.length ? 'Sì: ci sono voli che partono da Roma la mattina e tornano la sera, con almeno sei ore in città. Li trovi nel calendario delle gite in giornata qui sopra.' : 'Dipende dagli orari dei voli: quando troviamo un volo di andata la mattina e uno di ritorno la sera dello stesso giorno, lo pubblichiamo tra le gite in giornata.'],
+    ['Quando conviene prenotare?', 'Di solito tra 3 e 8 settimane prima. Nel calendario qui sopra vedi venerdì per venerdì i prezzi dei prossimi mesi.'],
   ].filter(Boolean);
 
   const body = `
-<section class="city-head">
-  ${foto && foto.grande ? `<img src="${esc(foto.grande)}" alt="${esc(nome)}" fetchpriority="high" onerror="this.remove()">` : ''}
-  <div class="wrap">
-    ${bc.html}
+${bc.html}
+<section class="card citta-testa">
+  <div class="copertina">${foto && foto.grande ? `<img src="${esc(foto.grande)}" alt="${esc(nome)}" fetchpriority="high" onerror="this.remove()">` : ''}</div>
+  <div class="info">
     <h1>Voli low cost Roma – ${esc(nome)}</h1>
-    <p class="lead">${c && c.intro ? esc(c.intro) : `${offers.length ? `${offers.length} ${offers.length === 1 ? 'offerta' : 'offerte'} controllate oggi` : 'Prezzi dei prossimi mesi'} per ${esc(nome)}${paese ? `, ${esc(paese)}` : ''}: weekend, gite in giornata e ponti da Fiumicino e Ciampino.`}</p>
-    ${prezzoMin != null ? `<p class="city-price">Andata e ritorno da <strong>${esc(euro(prezzoMin))}</strong></p>` : ''}
+    <p class="lead">${c && c.intro ? esc(c.intro) : `Tutto quello che serve per partire da Roma verso ${esc(nome)}${paese ? `, ${esc(paese)}` : ''}: le offerte controllate oggi, i prezzi dei prossimi mesi e cosa fare in città.`}</p>
+    ${prezzoMin != null ? `<p class="da">Volo andata e ritorno da <b>${esc(euro(prezzoMin))}</b></p>` : ''}
+    ${come([['Guarda le offerte di oggi', 'Sono voli controllati da noi, con orari comodi e i link per prenotare.'], ['Oppure scegli una data dal calendario', 'Se le date delle offerte non vanno bene, nel calendario vedi i prezzi dei prossimi venerdì.'], ['Attiva un avviso', 'Se il prezzo non ti convince, dicci quanto vuoi spendere: ti scriviamo quando scende.']], 'Come usare questa pagina')}
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <div class="section-head"><h2>Le offerte di oggi per ${esc(nome)}</h2>${offers.length ? `<a class="link-more" href="/offerte?citta=${encodeURIComponent(slug)}">Filtra per mese e prezzo</a>` : ''}</div>
-    ${offers.length ? `<div class="cards">${offers.map((o) => card(o, { oggi, foto })).join('')}</div>` : empty(`Oggi nessuna offerta controllata per ${esc(nome)}. Guarda i prezzi indicativi qui sotto, oppure attiva un avviso.`)}
-  </div>
+<section class="sezione" aria-labelledby="offTitle">
+  <div class="riga-testa"><h2 id="offTitle">Le offerte di oggi per ${esc(nome)}</h2>${offers.length > 3 ? `<a class="link" href="/offerte?citta=${encodeURIComponent(slug)}">Filtra per mese e prezzo</a>` : ''}</div>
+  ${offers.length ? `<div class="offerte-griglia">${offers.map((o) => card(o, { oggi, foto })).join('')}</div>` : empty(`Oggi non ci sono offerte controllate per ${esc(nome)}. Guarda i prezzi dei prossimi mesi qui sotto, oppure attiva un avviso: ti scriviamo quando il prezzo scende.`)}
 </section>
 
-${weekend.list.length || gite.list.length ? `<section class="section section-wash" id="calendario">
-  <div class="wrap">
-    <div class="section-head"><h2>Calendario prezzi Roma – ${esc(nome)}</h2><a class="link-more" href="/calendario?citta=${encodeURIComponent(slug)}">Tutti i mesi</a></div>
-    <p class="section-intro">Prezzo a persona, andata e ritorno. In arancione la data più economica. "Controllato" apre la nostra offerta, "indicativo" apre la ricerca su Google Voli per quella data.</p>
-    ${stripHtml(weekend, 'Weekend, dal venerdì alla domenica')}
-    ${stripHtml(gite, 'Gite in giornata')}
+${weekend.list.length || gite.list.length ? `<section class="card" id="calendario" aria-labelledby="calTitle">
+  <div class="riga-testa"><h2 id="calTitle">Quando costa meno andare a ${esc(nome)}</h2><a class="link" href="/calendario?citta=${encodeURIComponent(slug)}">Tutti i mesi</a></div>
+  <p class="nota">Prezzo del volo a persona, andata e ritorno. In arancione la data più economica. Le date con il bordo pieno aprono una nostra offerta; quelle con il bordo tratteggiato aprono Google Voli: il prezzo è indicativo e va controllato.</p>
+  ${stripHtml(weekend, 'Weekend, dal venerdì alla domenica')}
+  ${stripHtml(gite, 'Gite in giornata')}
+</section>` : ''}
+
+${posti.length || consigli.length ? `<section class="card" aria-labelledby="fareTitle">
+  <div class="riga-testa"><h2 id="fareTitle">Cosa fare a ${esc(nome)}</h2><a class="link" href="/guida?citta=${encodeURIComponent(nome)}">Il programma ora per ora, gratis</a></div>
+  <div class="due-colonne">
+    ${posti.length ? `<div><h3>Da vedere</h3><ul class="luoghi">${posti.slice(0, 10).map((p) => `<li><a href="${esc(p.maps || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.nome} ${nome}`)}`)}" target="_blank" rel="noopener">${esc(p.nome)}</a>${p.descrizione ? `<span>${esc(p.descrizione)}</span>` : p.voto ? `<span>${esc(String(p.voto).replace('.', ','))} su 5 su Google</span>` : ''}</li>`).join('')}</ul></div>` : ''}
+    ${consigli.length ? `<div><h3>I nostri consigli</h3><ul class="luoghi">${consigli.slice(0, 8).map((t) => `<li>${esc(typeof t === 'string' ? t : t.testo || '')}</li>`).join('')}</ul></div>` : ''}
   </div>
 </section>` : ''}
 
-${luoghi.length || consigli.length ? `<section class="section">
-  <div class="wrap">
-    <div class="section-head"><h2>Cosa fare a ${esc(nome)}</h2><a class="link-more" href="/guida?citta=${encodeURIComponent(nome)}">Il programma ora per ora, gratis</a></div>
-    <div class="two-cols">
-      ${luoghi.length ? `<div><h3>Da vedere</h3><ul class="places">${luoghi.slice(0, 10).map((p) => `<li><a href="${esc(p.maps || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.nome} ${nome}`)}`)}" target="_blank" rel="noopener">${esc(p.nome)}</a>${p.descrizione ? `<span>${esc(p.descrizione)}</span>` : p.voto ? `<span>${esc(String(p.voto).replace('.', ','))} su 5</span>` : ''}</li>`).join('')}</ul></div>` : ''}
-      ${consigli.length ? `<div><h3>I nostri consigli</h3><ul class="tips">${consigli.slice(0, 8).map((t) => `<li>${esc(typeof t === 'string' ? t : t.testo || '')}</li>`).join('')}</ul></div>` : ''}
-    </div>
-  </div>
-</section>` : ''}
-
-<section class="section">
-  <div class="wrap narrow">
-    <h2>Domande su Roma – ${esc(nome)}</h2>
-    ${faq(domande)}
-    ${foto && foto.credito ? `<p class="fine-print">Foto: <a href="${esc(foto.pagina)}" target="_blank" rel="noopener">${esc(foto.credito)}</a>.</p>` : ''}
-  </div>
+<section class="card" aria-labelledby="faqTitle">
+  <h2 id="faqTitle">Domande su Roma – ${esc(nome)}</h2>
+  ${faq(domande)}
 </section>
 
 ${avvisiForm({ citta: nome, titolo: `Avvisami quando ${nome} costa meno` })}
 
-${altre.length ? `<section class="section">
-  <div class="wrap">
-    <div class="section-head"><h2>Altre città da Roma</h2><a class="link-more" href="/destinazioni">Tutte le destinazioni</a></div>
-    <div class="tiles">${altre.map((o) => cityTile(o, fotoAltre.get(o.citta_slug))).join('')}</div>
-  </div>
+${altre.length ? `<section class="sezione" aria-labelledby="altreTitle">
+  <div class="riga-testa"><h2 id="altreTitle">Altre città da Roma</h2><a class="link" href="/destinazioni">Tutte le destinazioni</a></div>
+  <div class="mete-griglia">${altre.map((o) => cityTile(o, fotoAltre.get(o.citta_slug))).join('')}</div>
 </section>` : ''}`;
 
   send(res, 200, page({

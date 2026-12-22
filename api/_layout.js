@@ -1,26 +1,28 @@
 /**
  * MondoVERSO: la cornice di tutte le pagine (testata, menu, piè di pagina) e i pezzi ripetuti
- * (scheda dell'offerta, tabellone, modulo degli avvisi, domande frequenti).
+ * (scheda dell'offerta, prossime partenze, spiegazioni, modulo degli avvisi, domande frequenti).
+ * Stile della Bacheca MondoVERSO: azzurro chiaro, schede bianche con la foto in alto, Open Sans, pulsanti arancioni.
  * La usano le funzioni in api/ e lo script tools/statiche.mjs che rigenera le pagine fisse.
  */
 import {
-  SITE, SUPABASE_URL, WHATSAPP, INSTAGRAM, EMAIL, esc, euro, price, priceNote, offerPath, cityPath, formula, fmtRange, fmtDay,
+  SITE, SUPABASE_URL, WHATSAPP, WHATSAPP_CHAT, INSTAGRAM, EMAIL, esc, euro, price, priceNote, offerPath, cityPath, formula, fmtRange, fmtDay,
   nightsWord, relTime, isLastMinute, isDeal, sconto, num, RACCOLTE,
 } from './_offerte.js';
 
-export const VERSIONE_ASSET = '20261222';
+export const VERSIONE_ASSET = '20261222c';
 
 const MENU = [
+  ['/', 'Home', 'home'],
   ['/offerte', 'Tutte le offerte', 'offerte'],
   ['/offerte/weekend', 'Weekend', 'weekend'],
   ['/offerte/gite-in-giornata', 'Gite in giornata', 'gite-in-giornata'],
   ['/offerte/ponti', 'Ponti', 'ponti'],
-  ['/offerte/last-minute', 'Last minute', 'last-minute'],
   ['/calendario', 'Calendario prezzi', 'calendario'],
   ['/destinazioni', 'Destinazioni', 'destinazioni'],
+  ['/come-funziona', 'Come funziona', 'come-funziona'],
 ];
 
-export function page({ title, description, path = '/', image, jsonld, noindex, body, current = '', bodyClass = '', prev, next }) {
+export function page({ title, description, path = '/', image, jsonld, noindex, body, current = '', bodyClass = '' }) {
   const url = `${SITE}${path}`;
   const img = image && /^https?:\/\//.test(image) ? image : `${SITE}/og-image.jpg`;
   const ld = [].concat(jsonld || []).filter(Boolean);
@@ -28,18 +30,17 @@ export function page({ title, description, path = '/', image, jsonld, noindex, b
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
 <link rel="canonical" href="${esc(url)}">
-${prev ? `<link rel="prev" href="${esc(SITE + prev)}">` : ''}${next ? `<link rel="next" href="${esc(SITE + next)}">` : ''}
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="Offerte MondoVERSO" href="/feed.xml">
-<meta name="theme-color" content="#FF6600">
+<meta name="theme-color" content="#3cb4fc">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MondoVERSO">
 <meta property="og:locale" content="it_IT">
@@ -53,14 +54,14 @@ ${prev ? `<link rel="prev" href="${esc(SITE + prev)}">` : ''}${next ? `<link rel
 <meta name="twitter:image" content="${esc(img)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/mv.css?v=${VERSIONE_ASSET}">
 ${ld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body class="${esc(bodyClass)}" data-sb="${esc(SUPABASE_URL)}">
 <a class="skip" href="#main">Vai al contenuto</a>
 ${header(current)}
-<main id="main">
+<main id="main" class="wrap">
 ${body}
 </main>
 ${footer()}
@@ -70,62 +71,91 @@ ${footer()}
 </html>`;
 }
 
+export function waIcon() {
+  return '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>';
+}
+export function igIcon() {
+  return '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>';
+}
+export const cuore = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 7.4a4.5 4.5 0 0 1 7.5 3.1c0 5.4-7.5 10-7.5 10z"/></svg>';
+
 export function header(current) {
   return `<header class="top">
-  <div class="wrap top-row">
-    <a class="brand" href="/" aria-label="MondoVERSO, pagina iniziale"><img src="/assets/logo-mv-96.png" width="44" height="44" alt=""><span class="brand-word"><span>Mondo</span><b>VERSO</b></span></a>
-    <span class="top-from">Partenze da Roma</span>
-    <a class="top-saved" href="/offerte/salvate" aria-label="Offerte salvate"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 7.4a4.5 4.5 0 0 1 7.5 3.1c0 5.4-7.5 10-7.5 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="saved-count" data-saved-count hidden></span></a>
-    <a class="btn btn-wa top-wa" href="${esc(WHATSAPP)}" target="_blank" rel="noopener">${waIcon()}<span>Canale WhatsApp</span></a>
+  <div class="wrap top-in">
+    <div class="marchio">
+      <a class="brand" href="/" aria-label="MondoVERSO, pagina iniziale"><img src="/assets/logo-mv-96.png" width="40" height="40" alt=""><span><b>Mondo</b>VERSO</span></a>
+      <span class="sotto-marchio">Voli low cost da Roma</span>
+      <div class="top-azioni">
+        <a class="tondo" href="/offerte/salvate" aria-label="Le offerte che hai salvato" title="Offerte salvate">${cuore}<span class="num" data-saved-count hidden></span></a>
+        <a class="tondo" href="${esc(INSTAGRAM)}" target="_blank" rel="noopener" aria-label="MondoVERSO su Instagram" title="Instagram">${igIcon()}</a>
+        <a class="btn btn-wa" href="${esc(WHATSAPP)}" target="_blank" rel="noopener">${waIcon()}<span>Canale WhatsApp</span></a>
+      </div>
+    </div>
+    <nav class="schede" aria-label="Sezioni del sito">
+      ${MENU.map(([href, label, key]) => `<a href="${href}"${key === current ? ' aria-current="page"' : ''}>${label}</a>`).join('')}
+    </nav>
   </div>
-  <nav class="wrap menu" aria-label="Sezioni">
-    ${MENU.map(([href, label, key]) => `<a href="${href}"${key === current ? ' aria-current="page"' : ''}>${label}</a>`).join('')}
-  </nav>
 </header>`;
 }
 
-export function waIcon() {
-  return '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>';
+export function social() {
+  return `<section class="social" aria-labelledby="socialTitle">
+  <div>
+    <h2 id="socialTitle">Le offerte arrivano prima sui social</h2>
+    <p class="nota">Sul <b>canale WhatsApp</b> ogni mattina trovi le offerte più convenienti, con i link per prenotare. Su <b>Instagram</b> trovi le idee di viaggio, i reel delle città e le offerte del giorno nelle storie. Seguirci è gratis e puoi smettere quando vuoi.</p>
+  </div>
+  <div class="bottoni">
+    <a class="btn btn-wa btn-grande" href="${esc(WHATSAPP)}" target="_blank" rel="noopener">${waIcon()}<span>Segui il canale WhatsApp</span></a>
+    <a class="btn btn-ig btn-grande" href="${esc(INSTAGRAM)}" target="_blank" rel="noopener">${igIcon()}<span>Seguici su Instagram</span></a>
+  </div>
+</section>`;
 }
 
 export function footer() {
   const raccolte = RACCOLTE.filter((r) => r.slug && !r.privata);
   return `<footer class="foot">
-  <div class="wrap foot-cta">
-    <div>
-      <h2>Le offerte migliori, ogni mattina su WhatsApp</h2>
-      <p>Un messaggio al giorno, niente spam. Esci quando vuoi.</p>
+  <div class="wrap">
+    ${social()}
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/"><img src="/assets/logo-mv-96.png" width="36" height="36" alt=""><span><b>Mondo</b>VERSO</span></a>
+        <p class="nota">Ogni mattina cerchiamo i voli più economici da Roma per il weekend, le gite in giornata e i ponti, e pubblichiamo solo quelli con orari comodi. Non vendiamo viaggi: prenoti direttamente con la compagnia aerea e con l'hotel.</p>
+        <p class="nota">Domande? <a href="${esc(WHATSAPP_CHAT)}" target="_blank" rel="noopener">Scrivici su WhatsApp</a> o a <a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>.</p>
+      </div>
+      <nav aria-label="Offerte"><h3>Offerte</h3><ul>${raccolte.map((r) => `<li><a href="/offerte/${r.slug}">${esc(r.nome)}</a></li>`).join('')}</ul></nav>
+      <nav aria-label="Strumenti"><h3>Strumenti</h3><ul>
+        <li><a href="/calendario">Calendario prezzi</a></li>
+        <li><a href="/sorprendimi">Sorprendimi</a></li>
+        <li><a href="/destinazioni">Tutte le destinazioni</a></li>
+        <li><a href="/guida">Guida del viaggio gratis</a></li>
+        <li><a href="/offerte/salvate">Offerte salvate</a></li>
+      </ul></nav>
+      <nav aria-label="Informazioni"><h3>MondoVERSO</h3><ul>
+        <li><a href="/come-funziona">Come funziona</a></li>
+        <li><a href="${esc(WHATSAPP)}" target="_blank" rel="noopener">Canale WhatsApp</a></li>
+        <li><a href="${esc(INSTAGRAM)}" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="/contatti">Contatti</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/cookie">Cookie</a></li>
+        <li><a href="/termini">Termini</a></li>
+      </ul></nav>
     </div>
-    <a class="btn btn-wa btn-big" href="${esc(WHATSAPP)}" target="_blank" rel="noopener">${waIcon()}<span>Segui il canale</span></a>
-  </div>
-  <div class="wrap foot-grid">
-    <div>
-      <a class="brand brand-foot" href="/"><img src="/assets/logo-mv-96.png" width="40" height="40" alt=""><span class="brand-word"><span>Mondo</span><b>VERSO</b></span></a>
-      <p class="foot-about">Cerchiamo ogni mattina i voli più economici da Roma per il weekend, le gite in giornata e i ponti, e li controlliamo prima di pubblicarli.</p>
-    </div>
-    <nav aria-label="Offerte"><h3>Offerte</h3><ul>${raccolte.map((r) => `<li><a href="/offerte/${r.slug}">${esc(r.nome)}</a></li>`).join('')}</ul></nav>
-    <nav aria-label="Strumenti"><h3>Strumenti</h3><ul>
-      <li><a href="/calendario">Calendario prezzi</a></li>
-      <li><a href="/sorprendimi">Sorprendimi</a></li>
-      <li><a href="/destinazioni">Tutte le destinazioni</a></li>
-      <li><a href="/guida">Guida del viaggio gratis</a></li>
-      <li><a href="/offerte/salvate">Offerte salvate</a></li>
-      <li><a href="/feed.xml">Feed RSS</a></li>
-    </ul></nav>
-    <nav aria-label="Informazioni"><h3>MondoVERSO</h3><ul>
-      <li><a href="/come-funziona">Come funziona</a></li>
-      <li><a href="${esc(WHATSAPP)}" target="_blank" rel="noopener">Canale WhatsApp</a></li>
-      ${INSTAGRAM ? `<li><a href="${esc(INSTAGRAM)}" target="_blank" rel="noopener">Instagram</a></li>` : ''}
-      <li><a href="/contatti">Contatti</a></li>
-      <li><a href="/privacy">Privacy</a></li>
-      <li><a href="/cookie">Cookie</a></li>
-      <li><a href="/termini">Termini</a></li>
-    </ul></nav>
-  </div>
-  <div class="wrap foot-note">
-    <p>Alcuni link sono affiliati: se prenoti da lì, MondoVERSO riceve una piccola commissione e tu paghi lo stesso prezzo. I prezzi sono controllati al momento della pubblicazione e possono cambiare sul sito della compagnia o dell'hotel. Le foto delle città vengono da Pixabay. Scrivici: <a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>.</p>
+    <p class="nota foot-note">Alcuni link sono affiliati: se prenoti da lì, MondoVERSO riceve una piccola commissione e tu paghi lo stesso prezzo. I prezzi sono controllati al momento della pubblicazione e possono cambiare sul sito della compagnia o dell'hotel. Foto delle città: Pixabay.</p>
   </div>
 </footer>`;
+}
+
+// Intestazione di pagina con la spiegazione: cosa trovi qui e cosa succede quando usi la pagina
+export function intro({ titolo, testo, passi, crumbs, aperto }) {
+  return `<section class="intro">
+  ${crumbs || ''}
+  <h1>${esc(titolo)}</h1>
+  ${testo ? `<p class="lead">${testo}</p>` : ''}
+  ${passi && passi.length ? come(passi, 'Come funziona questa pagina', aperto) : ''}
+</section>`;
+}
+export function come(passi, titolo = 'Come funziona', aperto) {
+  return `<details class="card come"${aperto ? ' open' : ''}><summary>${esc(titolo)}</summary><ol class="passi">${passi.map(([t, d]) => `<li><b>${esc(t)}</b><span>${d}</span></li>`).join('')}</ol></details>`;
 }
 
 // Il nome breve del tipo di viaggio, per l'etichetta sulla foto
@@ -134,89 +164,91 @@ export function tipo(o) {
   return formula(o).nome;
 }
 
-// La scheda di un'offerta negli elenchi
+export function saveButton(id, big) {
+  return `<button type="button" class="btn salva${big ? '' : ' btn-tondo'}" data-save="${esc(id)}" aria-pressed="false" title="Salva l'offerta per ritrovarla dopo">${cuore}<span${big ? '' : ' class="visually-hidden"'}>Salva</span></button>`;
+}
+
+// La scheda di un'offerta negli elenchi: foto con le etichette, città e prezzo, date, voli, pulsante
 export function card(o, { oggi, foto, hidden } = {}) {
   const f = foto && foto.foto;
   const sc = sconto(o);
   const lm = isLastMinute(o, oggi);
-  const orari = [o.ora_andata ? `andata ${o.ora_andata}` : '', o.ora_ritorno ? `ritorno ${o.ora_ritorno}` : ''].filter(Boolean).join(', ');
   const compagnia = o.compagnia && o.compagnia_ritorno && o.compagnia_ritorno !== o.compagnia ? `${o.compagnia} e ${o.compagnia_ritorno}` : o.compagnia;
-  return `<article class="card" data-id="${esc(o.id)}" data-prezzo="${Math.round(price(o))}" data-andata="${esc(o.andata)}"${hidden ? ' hidden' : ''}>
-  <a class="card-photo" href="${offerPath(o.id)}" tabindex="-1" aria-hidden="true">
-    ${f ? `<img src="${esc(f)}" alt="" loading="lazy" decoding="async" width="480" height="300" onerror="this.remove()">` : ''}
-    <span class="card-initial">${esc(String(o.citta || '?').slice(0, 1))}</span>
-    <span class="tag">${esc(tipo(o))}</span>
-    ${sc >= 10 ? `<span class="tag tag-deal">−${sc}%</span>` : lm ? '<span class="tag tag-hot">Last minute</span>' : ''}
+  return `<article class="card offerta" data-id="${esc(o.id)}" data-prezzo="${Math.round(price(o))}" data-andata="${esc(o.andata)}"${hidden ? ' hidden' : ''}>
+  <a class="copertina" href="${offerPath(o.id)}" tabindex="-1" aria-hidden="true">
+    ${f ? `<img src="${esc(f)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}
+    <span class="su"><span class="chip">${esc(tipo(o))}</span>${sc >= 10 ? `<span class="chip arancio">−${sc}% sul solito</span>` : lm ? '<span class="chip arancio">Last minute</span>' : ''}${o.completo ? '<span class="chip">Volo + hotel</span>' : ''}</span>
   </a>
-  <div class="card-body">
-    <h3 class="card-city"><a href="${offerPath(o.id)}">${esc(o.citta)}</a></h3>
-    <p class="card-when">${esc(fmtRange(o.andata, o.ritorno))}<span>${esc(nightsWord(o.notti))}</span></p>
-    <p class="card-flight">${esc([compagnia, orari].filter(Boolean).join(': '))}${o.completo && o.hotel ? `<br>Hotel ${esc(o.hotel)}` : ''}</p>
-    <div class="card-price">
-      <span class="price"><small>da</small> ${esc(euro(price(o)))}</span>
-      <span class="price-note">${esc(priceNote(o))}</span>
-      ${num(o.prezzo_abituale) && num(o.prezzo_abituale) > price(o) ? `<span class="price-was">di solito ${esc(euro(o.prezzo_abituale))}</span>` : isDeal(o) ? '<span class="price-was is-low">prezzo basso per la tratta</span>' : ''}
-    </div>
-    <div class="card-foot">
-      <span class="card-age">${o.pubblicata_il ? `Controllata ${esc(relTime(o.pubblicata_il))}` : ''}</span>
-      ${saveButton(o.id)}
-    </div>
+  <div class="meta-testa">
+    <div><h3 class="citta"><a href="${offerPath(o.id)}">${esc(o.citta)}</a></h3><p class="paese">${esc(o.paese || '')}</p></div>
+    <div class="prezzo-grande"><b>${esc(euro(price(o)))}</b><span>${esc(priceNote(o))}</span></div>
+  </div>
+  <ul class="fatti">
+    <li><span class="ico" aria-hidden="true">📅</span><span>${esc(fmtRange(o.andata, o.ritorno))}, ${esc(nightsWord(o.notti))}</span></li>
+    ${o.ora_andata ? `<li><span class="ico" aria-hidden="true">✈️</span><span>Andata alle ${esc(o.ora_andata)}${o.ora_ritorno ? `, ritorno alle ${esc(o.ora_ritorno)}` : ''}${compagnia ? ` con ${esc(compagnia)}` : ''}</span></li>` : ''}
+    ${o.completo && o.hotel ? `<li><span class="ico" aria-hidden="true">🏨</span><span>${esc(o.hotel)}</span></li>` : ''}
+    ${num(o.prezzo_abituale) && num(o.prezzo_abituale) > price(o) ? `<li class="ok"><span class="ico" aria-hidden="true">💶</span><span>Di solito costa ${esc(euro(o.prezzo_abituale))}</span></li>` : isDeal(o) ? '<li class="ok"><span class="ico" aria-hidden="true">💶</span><span>Prezzo basso per questa tratta</span></li>' : ''}
+  </ul>
+  <div class="bottoni">
+    <a class="btn primario" href="${offerPath(o.id)}">Vedi l'offerta</a>
+    ${saveButton(o.id)}
+    <span class="aggiornata">${o.pubblicata_il ? `Controllata ${esc(relTime(o.pubblicata_il))}` : ''}</span>
   </div>
 </article>`;
 }
 
-export function saveButton(id, big) {
-  return `<button type="button" class="save${big ? ' save-big' : ''}" data-save="${esc(id)}" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 7.4a4.5 4.5 0 0 1 7.5 3.1c0 5.4-7.5 10-7.5 10z"/></svg><span>${big ? 'Salva' : '<span class="visually-hidden">Salva</span>'}</span></button>`;
-}
-
-// Il tabellone delle partenze: le prossime offerte, come in aeroporto
-export function board(offers, { title = 'Prossime partenze', more = '/offerte' } = {}) {
-  if (!offers.length) return `<div class="board"><p class="board-empty">Il radar sta cercando le offerte di oggi. Torna tra poco, oppure segui il canale WhatsApp.</p></div>`;
-  return `<div class="board">
-  <div class="board-head"><h2>${esc(title)}</h2><span>da Roma</span></div>
-  <table>
-    <thead><tr><th scope="col">Partenza</th><th scope="col">Destinazione</th><th scope="col" class="b-type">Tipo</th><th scope="col" class="b-price">A/R da</th></tr></thead>
-    <tbody>
-      ${offers.map((o) => `<tr><td class="b-day">${esc(fmtDay(o.andata))}${o.ora_andata ? `<span>${esc(o.ora_andata)}</span>` : ''}</td><th scope="row" class="b-city"><a href="${offerPath(o.id)}">${esc(o.citta)}</a></th><td class="b-type">${esc(tipo(o))}</td><td class="b-price">${esc(euro(price(o)))}</td></tr>`).join('')}
-    </tbody>
-  </table>
-  <a class="board-more" href="${more}">Tutte le partenze</a>
-</div>`;
-}
-
-// Le scorciatoie per tipo di offerta, con il numero di offerte
-export function chips(offers, oggi, current) {
-  return `<nav class="chips" aria-label="Tipi di offerta">${RACCOLTE.map((r) => {
-    const n = r.privata ? null : offers.filter((o) => r.test(o, oggi)).length;
-    if (n === 0 && r.slug) return '';
-    const href = r.slug ? `/offerte/${r.slug}` : '/offerte';
-    return `<a class="chip" href="${href}"${r.slug === current ? ' aria-current="page"' : ''}>${esc(r.nome)}${n != null ? `<span>${n}</span>` : '<span data-saved-count hidden></span>'}</a>`;
-  }).join('')}</nav>`;
-}
-
-export function avvisiForm({ citta = '', titolo = 'Avvisami quando il prezzo scende' } = {}) {
-  return `<section class="alerts" aria-labelledby="alertsTitle">
-  <div class="wrap alerts-grid">
-    <div>
-      <h2 id="alertsTitle">${esc(titolo)}</h2>
-      <p>Scegli la città e il prezzo massimo che vuoi pagare per il volo andata e ritorno. Quando lo troviamo, ti scriviamo.</p>
-    </div>
-    <form class="form alert-form" data-form="avvisi" novalidate>
-      <label>Nome<input type="text" name="nome" required autocomplete="given-name"></label>
-      <label>Email<input type="email" name="email" required autocomplete="email"></label>
-      <label>Città<input type="text" name="citta" required value="${esc(citta)}" placeholder="per esempio Lisbona"></label>
-      <label>Massimo per il volo<span class="input-euro"><input type="number" name="budget" min="10" step="any" required placeholder="80" inputmode="numeric"><span>€</span></span></label>
-      <label class="wide">WhatsApp, se preferisci lì<input type="tel" name="whatsapp" placeholder="per esempio 333 123 4567" autocomplete="tel"></label>
-      <label class="check wide"><input type="checkbox" name="consenso" value="1" required><span>Voglio ricevere gli avvisi di prezzo per email o WhatsApp. Posso cancellarmi quando voglio. <a href="/privacy">Privacy</a></span></label>
-      <div class="wide"><button class="btn btn-orange" type="submit">Attiva l'avviso</button></div>
-      <p class="form-msg wide" role="status" aria-live="polite"></p>
-    </form>
+// Le prossime partenze: una riga per offerta, dalla più vicina
+export function board(offers, { title = 'Le prossime partenze', more = '/offerte' } = {}) {
+  if (!offers.length) return '';
+  return `<section class="card partenze" aria-labelledby="partenzeTitle">
+  <div class="riga-testa"><h2 id="partenzeTitle">${esc(title)}</h2><a class="link" href="${more}">Tutte</a></div>
+  <div class="lista-partenze">
+    ${offers.map((o) => `<a class="partenza" href="${offerPath(o.id)}"><span class="quando">${esc(fmtDay(o.andata))}</span><span class="nome">${esc(o.citta)}<small>${esc(tipo(o))}</small></span><span class="val">${esc(euro(price(o)))}</span><span class="freccia" aria-hidden="true">›</span></a>`).join('')}
   </div>
 </section>`;
 }
 
+// Le scorciatoie per tipo di offerta, con il numero di offerte
+export function chips(offers, oggi, current) {
+  return `<nav class="filtri-tipo" aria-label="Tipi di offerta">${RACCOLTE.map((r) => {
+    const n = r.privata ? null : offers.filter((o) => r.test(o, oggi)).length;
+    if (n === 0 && r.slug) return '';
+    const href = r.slug ? `/offerte/${r.slug}` : '/offerte';
+    return `<a href="${href}"${r.slug === current ? ' aria-current="page"' : ''}>${esc(r.nome)}${n != null ? `<span class="num">${n}</span>` : '<span class="num" data-saved-count hidden></span>'}</a>`;
+  }).join('')}</nav>`;
+}
+
+// "Il radar dei weekend": lo stesso modulo Google di MondoVERSO, compilato direttamente dal sito.
+// Le risposte vanno nel foglio Google del modulo (e una copia nella tabella "avvisi" di Supabase).
+export const MODULO_GOOGLE = 'https://docs.google.com/forms/d/e/1FAIpQLSeWH0HaLeoWsOElX9LmZbkagspAmRMRgT2SsJYxGr7-dt2uRg/formResponse';
+const MESI = ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre', 'Quando capita'];
+export function avvisiForm({ citta = '', titolo = 'Il radar dei weekend: ti scriviamo noi' } = {}) {
+  const radio = (name, list, sel) => list.map((v) => `<label class="scelta-chip"><input type="radio" name="${name}" value="${esc(v)}"${v === sel ? ' checked' : ''}><span>${esc(v)}</span></label>`).join('');
+  return `<section class="card avvisi" id="avvisi" aria-labelledby="alertsTitle">
+  <div class="avvisi-sx">
+    <h2 id="alertsTitle">${esc(titolo)}</h2>
+    <p class="nota">Dicci dove vuoi andare, quando e quanto vuoi spendere. Quando da Roma troviamo il viaggio giusto, con volo serale e hotel già controllati, ti scriviamo su WhatsApp. È gratis.</p>
+  <div class="cosa-succede">
+    <b>Cosa succede dopo</b>
+    <ul><li>Ogni mattina confrontiamo le offerte con quello che ci hai chiesto.</li><li>Quando ne troviamo una adatta a te, ti scriviamo noi su WhatsApp, con i link per prenotare.</li><li>Nessuna pubblicità e nessun costo. Per cancellarti basta rispondere STOP.</li></ul>
+  </div>
+  </div>
+  <form class="form griglia2" data-form="radar" action="${MODULO_GOOGLE}" method="post" novalidate>
+    <label class="campo">Come ti chiami?<input type="text" name="entry.283203242" required autocomplete="given-name"></label>
+    <label class="campo">Il tuo numero WhatsApp<input type="tel" name="entry.1818849766" required placeholder="per esempio 333 123 4567" autocomplete="tel"><small>Con +39 se è un numero italiano. Ti scriviamo solo qui.</small></label>
+    <label class="campo largo">Dove vorresti andare?<input type="text" name="entry.681789548" required value="${esc(citta)}" placeholder="una o più città, oppure scrivi ovunque"></label>
+    <div class="largo"><span class="etichetta">Quanto vuoi spendere a persona, volo + hotel?</span><div class="scelte-chip">${radio('entry.1178654667', ['Fino a 150€', 'Fino a 200€', 'Fino a 300€', 'Non importa'])}</div></div>
+    <div class="largo"><span class="etichetta">Quando vorresti partire? <small class="nota">puoi sceglierne più di uno</small></span><div class="scelte-chip">${MESI.map((m) => `<label class="scelta-chip"><input type="checkbox" name="entry.241943860" value="${m}"><span>${m}</span></label>`).join('')}</div></div>
+    <div class="largo"><span class="etichetta">Quante persone siete?</span><div class="scelte-chip">${radio('entry.1699115483', ['1', '2', '3', '4', '5'], '2')}<label class="scelta-chip"><input type="radio" name="entry.1699115483" value="__other_option__" data-altro="6 o più"><span>6 o più</span></label></div></div>
+    <label class="spunta largo"><input type="checkbox" name="entry.1266025366" value="Accetto di ricevere su WhatsApp da MondoVERSO le offerte adatte a me. Posso cancellarmi quando voglio scrivendo STOP" required><span>Accetto di ricevere su WhatsApp da MondoVERSO le offerte adatte a me. Posso cancellarmi quando voglio scrivendo STOP. <a href="/privacy">Privacy</a></span></label>
+    <div class="largo"><button class="btn primario btn-grande" type="submit">Iscrivimi al radar</button></div>
+    <p class="form-msg largo" role="status" aria-live="polite"></p>
+  </form>
+</section>`;
+}
+
 export function faq(items) {
-  return `<div class="faq">${items.map(([q, a]) => `<details><summary>${esc(q)}</summary><div><p>${a}</p></div></details>`).join('')}</div>`;
+  return `<div class="faq">${items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</div>`;
 }
 export function faqJsonld(items) {
   return { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) };
@@ -233,13 +265,12 @@ export function itemList(offers) {
 
 export function cityTile(o, foto) {
   const f = foto && foto.foto;
-  return `<a class="tile" href="${cityPath(o.citta_slug)}">
-  ${f ? `<img src="${esc(f)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}
-  <span class="tile-name">${esc(o.citta)}</span>
-  <span class="tile-price">da ${esc(euro(price(o)))}</span>
+  return `<a class="card meta" href="${cityPath(o.citta_slug)}">
+  <span class="copertina">${f ? `<img src="${esc(f)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</span>
+  <span class="meta-testa"><span><b class="citta">${esc(o.citta)}</b><span class="paese">${esc(o.paese || '')}</span></span><span class="prezzo-grande"><b>${esc(euro(Number(o.prezzo_volo) || price(o)))}</b><span>volo A/R da</span></span></span>
 </a>`;
 }
 
 export function empty(text, extra = '') {
-  return `<div class="empty"><p>${text}</p>${extra}</div>`;
+  return `<div class="vuoto"><p>${text}</p>${extra ? `<div class="bottoni">${extra}</div>` : ''}</div>`;
 }

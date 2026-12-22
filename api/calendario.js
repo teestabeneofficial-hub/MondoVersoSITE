@@ -6,10 +6,12 @@
 import {
   esc, euro, price, today, offerteValide, caricaCalendario, send, fmtMonth, offerPath, cityPath, weekday, googleFlights, addDays,
 } from './_offerte.js';
-import { page, breadcrumbs, empty } from './_layout.js';
+import { page, breadcrumbs, empty, intro } from './_layout.js';
 
 const TIPI = { ven: 'Weekend', giorno: 'Gite in giornata' };
 const GIORNI = ['lu', 'ma', 'me', 'gi', 've', 'sa', 'do'];
+const MESI_BREVI = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
+const GIORNI_BREVI = ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'];
 
 function giorniDelMese(ym) {
   const [y, m] = ym.split('-').map(Number);
@@ -46,47 +48,48 @@ export default async function handler(req, res) {
     return { slug, nome, vals, min: prezzi.length ? Math.min(...prezzi) : null };
   }).filter((r) => r.min != null).sort((a, b) => a.min - b.min);
   const cella = (v, d, r) => (v
-    ? `<a class="cal-cell${v.prezzo === r.min ? ' is-best' : ''}${v.controllato ? '' : ' is-hint'}" href="${esc(v.link)}"${v.controllato ? '' : ' target="_blank" rel="noopener"'} title="${esc(`${r.nome}, ${d}: ${euro(v.prezzo)} ${v.controllato ? 'controllato' : 'indicativo'}`)}">${esc(euro(v.prezzo))}</a>`
-    : '<span class="cal-none" aria-label="nessun prezzo">–</span>');
+    ? `<a class="cella${v.prezzo === r.min ? ' migliore' : ''}${v.controllato ? '' : ' indicativo'}" href="${esc(v.link)}"${v.controllato ? '' : ' target="_blank" rel="noopener"'} title="${esc(`${r.nome}, ${d}: ${euro(v.prezzo)} ${v.controllato ? '(nostra offerta)' : '(indicativo, da controllare)'}`)}">${esc(euro(v.prezzo))}</a>`
+    : '<span class="nessuno" aria-label="nessun prezzo">–</span>');
 
   let vista = '';
   if (cittaSel && righe.length && !prossimi) {
-    // Una città: il mese come un calendario da muro
     const r = righe[0];
     const tutti = giorniDelMese(mese), vuoti = (weekday(tutti[0]) + 6) % 7;
-    vista = `<div class="month" role="table" aria-label="${esc(`${r.nome}, ${fmtMonth(mese)}`)}">
-      ${GIORNI.map((g) => `<span class="month-dow" role="columnheader">${g}</span>`).join('')}
-      ${'<span class="month-day is-empty"></span>'.repeat(vuoti)}
+    vista = `<div class="card"><h2>${esc(r.nome)}, ${esc(fmtMonth(mese))}</h2><div class="mese" role="table" aria-label="${esc(`${r.nome}, ${fmtMonth(mese)}`)}">
+      ${GIORNI.map((g) => `<span class="gs" role="columnheader">${g}</span>`).join('')}
+      ${'<span class="giorno vuoto-g"></span>'.repeat(vuoti)}
       ${tutti.map((d) => { const v = celle.get(`${r.slug}|${d}`); const ok = d >= oggi && v && (tipoSel === 'giorno' || weekday(d) === 5);
-        return ok ? `<a class="month-day${v.prezzo === r.min ? ' is-best' : ''}${v.controllato ? '' : ' is-hint'}" href="${esc(v.link)}"${v.controllato ? '' : ' target="_blank" rel="noopener"'}><span>${Number(d.slice(8))}</span><strong>${esc(euro(v.prezzo))}</strong>${tipoSel === 'ven' ? `<small>fino a dom ${Number(addDays(d, 2).slice(8))}</small>` : ''}</a>`
-          : `<span class="month-day${d < oggi ? ' is-past' : ''}"><span>${Number(d.slice(8))}</span></span>`; }).join('')}
-    </div>
-    <p class="cal-more"><a class="btn btn-ink" href="${cityPath(r.slug)}">Tutto su ${esc(r.nome)}</a></p>`;
+        return ok ? `<a class="giorno${v.prezzo === r.min ? ' migliore' : ''}${v.controllato ? '' : ' indicativo'}" href="${esc(v.link)}"${v.controllato ? '' : ' target="_blank" rel="noopener"'}><span>${Number(d.slice(8))}</span><strong>${esc(euro(v.prezzo))}</strong>${tipoSel === 'ven' ? `<small>fino a dom ${Number(addDays(d, 2).slice(8))}</small>` : ''}</a>`
+          : `<span class="giorno${d < oggi ? ' passato' : ''}">${Number(d.slice(8))}</span>`; }).join('')}
+    </div><div class="bottoni"><a class="btn primario" href="${cityPath(r.slug)}">Offerte e consigli per ${esc(r.nome)}</a></div></div>`;
   } else if (righe.length && colonne.length) {
-    vista = `<div class="cal-scroll" tabindex="0" aria-label="Tabella dei prezzi, scorre di lato"><table class="cal">
-      <thead><tr><th scope="col">Città</th>${colonne.map((d) => `<th scope="col"><span>${esc(['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'][weekday(d)])}</span>${Number(d.slice(8))}${prossimi ? ` ${esc(['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'][Number(d.slice(5, 7)) - 1])}` : ''}</th>`).join('')}</tr></thead>
-      <tbody>${righe.map((r) => `<tr><th scope="row"><a href="/calendario?tipo=${tipoSel}&mese=${mese}&citta=${encodeURIComponent(r.slug)}">${esc(r.nome)}</a></th>${r.vals.map((v, i) => `<td>${cella(v, colonne[i], r)}</td>`).join('')}</tr>`).join('')}</tbody>
+    vista = `<div class="cal-scorri" tabindex="0" aria-label="Tabella dei prezzi: su telefono scorre di lato">
+      <table class="cal">
+      <thead><tr><th scope="col">Città</th>${colonne.map((d) => `<th scope="col"><span>${GIORNI_BREVI[weekday(d)]}</span>${Number(d.slice(8))}${prossimi ? ` ${MESI_BREVI[Number(d.slice(5, 7)) - 1]}` : ''}</th>`).join('')}</tr></thead>
+      <tbody>${righe.map((r) => `<tr><th scope="row"><a href="/calendario?tipo=${tipoSel}&mese=${prossimi ? (colonne[0] || mese).slice(0, 7) : mese}&citta=${encodeURIComponent(r.slug)}">${esc(r.nome)}</a></th>${r.vals.map((v, i) => `<td>${cella(v, colonne[i], r)}</td>`).join('')}</tr>`).join('')}</tbody>
     </table></div>`;
   }
-  const bc = breadcrumbs([['/', 'MondoVERSO'], ['/calendario', 'Calendario prezzi']]);
+  const bc = breadcrumbs([['/', 'Home'], ['/calendario', 'Calendario prezzi']]);
   const titoloCitta = cittaSel ? ` Roma – ${nomi.get(cittaSel)}` : '';
   const body = `
-<section class="page-head"><div class="wrap">
-  ${bc.html}
-  <h1>Calendario prezzi${esc(titoloCitta)}</h1>
-  <p class="lead">${tipoSel === 'ven' ? 'Il prezzo del volo andata e ritorno per ogni weekend, dal venerdì alla domenica' : 'Il prezzo del volo andata e ritorno in giornata, per ogni giorno'}: a persona, da Roma. Trova la data più economica, poi apri l'offerta.</p>
-</div></section>
-<section class="section section-tight"><div class="wrap">
-  <form class="filters" action="/calendario" method="get" data-autosubmit>
-    <label><span>Tipo</span><select name="tipo">${Object.entries(TIPI).map(([k, v]) => `<option value="${k}"${k === tipoSel ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
-    <label><span>Mese</span><select name="mese">${tipoSel === 'ven' ? `<option value=""${prossimi ? ' selected' : ''}>Prossimi weekend</option>` : ''}${(mesi.length ? mesi : [mese]).map((m) => `<option value="${m}"${m === mese && !prossimi ? ' selected' : ''}>${esc(fmtMonth(m))}</option>`).join('')}</select></label>
-    <label><span>Città</span><select name="citta"><option value="">Tutte</option>${cittaList.map(([s, n]) => `<option value="${esc(s)}"${s === cittaSel ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
-    <noscript><button class="btn btn-ink" type="submit">Mostra</button></noscript>
-  </form>
-  <div class="legend"><span><i class="dot dot-best"></i>Il più economico</span><span><i class="dot dot-check"></i>Controllato: apre la nostra offerta</span><span><i class="dot dot-hint"></i>Indicativo: apre Google Voli, da verificare</span></div>
-  ${vista || empty(`Nessun prezzo ${prossimi ? 'per i prossimi weekend' : `per ${esc(fmtMonth(mese))}`}. Prova un altro mese o un altro tipo di viaggio.`, '<a class="btn btn-ink" href="/offerte">Le offerte di oggi</a>')}
-  ${mesi.length > 1 ? `<nav class="month-nav" aria-label="Altri mesi">${tipoSel === 'ven' ? `<a href="/calendario${cittaSel ? `?citta=${encodeURIComponent(cittaSel)}` : ''}"${prossimi ? ' aria-current="page"' : ''}>Prossimi weekend</a>` : ''}${mesi.map((m) => `<a href="/calendario?tipo=${tipoSel}&mese=${m}${cittaSel ? `&citta=${encodeURIComponent(cittaSel)}` : ''}"${m === mese && !prossimi ? ' aria-current="page"' : ''}>${esc(fmtMonth(m))}</a>`).join('')}</nav>` : ''}
-</div></section>`;
+${intro({
+    crumbs: bc.html, titolo: `Calendario prezzi${titoloCitta}`,
+    testo: `${tipoSel === 'ven' ? 'Il prezzo del volo andata e ritorno per ogni weekend, dal venerdì alla domenica' : 'Il prezzo del volo andata e ritorno in giornata, per ogni giorno'}, a persona, da Roma. Serve a capire quando conviene partire.`,
+    passi: [
+      ['Scegli il tipo di viaggio e il mese', 'In alto: weekend o gita in giornata, i prossimi weekend o un mese preciso, tutte le città o una sola.'],
+      ['Leggi la tabella', 'Ogni riga è una città, ogni colonna una data. In arancione la data più economica di quella città.'],
+      ['Tocca un prezzo', 'Bordo pieno: apre la nostra offerta, già controllata, con i link per prenotare. Bordo tratteggiato: apre Google Voli per quella data; il prezzo è indicativo e va controllato.'],
+    ],
+  })}
+<form class="card filtri" action="/calendario" method="get" data-autosubmit>
+  <label class="campo">Tipo di viaggio<select name="tipo">${Object.entries(TIPI).map(([k, v]) => `<option value="${k}"${k === tipoSel ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
+  <label class="campo">Quando<select name="mese">${tipoSel === 'ven' ? `<option value=""${prossimi ? ' selected' : ''}>I prossimi weekend</option>` : ''}${(mesi.length ? mesi : [mese]).map((m) => `<option value="${m}"${m === mese && !prossimi ? ' selected' : ''}>${esc(fmtMonth(m))}</option>`).join('')}</select></label>
+  <label class="campo">Città<select name="citta"><option value="">Tutte le città</option>${cittaList.map(([s, n]) => `<option value="${esc(s)}"${s === cittaSel ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+  <noscript><button class="btn primario" type="submit">Mostra</button></noscript>
+</form>
+<div class="legenda"><span><i class="pallino migliore"></i>Il più economico</span><span><i class="pallino"></i>Nostra offerta, già controllata</span><span><i class="pallino indicativo"></i>Indicativo, da controllare su Google Voli</span></div>
+${vista || empty(`Non abbiamo ancora prezzi ${prossimi ? 'per i prossimi weekend' : `per ${esc(fmtMonth(mese))}`}. Il calendario si riempie ogni settimana: prova un altro mese o guarda le offerte di oggi.`, '<a class="btn primario" href="/offerte">Le offerte di oggi</a>')}
+${mesi.length > 1 ? `<nav class="mesi-nav" aria-label="Altri mesi">${tipoSel === 'ven' ? `<a href="/calendario${cittaSel ? `?citta=${encodeURIComponent(cittaSel)}` : ''}"${prossimi ? ' aria-current="page"' : ''}>Prossimi weekend</a>` : ''}${mesi.map((m) => `<a href="/calendario?tipo=${tipoSel}&mese=${m}${cittaSel ? `&citta=${encodeURIComponent(cittaSel)}` : ''}"${m === mese && !prossimi ? ' aria-current="page"' : ''}>${esc(fmtMonth(m))}</a>`).join('')}</nav>` : ''}`;
   send(res, 200, page({
     title: `Calendario prezzi voli da Roma${titoloCitta ? `:${titoloCitta}` : ''}${prossimi ? ', prossimi weekend' : `, ${fmtMonth(mese)}`} | MondoVERSO`,
     description: `I ${tipoSel === 'ven' ? 'weekend' : 'giorni'} più economici per volare da Roma${cittaSel ? ` a ${nomi.get(cittaSel)}` : ''}${prossimi ? ' nei prossimi mesi' : ` a ${fmtMonth(mese)}`}, città per città.`,
