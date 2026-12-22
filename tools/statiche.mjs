@@ -98,7 +98,7 @@ const pagine = {
   <p><b>Prezzo indicativo.</b> Nel calendario alcune date hanno il bordo tratteggiato: il prezzo viene dal calendario di Google Voli e non l'abbiamo ancora controllato noi. Va verificato.</p>
   <p><b>−30% sul solito.</b> Google Voli conosce il prezzo abituale di ogni tratta: se oggi costa molto meno, lo scriviamo.</p>
   <h2>Come guadagniamo</h2>
-  <p>Il sito è gratis. Alcuni link, per esempio quelli degli hotel e delle esperienze, sono affiliati: se prenoti da lì, il partner ci riconosce una piccola commissione. Tu paghi lo stesso prezzo. Se prenoto io per te, ti chiedo un piccolo servizio, sempre detto prima: nessun costo nascosto sui prezzi che vedi. I link dei voli non sono affiliati: portano alle compagnie aeree o a Google Voli, così accumuli i punti dei programmi fedeltà.</p>
+  <p>Il sito è gratis. I link degli hotel, delle esperienze e delle ricerche voli su Kayak sono affiliati: se prenoti da lì, il partner ci riconosce una piccola commissione. Tu paghi lo stesso prezzo. Se prenoto io per te, ti chiedo un piccolo servizio, sempre detto prima: nessun costo nascosto sui prezzi che vedi. I pulsanti "Prenota" dei voli portano direttamente alla compagnia aerea (Ryanair, Wizz Air, easyJet...), dove il prezzo è il più basso e accumuli i punti dei programmi fedeltà.</p>
   <div class="bottoni"><a class="btn primario" href="/offerte">Guarda le offerte di oggi</a><a class="btn btn-wa" href="${esc(WHATSAPP)}" target="_blank" rel="noopener">${waIcon()}<span>Canale WhatsApp</span></a><a class="btn btn-ig" href="${esc(INSTAGRAM)}" target="_blank" rel="noopener">${igIcon()}<span>Instagram</span></a></div>
 </section>`,
   },
@@ -160,7 +160,7 @@ ${testo(`
 <p>MondoVERSO <b>non usa cookie di profilazione, pubblicitari o di statistica</b>, e per questo non ti mostriamo il banner dei cookie.</p>
 <p>Nel tuo browser salviamo solo le offerte che salvi con il cuore (con una funzione del browser chiamata localStorage), per mostrartele di nuovo. È un dato tecnico, resta sul tuo dispositivo e puoi cancellarlo quando vuoi dalle impostazioni del browser.</p>
 <p><b>Link affiliati con Stay22.</b> Sulle pagine del sito c'è uno script di Stay22 (società canadese) che trasforma i link verso Booking, Expedia, Hotels.com, Agoda, Trip.com, Vrbo e GetYourGuide in link affiliati, così riceviamo una commissione se prenoti. Per farlo Stay22 riceve dal tuo browser dati tecnici come l'indirizzo IP e la pagina che stai guardando, e può usare identificativi tecnici per attribuire la prenotazione al nostro sito. Non usiamo questi dati per profilarti. L'informativa di Stay22 è su <a href="https://www.stay22.com/privacy" target="_blank" rel="noopener">stay22.com/privacy</a>.</p>
-<p>Quando premi un link verso un sito esterno (compagnie aeree, Booking, siti di esperienze, Google Voli, WhatsApp, Instagram) passi sul loro sito, dove valgono i loro cookie e la loro informativa: è lì che il partner registra che arrivi da MondoVERSO.</p>
+<p>Quando premi un link verso un sito esterno (compagnie aeree, Stay22, Booking, Kayak, GetYourGuide, WhatsApp, Instagram) passi sul loro sito, dove valgono i loro cookie e la loro informativa: è lì che il partner registra che arrivi da MondoVERSO.</p>
 <p>Se in futuro aggiungeremo statistiche o cookie non tecnici, aggiorneremo questa pagina e ti chiederemo prima il consenso.</p>`)}
 ${testo(`
 <h2 id="condizioni">Condizioni d'uso</h2>
@@ -178,7 +178,7 @@ ${testo(`
 <p>Facciamo il possibile perché le offerte siano corrette, ma non possiamo garantire che un prezzo o un volo siano ancora disponibili quando prenoti. Non rispondiamo di cancellazioni, ritardi o cambi decisi dalle compagnie aeree o dagli hotel.</p>`)}
 ${testo(`
 <h2 id="affiliati">Link affiliati e come guadagniamo</h2>
-<p>Il sito è gratis. I link degli hotel (Booking, Expedia, Hotels.com, Agoda, Vrbo) e delle esperienze (GetYourGuide) sono <b>affiliati tramite Stay22</b>: passano per un indirizzo stay22.com che ti porta subito sulla pagina giusta e, se prenoti, il sito partner ci riconosce una piccola commissione. <b>Tu paghi lo stesso prezzo</b>. I link dei voli non sono affiliati: portano alle compagnie aeree o a Google Voli. Se preferisci che prenotiamo noi per te, ti chiediamo un piccolo servizio, sempre detto prima. Nessun costo nascosto sui prezzi che vedi.</p>`)}
+<p>Il sito è gratis. I link degli hotel (Booking, Expedia, Hotels.com, Agoda, Vrbo) e delle esperienze (GetYourGuide) e le ricerche dei voli su Kayak sono <b>affiliati tramite Stay22</b>: passano per un indirizzo stay22.com che ti porta subito sulla pagina giusta e, se prenoti, il sito partner ci riconosce una piccola commissione. <b>Tu paghi lo stesso prezzo</b>. I pulsanti "Prenota" dei voli portano direttamente alle compagnie aeree e non sono affiliati. Se preferisci che prenotiamo noi per te, ti chiediamo un piccolo servizio, sempre detto prima. Nessun costo nascosto sui prezzi che vedi.</p>`)}
 ${testo(`
 <h2 id="contatti">Contatti e reclami</h2>
 <p>Per domande, richieste sui tuoi dati o segnalazioni di errori in un'offerta: <a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a> o <a href="${esc(WHATSAPP_CHAT)}" target="_blank" rel="noopener">WhatsApp</a>. Rispondiamo di persona, di solito entro un giorno.</p>

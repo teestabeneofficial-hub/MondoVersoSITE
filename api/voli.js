@@ -14,7 +14,7 @@ const SLUG_OK = /^[a-z0-9][a-z0-9-]{0,60}$/;
 // Le date del calendario della città: prima i prezzi controllati (offerte), poi quelli indicativi
 function strip(offers, cal, formula) {
   const map = new Map();
-  cal.filter((c) => c.formula === formula).forEach((c) => map.set(c.data, { data: c.data, ritorno: c.ritorno, prezzo: Number(c.prezzo), link: googleFlights(c.citta, c.data, c.ritorno), controllato: false }));
+  cal.filter((c) => c.formula === formula).forEach((c) => map.set(c.data, { data: c.data, ritorno: c.ritorno, prezzo: Number(c.prezzo), link: googleFlights(c.citta, c.data, c.ritorno, c.origine, c.paese), controllato: false }));
   offers.filter((o) => (formula === 'giorno' ? o.formula === 'giorno' : o.formula !== 'giorno' && weekday(o.andata) === 5)).forEach((o) => {
     const x = map.get(o.andata);
     const pv = Number(o.prezzo_volo) || price(o);
@@ -94,7 +94,7 @@ ${bc.html}
 
 ${weekend.list.length || gite.list.length ? `<section class="card" id="calendario" aria-labelledby="calTitle">
   <div class="riga-testa"><h2 id="calTitle">Quando costa meno andare a ${esc(nome)}</h2><a class="link" href="/calendario?citta=${encodeURIComponent(slug)}">Tutti i mesi</a></div>
-  <p class="nota">Prezzo del volo a persona, andata e ritorno. In arancione la data più economica. Le date con il bordo pieno aprono una nostra offerta; quelle con il bordo tratteggiato aprono Google Voli: il prezzo è indicativo e va controllato.</p>
+  <p class="nota">Prezzo del volo a persona, andata e ritorno. In arancione la data più economica. Le date con il bordo pieno aprono una nostra offerta; quelle con il bordo tratteggiato aprono la ricerca su Kayak: il prezzo è indicativo e va controllato.</p>
   ${stripHtml(weekend, 'Weekend, dal venerdì alla domenica')}
   ${stripHtml(gite, 'Gite in giornata')}
 </section>` : ''}

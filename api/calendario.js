@@ -31,7 +31,7 @@ export default async function handler(req, res) {
     const k = `${slug}|${data}`, x = celle.get(k);
     if (!x || (cella.controllato && (!x.controllato || cella.prezzo < x.prezzo)) || (!cella.controllato && !x.controllato && cella.prezzo < x.prezzo)) celle.set(k, cella);
   };
-  cal.forEach((c) => metti(c.citta_slug, c.citta, c.data, { prezzo: Number(c.prezzo), link: googleFlights(c.citta, c.data, c.ritorno), controllato: false }));
+  cal.forEach((c) => metti(c.citta_slug, c.citta, c.data, { prezzo: Number(c.prezzo), link: googleFlights(c.citta, c.data, c.ritorno, c.origine, c.paese), controllato: false }));
   offers.filter((o) => (tipoSel === 'giorno' ? o.formula === 'giorno' : o.formula !== 'giorno' && weekday(o.andata) === 5))
     .forEach((o) => metti(o.citta_slug, o.citta, o.andata, { prezzo: Number(o.prezzo_volo) || price(o), link: offerPath(o.id), controllato: true }));
   const date = [...new Set([...celle.keys()].map((k) => k.split('|')[1]))].filter((d) => d >= oggi).sort();
@@ -78,7 +78,7 @@ ${intro({
     passi: [
       ['Scegli il tipo di viaggio e il mese', 'In alto: weekend o gita in giornata, i prossimi weekend o un mese preciso, tutte le città o una sola.'],
       ['Leggi la tabella', 'Ogni riga è una città, ogni colonna una data. In arancione la data più economica di quella città.'],
-      ['Tocca un prezzo', 'Bordo pieno: apre la nostra offerta, già controllata, con i link per prenotare. Bordo tratteggiato: apre Google Voli per quella data; il prezzo è indicativo e va controllato.'],
+      ['Tocca un prezzo', 'Bordo pieno: apre la nostra offerta, già controllata, con i link per prenotare. Bordo tratteggiato: apre Kayak con la ricerca dei voli per quella data; il prezzo è indicativo e va controllato.'],
     ],
   })}
 <form class="card filtri" action="/calendario" method="get" data-autosubmit>
@@ -87,7 +87,7 @@ ${intro({
   <label class="campo">Città<select name="citta"><option value="">Tutte le città</option>${cittaList.map(([s, n]) => `<option value="${esc(s)}"${s === cittaSel ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
   <noscript><button class="btn primario" type="submit">Mostra</button></noscript>
 </form>
-<div class="legenda"><span><i class="pallino migliore"></i>Il più economico</span><span><i class="pallino"></i>Nostra offerta, già controllata</span><span><i class="pallino indicativo"></i>Indicativo, da controllare su Google Voli</span></div>
+<div class="legenda"><span><i class="pallino migliore"></i>Il più economico</span><span><i class="pallino"></i>Nostra offerta, già controllata</span><span><i class="pallino indicativo"></i>Indicativo, da controllare su Kayak</span></div>
 ${vista || empty(`Non abbiamo ancora prezzi ${prossimi ? 'per i prossimi weekend' : `per ${esc(fmtMonth(mese))}`}. Il calendario si riempie ogni settimana: prova un altro mese o guarda le offerte di oggi.`, '<a class="btn primario" href="/offerte">Le offerte di oggi</a>')}
 ${mesi.length > 1 ? `<nav class="mesi-nav" aria-label="Altri mesi">${tipoSel === 'ven' ? `<a href="/calendario${cittaSel ? `?citta=${encodeURIComponent(cittaSel)}` : ''}"${prossimi ? ' aria-current="page"' : ''}>Prossimi weekend</a>` : ''}${mesi.map((m) => `<a href="/calendario?tipo=${tipoSel}&mese=${m}${cittaSel ? `&citta=${encodeURIComponent(cittaSel)}` : ''}"${m === mese && !prossimi ? ' aria-current="page"' : ''}>${esc(fmtMonth(m))}</a>`).join('')}</nav>` : ''}`;
   send(res, 200, page({

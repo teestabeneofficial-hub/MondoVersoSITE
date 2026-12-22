@@ -7,7 +7,7 @@ import {
   SITE, WHATSAPP_CHAT, esc, euro, price, priceNote, offerPath, cityPath, today, fmtDayLong, fmtRange, nightsWord,
   rest, daysBetween, fotoCitta, caricaCitta, fotoPerOfferte, sconto, num, isLastMinute, send, relTime,
 } from './_offerte.js';
-import { affiliato, campagna, cercaHotel, cercaEsperienze } from './_affiliati.js';
+import { affiliato, campagna, cercaHotel, cercaEsperienze, cercaVoli } from './_affiliati.js';
 import { page, card, tipo, saveButton, avvisiForm, breadcrumbs, empty, waIcon, come, esperienze, guidaPratica } from './_layout.js';
 
 const ID_OK = /^[A-Za-z0-9][A-Za-z0-9-]{2,120}$/;
@@ -18,6 +18,7 @@ const compagniaDi = (link) => {
   if (/easyjet\./.test(u)) return 'easyJet';
   if (/wizzair\./.test(u)) return 'Wizz Air';
   if (/google\.[a-z.]+\/travel/.test(u)) return 'Google Voli';
+  if (/stay22\.com\/allez\/kayak/.test(u)) return 'Kayak';
   return '';
 };
 
@@ -35,7 +36,7 @@ function volo(label, day, dep, arr, from, to, airline, flight, perPerson, link, 
     ${num(perPerson) != null ? `<span class="euro">${esc(euro(perPerson))}<small>a persona</small></span>` : '<span></span>'}
     ${link ? `<a class="btn primario" href="${esc(link)}" target="_blank" rel="sponsored noopener">${esc(cta)}</a>` : ''}
   </div>
-  ${link && sito ? `<p class="nota">Si apre ${sito === 'Google Voli' ? 'Google Voli, con la ricerca di questo volo' : `il sito di ${esc(sito)}`} in una nuova scheda.</p>` : ''}
+  ${link && sito ? `<p class="nota">Si apre ${sito === 'Kayak' ? 'Kayak, con la ricerca di questo volo' : `il sito di ${esc(sito)}`} in una nuova scheda.</p>` : ''}
 </article>`;
 }
 
@@ -65,7 +66,15 @@ function offerPage(o, x) {
     o.trolley ? 'Trolley in cabina incluso.' : '', o.affare ? `${o.affare}.` : '',
   ].filter(Boolean).join(' ');
   const share = `${t} a ${o.citta} da ${da}, ${quando}: ${euro(p)} a persona. ${url}`;
-  const linkOut = o.link_andata || o.link_volo, linkBack = o.link_ritorno || '';
+  // Voli: Ryanair, Wizz Air, easyJet restano link diretti; le ricerche (Google Voli) diventano ricerche Kayak tramite Stay22
+  const gv = (u) => /google\.[a-z.]+\/travel/.test(String(u || ''));
+  const dest = o.aeroporto_andata || o.destinazione, destRit = o.aeroporto_ritorno || o.destinazione;
+  const nAd = Math.max(1, Number(o.persone) || 1);
+  let linkOut = o.link_andata || o.link_volo, linkBack = o.link_ritorno || '';
+  if (gv(linkOut)) linkOut = linkBack ? cercaVoli({ da: o.origine, a: dest, citta: o.citta, paese: o.paese, andata: o.andata, adulti: nAd, camp: campagna('sito', o.citta_slug, 'volo') })
+    : cercaVoli({ da: o.origine, a: dest, citta: o.citta, paese: o.paese, andata: o.andata, ritorno: o.ritorno, adulti: nAd, camp: campagna('sito', o.citta_slug, 'volo') });
+  if (gv(linkBack)) linkBack = cercaVoli({ da: destRit, a: o.origine, andata: o.ritorno, adulti: nAd, camp: campagna('sito', o.citta_slug, 'volo') });
+  const linkConfronta = cercaVoli({ da: o.origine, a: dest, citta: o.citta, paese: o.paese, andata: o.andata, ritorno: o.ritorno, adulti: nAd, camp: campagna('sito', o.citta_slug, 'confronta') });
   const bc = breadcrumbs([['/', 'Home'], [cityPath(o.citta_slug), `Voli per ${o.citta}`], [path, `${t}, ${quando}`]]);
   const jsonld = {
     '@context': 'https://schema.org', '@type': 'TouristTrip', name: `${t} a ${o.citta}`, description: descr, url,
@@ -140,6 +149,10 @@ ${bc.html}
   <div class="voli">
     ${volo('Andata', o.andata, o.ora_andata, o.arrivo_andata, o.origine, o.aeroporto_andata || o.destinazione, o.compagnia, o.volo, o.prezzo_andata, linkOut, linkBack ? 'Prenota l’andata' : 'Prenota andata e ritorno')}
     ${volo('Ritorno', o.ritorno, o.ora_ritorno, o.arrivo_ritorno, o.aeroporto_ritorno || o.destinazione, o.origine, o.compagnia_ritorno || o.compagnia, o.volo_ritorno, o.prezzo_ritorno, linkBack, 'Prenota il ritorno')}
+  </div>
+  <div class="card confronta">
+    <div class="riga-testa"><h3>Altri orari e compagnie</h3><a class="btn" href="${esc(linkConfronta)}" target="_blank" rel="sponsored noopener">Confronta su Kayak</a></div>
+    <p class="nota">Si apre Kayak con le stesse date e gli stessi aeroporti: vedi tutti i voli e le compagnie, anche con scalo. Il nostro volo qui sopra è il più conveniente con orari comodi che abbiamo trovato.</p>
   </div>
   <div class="card">
     <h3>Bagagli</h3>

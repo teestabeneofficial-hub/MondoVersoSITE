@@ -2,6 +2,7 @@
  * MondoVERSO: dati e regole comuni a tutte le pagine generate dal server.
  * Le offerte arrivano da Supabase (tabelle "offerte", "citta", "calendario"), scritte dal radar.
  */
+import { cercaVoli } from './_affiliati.js';
 export const SUPABASE_URL = process.env.MV_SUPABASE_URL || 'https://xssiiwontwrddcexfyvs.supabase.co';
 export const SUPABASE_KEY = process.env.MV_SUPABASE_KEY || 'sb_publishable_x4yu2ZdVMscmzgsN7k1f8Q_zfEyDRNg';
 export const SITE = (process.env.SITE_URL || 'https://www.mondoverso.com').replace(/\/$/, '');
@@ -143,9 +144,9 @@ export function perCitta(offers) {
   return [...m.values()].sort((a, b) => price(a) - price(b));
 }
 
-// Ricerca su Google Voli per una data precisa (per i prezzi del calendario non ancora controllati)
-export function googleFlights(citta, dep, ret) {
-  return 'https://www.google.com/travel/flights?hl=it&curr=EUR&q=' + encodeURIComponent(`Flights to ${citta} from Rome on ${dep}${ret && ret !== dep ? ` through ${ret}` : ''}`);
+// Ricerca voli per una data precisa (prezzi del calendario non ancora controllati): Kayak tramite Stay22, link affiliato
+export function googleFlights(citta, dep, ret, origine, paese) {
+  return cercaVoli({ da: origine || 'FCO', citta, paese, andata: dep, ritorno: ret, adulti: 1, camp: 'sito_calendario' });
 }
 
 export function send(res, status, html, cache = 's-maxage=300, stale-while-revalidate=3600') {

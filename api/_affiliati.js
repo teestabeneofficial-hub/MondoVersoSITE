@@ -1,7 +1,8 @@
 // MondoVERSO: link affiliati Stay22 (programma "mondoverso").
 // Ogni link a hotel ed esperienze passa da qui e diventa un link Stay22 (Allez), che porta sulla stessa pagina
 // del sito di prenotazione con il nostro codice affiliato. Documentazione: https://dev.stay22.com/docs/allez
-// I voli (Ryanair, Wizz Air, Google Voli...) non hanno un programma Stay22 e restano link normali.
+// Voli: Ryanair, easyJet e Wizz Air restano link diretti alla compagnia (prezzo più basso, nessun programma affiliati);
+// le ricerche dei voli aprono Kayak tramite Stay22 (category=flight), che paga MondoVERSO sulle prenotazioni.
 
 export const STAY22_AID = process.env.STAY22_AID || 'mondoverso';
 const ALLEZ = 'https://www.stay22.com/allez/';
@@ -59,6 +60,13 @@ export function cercaEsperienze({ citta, checkin, checkout, camp = 'sito' }) {
   const s = new URLSearchParams({ q: citta });
   if (checkin) { s.set('date_from', checkin); s.set('date_to', checkout || checkin); }
   return affiliato(`https://www.getyourguide.it/s/?${s.toString()}`, camp);
+}
+
+// Ricerca voli su Kayak tramite Stay22. Senza aeroporto di arrivo, Kayak usa quello più vicino alla città.
+export function cercaVoli({ da, a, citta, paese, andata, ritorno, adulti = 1, camp = 'sito_voli' }) {
+  const iata = (x) => (/^[A-Z]{3}$/.test(String(x || '')) ? x : null);
+  return `${ALLEZ}kayak?${qs({ aid: STAY22_AID, campaign: camp, category: 'flight', fromiata: iata(da) || 'FCO', toiata: iata(a),
+    address: iata(a) ? null : [citta, paese].filter(Boolean).join(' '), checkin: andata, checkout: ritorno || null, adults: adulti, lang: 'it', currency: 'EUR' })}`;
 }
 
 // Link che appartengono al programma affiliati (per i controlli)
