@@ -111,7 +111,7 @@ export async function offerteValide(filtro = '') {
   const rows = await rest(`offerte?select=*&ritorno=gte.${today()}&origine=in.(${ROMA})${filtro}&order=andata.asc&limit=500`);
   return rows.filter((o) => o.andata >= today()).sort((a, b) => price(a) - price(b));
 }
-export const caricaCitta = () => rest('citta?select=slug,nome,paese,intro,foto,luoghi,consigli');
+export const caricaCitta = () => rest('citta?select=slug,nome,paese,intro,foto,luoghi,consigli,esperienze,guida');
 export const caricaCalendario = (filtro = '') => rest(`calendario?select=*&data=gte.${today()}&origine=in.(${ROMA})${filtro}&order=data.asc&limit=3000`);
 
 /* Foto delle città: quella salvata nella tabella "citta" (se l'hai scelta tu), altrimenti quella di Pixabay,

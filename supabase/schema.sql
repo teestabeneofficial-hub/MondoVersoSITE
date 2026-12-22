@@ -163,6 +163,11 @@ drop policy if exists "calendario gestito dall'admin" on public.calendario;
 create policy "calendario gestito dall'admin" on public.calendario for all using (public.is_admin()) with check (public.is_admin());
 
 -- =====================================================================
+--  Versione 3: esperienze da prenotare e guida pratica di ogni città (dalla Bacheca MondoVERSO)
+alter table public.citta add column if not exists esperienze jsonb default '[]'::jsonb;
+alter table public.citta add column if not exists guida jsonb default '{}'::jsonb;
+
+-- =====================================================================
 --  ULTIMO PASSO: diventa amministratore.
 --  1. Registrati sul sito (pagina Accedi) con la tua email.
 --  2. Sostituisci qui sotto LA_TUA_EMAIL e premi di nuovo Run.

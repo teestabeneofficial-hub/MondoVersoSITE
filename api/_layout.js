@@ -4,12 +4,13 @@
  * Stile della Bacheca MondoVERSO: azzurro chiaro, schede bianche con la foto in alto, Open Sans, pulsanti arancioni.
  * La usano le funzioni in api/ e lo script tools/statiche.mjs che rigenera le pagine fisse.
  */
+import { affiliato, campagna, fornitore } from './_affiliati.js';
 import {
   SITE, SUPABASE_URL, WHATSAPP, WHATSAPP_CHAT, INSTAGRAM, EMAIL, esc, euro, price, priceNote, offerPath, cityPath, formula, fmtRange, fmtDay,
   nightsWord, relTime, isLastMinute, isDeal, sconto, num, RACCOLTE,
 } from './_offerte.js';
 
-export const VERSIONE_ASSET = '20261222d';
+export const VERSIONE_ASSET = '20261222e';
 // Stay22: trasforma da solo i link a Booking, Expedia, Hotels.com, Agoda, Trip.com, Vrbo e GetYourGuide in link affiliati
 const STAY22_ID = process.env.STAY22_LMA_ID || '6b2a68383af9d2595591dac6';
 
@@ -272,6 +273,44 @@ export function cityTile(o, foto) {
   <span class="copertina">${f ? `<img src="${esc(f)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</span>
   <span class="meta-testa"><span><b class="citta">${esc(o.citta)}</b><span class="paese">${esc(o.paese || '')}</span></span><span class="prezzo-grande"><b>${esc(euro(Number(o.prezzo_volo) || price(o)))}</b><span>volo A/R da</span></span></span>
 </a>`;
+}
+
+// Le esperienze da prenotare (dalla Bacheca: GetYourGuide, Civitatis, siti ufficiali)
+export function esperienze(list, citta, slugCitta = '') {
+  // Solo le esperienze con un sito del programma affiliati (GetYourGuide tramite Stay22)
+  list = (Array.isArray(list) ? list : []).filter((e) => e && e.titolo && fornitore(e.link));
+  if (!list.length) return '';
+  const tipi = { tour: 'Tour', museo: 'Museo', cibo: 'Cibo', gita: 'Gita', sera: 'La sera' };
+  return `<div class="esperienze">${list.map((e) => {
+    const prezzo = num(e.prezzoDa) === 0 ? 'Gratis' : num(e.prezzoDa) != null ? `da ${euro(e.prezzoDa)}` : '';
+    const voto = num(e.voto) != null ? `★ ${String(e.voto).replace('.', ',')}${e.recensioni ? ` (${Number(e.recensioni).toLocaleString('it-IT')})` : ''}` : '';
+    return `<article class="esperienza">
+      <div class="riga-testa"><span class="chip">${esc(tipi[e.tipo] || 'Esperienza')}</span>${prezzo ? `<b class="prezzo-esp">${esc(prezzo)}</b>` : ''}</div>
+      <h3>${esc(e.titolo)}</h3>
+      ${e.descrizione ? `<p class="nota">${esc(e.descrizione)}</p>` : ''}
+      <p class="dettagli-esp">${[e.durata ? `⏱ ${esc(e.durata)}` : '', voto ? esc(voto) : ''].filter(Boolean).join(' &nbsp; ')}</p>
+      <a class="btn" href="${esc(affiliato(e.link, campagna('sito', slugCitta || citta, 'esperienza')))}" target="_blank" rel="sponsored noopener">Vedi e prenota${e.sito ? ` su ${esc(e.sito)}` : ''}</a>
+    </article>`;
+  }).join('')}</div><p class="nota">Esperienze scelte da noi a ${esc(citta)}: si prenotano su GetYourGuide, con le sue condizioni di cancellazione. Prezzi a persona, come indicati dal sito al momento della scelta.</p>`;
+}
+
+// La guida pratica della città (dalla Bacheca): documenti, aeroporto, trasporti, soldi, prese...
+const VOCI_GUIDA = [
+  ['documenti', '🛂', 'Documenti'], ['aeroporto', '🚆', 'Dall\'aeroporto al centro'], ['trasporti', '🚇', 'Muoversi in città'],
+  ['soldi', '💶', 'Soldi e mance'], ['prese', '🔌', 'Prese elettriche'], ['telefono', '📱', 'Telefono e internet'],
+  ['quartieri', '🏨', 'Dove dormire'], ['cibo', '🍽️', 'Cosa mangiare'], ['attenzione', '⚠️', 'Attenzione a'], ['parole', '💬', 'Parole utili'],
+];
+export function guidaPratica(g, citta) {
+  if (!g || typeof g !== 'object' || !Object.keys(g).length) return '';
+  const val = (v) => {
+    if (typeof v === 'string') return `<p>${esc(v)}</p>`;
+    if (Array.isArray(v)) return `<ul>${v.map((x) => `<li>${typeof x === 'string' ? esc(x) : [x.aeroporto ? `<b>${esc(x.aeroporto)}</b>` : '', esc(x.come || ''), [x.durata ? `⏱ ${esc(String(x.durata))}` : '', x.prezzo ? `💶 ${esc(String(x.prezzo))}` : ''].filter(Boolean).join(' &nbsp; '), x.nota ? `<span class="nota">${esc(x.nota)}</span>` : ''].filter(Boolean).join('<br>')}</li>`).join('')}</ul>`;
+    return '';
+  };
+  const voci = VOCI_GUIDA.filter(([k]) => g[k] && (typeof g[k] === 'string' || (Array.isArray(g[k]) && g[k].length)));
+  if (!voci.length) return '';
+  return `<div class="guida-pratica">${voci.map(([k, ico, titolo]) => `<details class="voce-guida"${k === 'documenti' || k === 'aeroporto' ? ' open' : ''}><summary><span aria-hidden="true">${ico}</span> ${esc(titolo)}</summary>${val(g[k])}</details>`).join('')}</div>
+  ${Array.isArray(g.fonti) && g.fonti.length ? `<p class="nota">Informazioni controllate su fonti ufficiali${g.fonti.length ? ` (${g.fonti.slice(0, 3).map((u) => { try { return `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace(/^www\./, ''))}</a>`; } catch (e) { return ''; } }).filter(Boolean).join(', ')})` : ''}. Prima di partire ricontrolla documenti e regole su <a href="https://www.viaggiaresicuri.it" target="_blank" rel="noopener">viaggiaresicuri.it</a>.</p>` : ''}`;
 }
 
 export function empty(text, extra = '') {

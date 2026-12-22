@@ -102,6 +102,16 @@ async function main() {
     const citta = [...new Map(righe.map((r) => [r.citta_slug, { slug: r.citta_slug, nome: r.citta, paese: r.paese }])).values()];
     await sb('citta?on_conflict=slug', { method: 'POST', headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' }, body: citta });
   }
+  // Esperienze da prenotare e guida pratica delle città (collection "citta" della Bacheca)
+  const citta = Object.values(dati.citta || {}).filter((c) => c && c.citta).map((c) => ({
+    slug: slug(c.citta), nome: c.citta, paese: c.paese || null,
+    esperienze: (Array.isArray(c.esperienze) ? c.esperienze : []).filter((e) => e && e.titolo && /^https:\/\//.test(String(e.link || ''))).slice(0, 8),
+    guida: c.guida && typeof c.guida === 'object' ? c.guida : {},
+  }));
+  if (citta.length) {
+    await sb('citta?on_conflict=slug', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: citta });
+    nota(`Guide ed esperienze aggiornate: ${citta.map((c) => `${c.nome} (${c.esperienze.length})`).join(', ')}.`);
+  }
   await sb(`offerte?ritorno=lt.${adesso}`, { method: 'DELETE' });
   nota(`Pubblicate ${righe.length} offerte: ${righe.map((r) => `${r.citta} ${r.totale || r.prezzo_volo} €`).join(', ') || 'nessuna'}.`);
 }

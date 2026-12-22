@@ -1,0 +1,57 @@
+// MondoVERSO: link affiliati Stay22 (programma "mondoverso").
+// Ogni link a hotel ed esperienze passa da qui e diventa un link Stay22 (Allez), che porta sulla stessa pagina
+// del sito di prenotazione con il nostro codice affiliato. Documentazione: https://dev.stay22.com/docs/allez
+// I voli (Ryanair, Wizz Air, Google Voli...) non hanno un programma Stay22 e restano link normali.
+
+export const STAY22_AID = process.env.STAY22_AID || 'mondoverso';
+const ALLEZ = 'https://www.stay22.com/allez/';
+
+// Dominio del sito di prenotazione → nome del fornitore per Stay22
+const FORNITORI = [
+  [/(^|\.)booking\.com$/, 'booking'],
+  [/(^|\.)expedia\.[a-z.]+$/, 'expedia'],
+  [/(^|\.)(hotels|hoteles|hoteis)\.com$/, 'hotelscom'],
+  [/(^|\.)(vrbo\.com|abritel\.fr|fewo-direkt\.de|stayz\.com\.au|bookabach\.co\.nz)$/, 'vrbo'],
+  [/(^|\.)agoda\.com$/, 'agoda'],
+  [/(^|\.)getyourguide\.[a-z.]+$/, 'getyourguide'],
+];
+
+// Stay22 vuole il trattino basso come separatore nella campagna (il trattino la spezza nei report)
+export const campagna = (...parti) => parti.filter(Boolean).join('_').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .toLowerCase().replace(/[^a-z0-9_]+/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '').slice(0, 80);
+
+const qs = (o) => Object.entries(o).filter(([, v]) => v != null && v !== '').map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
+
+export function fornitore(url) {
+  try {
+    const h = new URL(url).hostname.toLowerCase();
+    const f = FORNITORI.find(([re]) => re.test(h));
+    return f ? f[1] : null;
+  } catch (e) { return null; }
+}
+
+export const giaAffiliato = (url) => /^https:\/\/(www\.)?stay22\.com\/allez\//.test(String(url || ''));
+
+// Trasforma un link di Booking/Expedia/GetYourGuide... nel link Stay22. Gli altri link restano come sono.
+export function affiliato(url, camp = 'sito') {
+  if (!url || typeof url !== 'string') return url;
+  if (giaAffiliato(url)) return url;
+  const f = fornitore(url);
+  if (!f) return url;
+  return `${ALLEZ}${f}?${qs({ aid: STAY22_AID, campaign: camp, link: url })}`;
+}
+
+// Ricerca hotel su Booking in una città, per le date del viaggio
+export function cercaHotel({ citta, paese, checkin, checkout, adulti = 2, camp = 'sito' }) {
+  return `${ALLEZ}booking?${qs({ aid: STAY22_AID, campaign: camp, address: [citta, paese].filter(Boolean).join(' '), checkin, checkout, adults: adulti, lang: 'it', currency: 'EUR' })}`;
+}
+
+// Esperienze e tour in una città per le date del viaggio: la ricerca di GetYourGuide, tramite Stay22
+export function cercaEsperienze({ citta, checkin, checkout, camp = 'sito' }) {
+  const s = new URLSearchParams({ q: citta });
+  if (checkin) { s.set('date_from', checkin); s.set('date_to', checkout || checkin); }
+  return affiliato(`https://www.getyourguide.it/s/?${s.toString()}`, camp);
+}
+
+// Link che appartengono al programma affiliati (per i controlli)
+export const eAffiliato = (url) => giaAffiliato(url) || /klook\.tpx\.gr|tp\.media|tpx\.gr/.test(String(url || ''));

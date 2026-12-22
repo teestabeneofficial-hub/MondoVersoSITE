@@ -6,7 +6,8 @@ import {
   esc, euro, price, today, offerteValide, caricaCitta, caricaCalendario, fotoCitta, fotoPerOfferte, perCitta, send,
   fmtRange, offerPath, cityPath, weekday, googleFlights,
 } from './_offerte.js';
-import { page, card, avvisiForm, breadcrumbs, faq, faqJsonld, itemList, empty, cityTile, come } from './_layout.js';
+import { cercaHotel, cercaEsperienze, campagna } from './_affiliati.js';
+import { page, card, avvisiForm, breadcrumbs, faq, faqJsonld, itemList, empty, cityTile, come, esperienze, guidaPratica } from './_layout.js';
 
 const SLUG_OK = /^[a-z0-9][a-z0-9-]{0,60}$/;
 
@@ -105,6 +106,15 @@ ${posti.length || consigli.length ? `<section class="card" aria-labelledby="fare
     ${consigli.length ? `<div><h3>I nostri consigli</h3><ul class="luoghi">${consigli.slice(0, 8).map((t) => `<li>${esc(typeof t === 'string' ? t : t.testo || '')}</li>`).join('')}</ul></div>` : ''}
   </div>
 </section>` : ''}
+
+<section class="card" aria-labelledby="dormireTitle"><h2 id="dormireTitle">Dove dormire e cosa prenotare a ${esc(nome)}</h2>
+  <p class="nota">Cerca hotel e appartamenti su Booking, oppure tour, musei ed esperienze su GetYourGuide. Scegli le date sul sito e prenoti lì.</p>
+  <div class="bottoni"><a class="btn primario" href="${esc(cercaHotel({ citta: nome, paese: c && c.paese, camp: campagna('sito', slug, 'cerca_hotel') }))}" target="_blank" rel="sponsored noopener">Cerca hotel a ${esc(nome)}</a><a class="btn" href="${esc(cercaEsperienze({ citta: nome, paese: c && c.paese, camp: campagna('sito', slug, 'esperienze') }))}" target="_blank" rel="sponsored noopener">Tour ed esperienze</a></div>
+</section>
+
+${c && esperienze(c.esperienze, nome, slug) ? `<section class="card" aria-labelledby="espTitle"><h2 id="espTitle">Esperienze da prenotare a ${esc(nome)}</h2>${esperienze(c.esperienze, nome, slug)}</section>` : ''}
+
+${c && c.guida && Object.keys(c.guida).length ? `<section class="card" aria-labelledby="guidaTitle"><h2 id="guidaTitle">Guida pratica: ${esc(nome)} per chi parte da Roma</h2><p class="nota">Documenti, come arrivare in centro dall'aeroporto, trasporti, soldi e i consigli per non sbagliare. Tocca una voce per aprirla.</p>${guidaPratica(c.guida, nome)}</section>` : ''}
 
 <section class="card" aria-labelledby="faqTitle">
   <h2 id="faqTitle">Domande su Roma – ${esc(nome)}</h2>

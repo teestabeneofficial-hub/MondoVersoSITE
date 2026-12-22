@@ -7,7 +7,8 @@ import {
   SITE, WHATSAPP_CHAT, esc, euro, price, priceNote, offerPath, cityPath, today, fmtDayLong, fmtRange, nightsWord,
   rest, daysBetween, fotoCitta, caricaCitta, fotoPerOfferte, sconto, num, isLastMinute, send, relTime,
 } from './_offerte.js';
-import { page, card, tipo, saveButton, avvisiForm, breadcrumbs, empty, waIcon, come } from './_layout.js';
+import { affiliato, campagna, cercaHotel, cercaEsperienze } from './_affiliati.js';
+import { page, card, tipo, saveButton, avvisiForm, breadcrumbs, empty, waIcon, come, esperienze, guidaPratica } from './_layout.js';
 
 const ID_OK = /^[A-Za-z0-9][A-Za-z0-9-]{2,120}$/;
 const persone = (o) => Math.max(1, Number(o.persone) || 1);
@@ -80,7 +81,12 @@ function offerPage(o, x) {
   const att = Array.isArray(o.attivita) ? o.attivita : [], ris = Array.isArray(o.ristoranti) ? o.ristoranti : [];
   const altre = x.dates.filter((d) => d.id !== o.id).slice(0, 14);
   const guida = `/guida?citta=${encodeURIComponent(o.citta)}&codice=${encodeURIComponent(o.id)}`;
-  const haHotel = !sameDay && (o.hotel || o.link_hotel);
+  // Link affiliati Stay22: hotel (Booking & co.) ed esperienze (GetYourGuide)
+  const adulti = Math.max(1, Number(o.persone || o.adulti || 2) || 2);
+  const linkHotel = sameDay ? null : o.link_hotel ? affiliato(o.link_hotel, campagna('sito', o.citta_slug, 'hotel'))
+    : cercaHotel({ citta: o.citta, paese: o.paese, checkin: o.andata, checkout: o.ritorno, adulti, camp: campagna('sito', o.citta_slug, 'cerca_hotel') });
+  const linkEsperienze = cercaEsperienze({ citta: o.citta, paese: o.paese, checkin: o.andata, checkout: o.ritorno, camp: campagna('sito', o.citta_slug, 'esperienze') });
+  const haHotel = !sameDay && !!linkHotel;
 
   // I passi per prenotare, nell'ordine giusto per questa offerta
   const passi = [
@@ -149,7 +155,7 @@ ${bc.html}
 ${haHotel ? `<section class="sezione" aria-labelledby="hotelTitle">
   <h2 id="hotelTitle">Dove dormire</h2>
   <div class="card">
-    <div class="riga-testa"><h3>${esc(o.hotel || `Gli hotel di ${o.citta} per queste date`)}</h3>${o.link_hotel ? `<a class="btn primario" href="${esc(o.link_hotel)}" target="_blank" rel="sponsored noopener">${o.hotel ? 'Prenota l’hotel' : 'Cerca l’hotel'}</a>` : ''}</div>
+    <div class="riga-testa"><h3>${esc(o.hotel || `Gli hotel di ${o.citta} per queste date`)}</h3>${linkHotel ? `<a class="btn primario" href="${esc(linkHotel)}" target="_blank" rel="sponsored noopener">${o.hotel ? 'Prenota l’hotel' : 'Cerca l’hotel'}</a>` : ''}</div>
     ${o.hotel_info ? `<p class="nota">${esc(o.hotel_info)}</p>` : ''}
     <p>${num(o.prezzo_hotel) != null ? `<b>${esc(euro(o.prezzo_hotel))}</b> a persona per ${esc(nightsWord(notti))}${o.hotel_fonte ? ` su ${esc(o.hotel_fonte)}` : ''}. ` : ''}Il pulsante apre Booking con date e persone già inserite: scegli la camera e prenoti lì.</p>
     ${conto.length > 1 ? `<table class="conto"><caption class="visually-hidden">Il conto a persona</caption><tbody>
@@ -166,10 +172,12 @@ ${haHotel ? `<section class="sezione" aria-labelledby="hotelTitle">
     ${att.length ? `<div><h3>Da vedere</h3>${luoghi(att, o.citta)}</div>` : ''}
     ${ris.length ? `<div><h3>Dove mangiare</h3>${luoghi(ris, o.citta)}</div>` : ''}
   </div><p class="nota">I posti con le recensioni migliori su Google. Toccane uno per aprirlo su Google Maps.</p></div>` : ''}
+  ${x.citta && esperienze(x.citta.esperienze, o.citta, o.citta_slug) ? `<div class="card"><h3>Esperienze da prenotare</h3>${esperienze(x.citta.esperienze, o.citta, o.citta_slug)}</div>` : ''}
+  ${x.citta && x.citta.guida && Object.keys(x.citta.guida).length ? `<div class="card"><h3>Prima di partire: la guida pratica di ${esc(o.citta)}</h3>${guidaPratica(x.citta.guida, o.citta)}</div>` : ''}
   <div class="card">
     <h3>🗺️ Il programma ${sameDay ? 'della giornata' : 'del weekend'}, ora per ora: gratis</h3>
     <p class="nota">Hai prenotato con i nostri link? Rispondi a qualche domanda (cosa ti piace, con chi viaggi, il tuo hotel): ti mandiamo su WhatsApp o per email il programma in PDF, di solito entro 2 giorni.</p>
-    <div class="bottoni"><a class="btn primario" href="${guida}">Chiedi la guida gratis</a>${o.link_esperienze ? `<a class="btn" href="${esc(o.link_esperienze)}" target="_blank" rel="sponsored noopener">Tour ed esperienze a ${esc(o.citta)}</a>` : ''}</div>
+    <div class="bottoni"><a class="btn primario" href="${guida}">Chiedi la guida gratis</a><a class="btn" href="${esc(linkEsperienze)}" target="_blank" rel="sponsored noopener">Tour ed esperienze a ${esc(o.citta)} su GetYourGuide</a></div>
   </div>
 </section>
 
@@ -215,5 +223,5 @@ export default async function handler(req, res) {
     fotoCitta(o.citta, o.paese || (city[0] && city[0].paese), (city[0] && city[0].foto) || o.foto),
     fotoPerOfferte(similar.slice(0, 3), citta),
   ]);
-  send(res, 200, offerPage(o, { foto, dates, similar, fotoSimili }));
+  send(res, 200, offerPage(o, { foto, dates, similar, fotoSimili, citta: city[0] || null }));
 }
