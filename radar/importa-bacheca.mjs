@@ -128,6 +128,25 @@ async function main() {
     await sb('calendario?on_conflict=id', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: righeCal });
     nota(`Calendario dal Radar: ${c.citta_slug} (${righeCal.length} date).`);
   }
+  // Ponti e festività della Bacheca (lavoro del 1 e del 15 del mese): prezzi indicativi a persona, solo volo
+  const ponti = (Array.isArray(dati.ponti) ? dati.ponti : []).filter((p) => p && p.andata > adesso && Array.isArray(p.mete) && p.mete.length);
+  if (ponti.length) {
+    const righePonti = [];
+    ponti.forEach((p) => {
+      const notti = Math.max(1, Math.round((Date.parse(p.ritorno) - Date.parse(p.andata)) / 86400000));
+      const mete = p.mete.filter((m) => m && m.citta && Number(m.prezzo) > 0);
+      const min = Math.min(...mete.map((m) => Number(m.prezzo)));
+      mete.forEach((m) => {
+        const orig = (Array.isArray(m.aeroporti) && m.aeroporti.find((a) => a === 'FCO' || a === 'CIA')) || 'FCO';
+        righePonti.push({ id: `ponte-${p.id || p.andata}-${slug(m.citta)}`, origine: orig, origine_nome: 'Roma', citta: m.citta, citta_slug: slug(m.citta), paese: m.paese || null,
+          formula: 'ponte', nome: p.nome || null, destinazione: m.destinazione || m.codice || null, data: p.andata, ritorno: p.ritorno, notti,
+          prezzo: Math.round(Number(m.prezzo)), piu_economico: Number(m.prezzo) === min, aggiornato_il: p.controllato || new Date().toISOString() });
+      });
+    });
+    await sb('calendario?formula=eq.ponte', { method: 'DELETE' });
+    if (righePonti.length) await sb('calendario?on_conflict=id', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: righePonti });
+    nota(`Ponti: ${ponti.map((p) => `${p.nome} (${p.mete.length} mete)`).join(', ')}.`);
+  }
   await sb(`calendario?data=lt.${adesso}`, { method: 'DELETE' });
   await sb(`offerte?ritorno=lt.${adesso}`, { method: 'DELETE' });
   nota(`Pubblicate ${righe.length} offerte: ${righe.map((r) => `${r.citta} ${r.totale || r.prezzo_volo} €`).join(', ') || 'nessuna'}.`);

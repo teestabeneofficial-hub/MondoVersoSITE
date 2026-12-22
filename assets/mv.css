@@ -104,7 +104,7 @@ details.come[open] summary::after { content: "−"; }
 .tre-passi li::before { content: counter(p); display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--arancio); color: #fff; font-weight: 800; font-size: 13px; margin-bottom: 6px; }
 .tre-passi b { display: block; color: var(--fg); font-size: 15px; }
 @media (max-width: 620px) { .tre-passi { grid-template-columns: 1fr; } }
-.scelte { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.scelte { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
 @media (max-width: 860px) { .scelte { grid-template-columns: 1fr 1fr; } }
 a.scelta { display: grid; gap: 4px; padding: 14px; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--fg); align-content: start; }
 a.scelta:hover { border-color: var(--azzurro); }
@@ -372,6 +372,17 @@ a.giorno small { font-size: 11px; }
 .servizio:hover { border-color: var(--azzurro); }
 .servizio .ico { font-size: 22px; }
 .servizio small { display: block; color: var(--muted); font-size: 13px; }
+
+/* Ponti e festività */
+.ponti { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.ponte { display: grid; gap: 10px; align-content: start; }
+.ponte-mete { list-style: none; margin: 0; padding: 0; display: grid; }
+.ponte-mete li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.ponte-mete .meta { color: var(--fg); text-decoration: none; display: grid; }
+.ponte-mete .meta small { color: var(--muted); font-size: 13px; }
+.prezzo-ponte { font-weight: 800; color: var(--arancio-ink); white-space: nowrap; }
+.link-ponte { display: flex; gap: 6px; }
+.link-ponte a { font-size: 13px; font-weight: 700; color: var(--azzurro-ink); white-space: nowrap; }
 
 /* Chi c'è dietro */
 .card.chi { grid-template-columns: 96px minmax(0, 1fr); align-items: start; gap: 18px; }

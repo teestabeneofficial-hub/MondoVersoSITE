@@ -5,7 +5,7 @@
  */
 import { KIWI } from './_affiliati.js';
 import {
-  SITE, WHATSAPP, WHATSAPP_CHAT, INSTAGRAM, esc, euro, price, today, offerteValide, caricaCitta, fotoPerOfferte, perCitta, send, monthName, RACCOLTE,
+  SITE, WHATSAPP, WHATSAPP_CHAT, INSTAGRAM, esc, euro, price, today, offerteValide, caricaCitta, fotoPerOfferte, perCitta, send, monthName, RACCOLTE, caricaPonti,
 } from './_offerte.js';
 import { page, card, board, avvisiForm, faq, faqJsonld, cityTile, waIcon, itemList, empty } from './_layout.js';
 
@@ -21,7 +21,8 @@ const DOMANDE = [
 
 export default async function handler(req, res) {
   const oggi = today();
-  const [offers, citta] = await Promise.all([offerteValide(), caricaCitta()]);
+  const [offers, citta, ponti] = await Promise.all([offerteValide(), caricaCitta(), caricaPonti().catch(() => [])]);
+  const festePonti = new Set(ponti.map((r) => r.data)).size;
   const foto = await fotoPerOfferte(offers, citta);
   const prossime = offers.slice().sort((a, b) => (a.andata + (a.ora_andata || '')).localeCompare(b.andata + (b.ora_andata || ''))).filter((o, i, a) => a.findIndex((x) => x.citta_slug === o.citta_slug && x.formula === o.formula) === i).slice(0, 6);
   const nuove = offers.slice().sort((a, b) => String(b.pubblicata_il || '').localeCompare(String(a.pubblicata_il || '')) || price(a) - price(b)).slice(0, 9);
@@ -50,8 +51,8 @@ export default async function handler(req, res) {
   <h2 id="sceltaTitle">Che viaggio cerchi?</h2>
   <div class="scelte">
     <a class="scelta" href="/offerte/weekend"><span class="ico" aria-hidden="true">🧳</span><b>Un weekend</b><span>Parti venerdì sera, torni domenica sera.</span><span class="quante">${conta(quante('weekend'))}</span></a>
-    <a class="scelta" href="/offerte/gite-in-giornata"><span class="ico" aria-hidden="true">☀️</span><b>Una gita in giornata</b><span>Parti la mattina, torni la sera. Niente hotel.</span><span class="quante">${conta(quante('gite-in-giornata'))}</span></a>
-    <a class="scelta" href="/offerte/ponti"><span class="ico" aria-hidden="true">🎉</span><b>Un ponte</b><span>Sfrutta le feste per stare via più giorni.</span><span class="quante">${conta(quante('ponti'))}</span></a>
+    ${quante('gite-in-giornata') ? `<a class="scelta" href="/offerte/gite-in-giornata"><span class="ico" aria-hidden="true">☀️</span><b>Una gita in giornata</b><span>Parti la mattina, torni la sera. Niente hotel.</span><span class="quante">${conta(quante('gite-in-giornata'))}</span></a>` : ''}
+    <a class="scelta" href="/offerte/ponti"><span class="ico" aria-hidden="true">🎉</span><b>Un ponte</b><span>Sfrutta le feste per stare via più giorni.</span><span class="quante">${quante('ponti') ? conta(quante('ponti')) : festePonti ? `${festePonti} ${festePonti === 1 ? 'festa' : 'feste'} con i prezzi` : 'nessuna offerta oggi'}</span></a>
     <a class="scelta" href="/sorprendimi"><span class="ico" aria-hidden="true">🎲</span><b>Non so dove andare</b><span>Dicci quanto vuoi spendere, scegliamo noi.</span><span class="quante">Sorprendimi</span></a>
   </div>
 </section>
@@ -61,7 +62,7 @@ export default async function handler(req, res) {
   <form class="cerca search" action="/offerte" method="get" role="search">
     <label class="campo">Dove<select name="citta"><option value="">Ovunque</option>${mete.slice().sort((a, b) => a.citta.localeCompare(b.citta, 'it')).map((o) => `<option value="${esc(o.citta_slug)}">${esc(o.citta)}</option>`).join('')}</select></label>
     <label class="campo">Quando<select name="mese"><option value="">Qualsiasi mese</option>${mesi.map((m) => `<option value="${m}">${esc(monthName(m))}</option>`).join('')}</select></label>
-    <label class="campo">Tipo di viaggio<select name="tipo"><option value="">Tutti</option><option value="weekend">Weekend</option><option value="gite-in-giornata">Gita in giornata</option><option value="ponti">Ponte</option></select></label>
+    <label class="campo">Tipo di viaggio<select name="tipo"><option value="">Tutti</option><option value="weekend">Weekend</option>${quante('gite-in-giornata') ? '<option value="gite-in-giornata">Gita in giornata</option>' : ''}<option value="ponti">Ponte</option></select></label>
     <label class="campo">Spesa massima<span class="input-euro"><input type="number" name="max" min="10" step="any" placeholder="100" inputmode="numeric"><span>€</span></span></label>
     <button class="btn primario btn-grande" type="submit">Mostra le offerte</button>
   </form>

@@ -168,6 +168,11 @@ alter table public.citta add column if not exists esperienze jsonb default '[]':
 alter table public.citta add column if not exists guida jsonb default '{}'::jsonb;
 
 -- =====================================================================
+--  Versione 4: ponti e festività dalla Bacheca (prezzi indicativi per città, formula 'ponte')
+alter table public.calendario add column if not exists nome text;
+alter table public.calendario add column if not exists destinazione text;
+
+-- =====================================================================
 --  ULTIMO PASSO: diventa amministratore.
 --  1. Registrati sul sito (pagina Accedi) con la tua email.
 --  2. Sostituisci qui sotto LA_TUA_EMAIL e premi di nuovo Run.

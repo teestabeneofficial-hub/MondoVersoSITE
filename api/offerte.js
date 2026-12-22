@@ -4,9 +4,9 @@
  * Filtri nell'indirizzo, così ogni ricerca si può condividere: ?citta=valencia&mese=2027-01&max=100&ordine=prezzo
  */
 import {
-  esc, euro, price, today, offerteValide, caricaCitta, fotoPerOfferte, raccolta, send, monthName, fmtMonth, perCitta, cityPath,
+  esc, euro, price, today, offerteValide, caricaCitta, fotoPerOfferte, raccolta, send, monthName, fmtMonth, perCitta, cityPath, caricaPonti,
 } from './_offerte.js';
-import { page, card, chips, avvisiForm, breadcrumbs, itemList, empty, intro } from './_layout.js';
+import { page, card, chips, avvisiForm, breadcrumbs, itemList, empty, intro, pontiProssimi } from './_layout.js';
 
 const ORDINI = { prezzo: 'Prezzo più basso', data: 'Data di partenza', nuove: 'Ultime controllate' };
 
@@ -29,7 +29,7 @@ export default async function handler(req, res) {
     return;
   }
   const oggi = today();
-  const [tutte, citta] = await Promise.all([offerteValide(), caricaCitta()]);
+  const [tutte, citta, ponti] = await Promise.all([offerteValide(), caricaCitta(), r.slug === 'ponti' ? caricaPonti().catch(() => []) : []]);
   const cittaSel = String(q.citta || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
   const mese = /^\d{4}-\d{2}$/.test(q.mese || '') ? q.mese : '';
   const max = Number(q.max) > 0 ? Number(q.max) : 0;
@@ -73,7 +73,8 @@ export default async function handler(req, res) {
 ${intro({ crumbs: bc.html, titolo: h1, testo: esc(r.intro), passi: PASSI[r.slug] || PASSI[''] })}
 ${chips(tutte, oggi, r.slug)}
 ${filtri}
-<section class="sezione">${risultati}</section>
+${list.length || !ponti.length ? `<section class="sezione">${risultati}</section>` : ''}
+${ponti.length ? `<section class="sezione" aria-labelledby="pontiTitle"><h2 id="pontiTitle">I prossimi ponti da Roma</h2><p class="nota">Le mete più economiche per ogni festa, con i voli diretti da Fiumicino e Ciampino. Controlliamo i prezzi il 1° e il 15 di ogni mese.</p>${pontiProssimi(ponti)}</section>` : ''}
 ${r.privata ? '' : avvisiForm({ citta: nomeCitta || '' })}`;
 
   const titolo = nomeCitta ? `${r.h1}: ${nomeCitta}${minimo != null ? ` da ${euro(minimo)}` : ''} | MondoVERSO`

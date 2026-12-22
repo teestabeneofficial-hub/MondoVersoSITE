@@ -7,10 +7,11 @@
 import { affiliato, campagna, fornitore, SERVIZI } from './_affiliati.js';
 import {
   SITE, SUPABASE_URL, WHATSAPP, WHATSAPP_CHAT, INSTAGRAM, EMAIL, esc, euro, price, priceNote, offerPath, cityPath, formula, fmtRange, fmtDay,
-  nightsWord, relTime, isLastMinute, isDeal, sconto, num, RACCOLTE,
+  nightsWord, relTime, isLastMinute, isDeal, sconto, num, RACCOLTE, statoTipi,
 } from './_offerte.js';
+import { cercaVoli, kiwiVoli } from './_affiliati.js';
 
-export const VERSIONE_ASSET = '20261222f';
+export const VERSIONE_ASSET = '20261222g';
 // Stay22: trasforma da solo i link a Booking, Expedia, Hotels.com, Agoda, Trip.com, Vrbo e GetYourGuide in link affiliati
 const STAY22_ID = process.env.STAY22_LMA_ID || '6b2a68383af9d2595591dac6';
 
@@ -96,7 +97,7 @@ export function header(current) {
       </div>
     </div>
     <nav class="schede" aria-label="Sezioni del sito">
-      ${MENU.map(([href, label, key]) => `<a href="${href}"${key === current ? ' aria-current="page"' : ''}>${label}</a>`).join('')}
+      ${MENU.filter(([, , key]) => !(key === 'gite-in-giornata' && statoTipi.gite === 0 && current !== key)).map(([href, label, key]) => `<a href="${href}"${key === current ? ' aria-current="page"' : ''}>${label}</a>`).join('')}
     </nav>
   </div>
 </header>`;
@@ -317,6 +318,28 @@ export function guidaPratica(g, citta) {
 export function servizi() {
   return `<div class="servizi">${SERVIZI.map((s) => `<a class="servizio" href="${esc(s.url)}" target="_blank" rel="sponsored noopener"><span class="ico" aria-hidden="true">${s.ico}</span><span><b>${esc(s.nome)}</b><small>${esc(s.testo)}</small></span></a>`).join('')}</div>
   <p class="nota">Link affiliati: se prenoti da qui, il sito ci riconosce una piccola commissione e tu paghi lo stesso prezzo.</p>`;
+}
+
+// I prossimi ponti da Roma: una scheda per festa, con le mete più economiche e i link per cercare i voli
+export function pontiProssimi(righe, limite = 6) {
+  const gruppi = new Map();
+  (righe || []).forEach((r) => { const k = `${r.data}|${r.ritorno}`; if (!gruppi.has(k)) gruppi.set(k, { nome: r.nome || 'Ponte', data: r.data, ritorno: r.ritorno, notti: r.notti, agg: r.aggiornato_il, mete: [] }); gruppi.get(k).mete.push(r); });
+  if (!gruppi.size) return '';
+  const quando = (iso) => { try { return new Date(iso).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', timeZone: 'Europe/Rome' }); } catch (e) { return ''; } };
+  return `<div class="ponti">${[...gruppi.values()].map((g) => {
+    const mete = g.mete.sort((a, b) => a.prezzo - b.prezzo).slice(0, limite);
+    return `<article class="card ponte">
+      <div class="riga-testa"><h3>${esc(g.nome)}</h3><span class="chip">${esc(fmtRange(g.data, g.ritorno))}, ${esc(nightsWord(g.notti))}</span></div>
+      <ul class="ponte-mete">${mete.map((m) => {
+        const camp = `sito_ponte_${m.citta_slug}`.replace(/-/g, '_');
+        const kayak = cercaVoli({ da: m.origine, a: m.destinazione, citta: m.citta, paese: m.paese, andata: m.data, ritorno: m.ritorno, adulti: 1, camp });
+        const kiwi = m.destinazione ? kiwiVoli({ da: m.origine, a: m.destinazione, andata: m.data, ritorno: m.ritorno, adulti: 1, sub: camp }) : '';
+        return `<li><a class="meta" href="${cityPath(m.citta_slug)}"><b>${esc(m.citta)}</b><small>${esc(m.paese || '')}</small></a><span class="prezzo-ponte">da ${esc(euro(m.prezzo))}</span>
+          <span class="link-ponte"><a href="${esc(kayak)}" target="_blank" rel="sponsored noopener" aria-label="Cerca i voli per ${esc(m.citta)} su Kayak">Voli</a>${kiwi ? `<a href="${esc(kiwi)}" target="_blank" rel="sponsored noopener">Kiwi</a>` : ''}</span></li>`;
+      }).join('')}</ul>
+      <p class="nota">Prezzo indicativo a persona, solo volo diretto andata e ritorno da Roma${g.agg ? `, trovato il ${esc(quando(g.agg))}` : ''}. "Voli" apre Kayak con le date: controlla il prezzo prima di prenotare.</p>
+    </article>`;
+  }).join('')}</div>`;
 }
 
 export function empty(text, extra = '') {

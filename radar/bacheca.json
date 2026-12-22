@@ -1430,5 +1430,235 @@
         "trasporti": "Tram, bus, treni S-Bahn e battelli sul lago con lo stesso biglietto ZVV. In città (zona 110) la corsa singola da 1 ora costa 4,80 CHF e il biglietto 24 ore 9,60 CHF. Per girare anche fuori città c'è il 24 ore a tutte le zone (36,80 CHF)."
       }
     }
-  }
+  },
+  "ponti": [
+    {
+      "id": "2giugno-2027",
+      "andata": "2027-06-01",
+      "controllato": "2026-12-15T10:29:04+01:00",
+      "mete": [
+        {
+          "aeroporti": [
+            "CIA"
+          ],
+          "citta": "Tirana",
+          "paese": "Albania",
+          "prezzo": 66
+        },
+        {
+          "aeroporti": [
+            "FCO",
+            "CIA"
+          ],
+          "citta": "Cracovia",
+          "paese": "Polonia",
+          "prezzo": 76
+        },
+        {
+          "aeroporti": [
+            "FCO",
+            "CIA"
+          ],
+          "citta": "Varsavia",
+          "paese": "Polonia",
+          "prezzo": 76
+        },
+        {
+          "aeroporti": [
+            "FCO",
+            "CIA"
+          ],
+          "citta": "Budapest",
+          "paese": "Ungheria",
+          "prezzo": 80
+        },
+        {
+          "aeroporti": [
+            "FCO",
+            "CIA"
+          ],
+          "citta": "Praga",
+          "paese": "Cechia",
+          "prezzo": 80
+        },
+        {
+          "aeroporti": [
+            "FCO"
+          ],
+          "citta": "Barcellona",
+          "paese": "Spagna",
+          "prezzo": 88
+        },
+        {
+          "aeroporti": [
+            "CIA"
+          ],
+          "citta": "Bucarest",
+          "paese": "Romania",
+          "prezzo": 88
+        },
+        {
+          "aeroporti": [
+            "FCO"
+          ],
+          "citta": "Marsiglia",
+          "paese": "Francia",
+          "prezzo": 88
+        }
+      ],
+      "nome": "Festa della Repubblica",
+      "ritorno": "2027-06-06"
+    },
+    {
+      "id": "capodanno-2027",
+      "andata": "2026-12-30",
+      "controllato": "2026-12-15T10:29:04+01:00",
+      "mete": [
+        {
+          "aeroporti": [
+            "CIA"
+          ],
+          "citta": "Poznań",
+          "paese": "Polonia",
+          "prezzo": 157
+        },
+        {
+          "aeroporti": [
+            "FCO"
+          ],
+          "citta": "Monaco di Baviera",
+          "paese": "Germania",
+          "prezzo": 167
+        },
+        {
+          "aeroporti": [
+            "FCO",
+            "CIA"
+          ],
+          "citta": "Budapest",
+          "paese": "Ungheria",
+          "prezzo": 170
+        },
+        {
+          "aeroporti": [
+            "FCO"
+          ],
+          "citta": "Chișinău",
+          "paese": "Moldavia",
+          "prezzo": 180
+        },
+        {
+          "aeroporti": [
+            "FCO"
+          ],
+          "citta": "Zurigo",
+          "paese": "Svizzera",
+          "prezzo": 191
+        },
+        {
+          "aeroporti": [
+            "FCO"
+          ],
+          "citta": "Francoforte sul Meno",
+          "paese": "Germania",
+          "prezzo": 201
+        },
+        {
+          "aeroporti": [
+            "FCO",
+            "CIA"
+          ],
+          "citta": "Varsavia",
+          "paese": "Polonia",
+          "prezzo": 205
+        },
+        {
+          "aeroporti": [
+            "CIA"
+          ],
+          "citta": "Bruxelles",
+          "paese": "Belgio",
+          "prezzo": 211
+        }
+      ],
+      "nome": "Capodanno",
+      "ritorno": "2027-01-03"
+    },
+    {
+      "id": "pasqua-2027",
+      "andata": "2027-03-26",
+      "controllato": "2026-12-15T10:29:04+01:00",
+      "mete": [
+        {
+          "aeroporti": [
+            "FCO"
+          ],
+          "citta": "Nizza",
+          "paese": "Francia",
+          "prezzo": 70
+        },
+        {
+          "aeroporti": [
+            "FCO"
+          ],
+          "citta": "Zurigo",
+          "paese": "Svizzera",
+          "prezzo": 71
+        },
+        {
+          "aeroporti": [
+            "FCO",
+            "CIA"
+          ],
+          "citta": "Varsavia",
+          "paese": "Polonia",
+          "prezzo": 80
+        },
+        {
+          "aeroporti": [
+            "FCO"
+          ],
+          "citta": "Chișinău",
+          "paese": "Moldavia",
+          "prezzo": 86
+        },
+        {
+          "aeroporti": [
+            "CIA"
+          ],
+          "citta": "Tirana",
+          "paese": "Albania",
+          "prezzo": 90
+        },
+        {
+          "aeroporti": [
+            "FCO"
+          ],
+          "citta": "Barcellona",
+          "paese": "Spagna",
+          "prezzo": 92
+        },
+        {
+          "aeroporti": [
+            "FCO",
+            "CIA"
+          ],
+          "citta": "Praga",
+          "paese": "Cechia",
+          "prezzo": 92
+        },
+        {
+          "aeroporti": [
+            "FCO",
+            "CIA"
+          ],
+          "citta": "Cracovia",
+          "paese": "Polonia",
+          "prezzo": 95
+        }
+      ],
+      "nome": "Pasqua e Pasquetta",
+      "ritorno": "2027-03-29"
+    }
+  ]
 }
