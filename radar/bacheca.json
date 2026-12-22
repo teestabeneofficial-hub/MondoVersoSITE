@@ -243,15 +243,15 @@
       "paese": "Spagna",
       "esperienze": [
         {
-          "descrizione": "Vicoli medievali, piazze nascoste e storie della città con una guida italiana: si paga quello che si vuole.",
-          "durata": "circa 2 ore",
-          "link": "https://www.civitatis.com/it/barcellona/free-tour-barcellona/",
-          "prezzoDa": 0,
-          "recensioni": 9843,
-          "sito": "Civitatis",
+          "descrizione": "Rambla, Boqueria e i vicoli medievali del Quartiere Gotico con una guida esperta: il modo migliore per iniziare.",
+          "durata": "2,5 ore",
+          "link": "https://www.getyourguide.com/it-it/barcellona-l45/barcellona-tour-a-piedi-della-citta-vecchia-e-del-quartiere-gotico-t61664/",
+          "prezzoDa": 18,
+          "recensioni": 2027,
+          "sito": "GetYourGuide",
           "tipo": "tour",
-          "titolo": "Free tour del Barrio Gotico in italiano",
-          "voto": 4.7
+          "titolo": "Tour a piedi della Città Vecchia e del Barri Gòtic",
+          "voto": 4.8
         },
         {
           "descrizione": "Il capolavoro di Gaudí dentro e fuori, con ingresso prioritario e una guida esperta (in inglese).",
@@ -276,15 +276,15 @@
           "voto": 4.7
         },
         {
-          "descrizione": "La montagna sacra della Catalogna e il suo santuario, con viste spettacolari sulle guglie di roccia.",
-          "durata": "5 ore e 30 min - 7 ore",
-          "link": "https://www.civitatis.com/it/barcellona/escursione-montserrat/",
-          "prezzoDa": 59,
-          "recensioni": 1643,
-          "sito": "Civitatis",
+          "descrizione": "La montagna sacra della Catalogna: salita in cremagliera, monastero e panorami a un'ora da Barcellona.",
+          "durata": "5-7 ore",
+          "link": "https://www.getyourguide.com/it-it/barcellona-l45/basilica-reale-di-montserrat-e-treno-a-cremagliera-da-barcellona-t1177/",
+          "prezzoDa": 50,
+          "recensioni": 9887,
+          "sito": "GetYourGuide",
           "tipo": "gita",
-          "titolo": "Montserrat in treno a cremagliera",
-          "voto": 4.5
+          "titolo": "Montserrat con trenino a cremagliera e Madonna Nera",
+          "voto": 4.6
         },
         {
           "descrizione": "Visita serale di Casa Batlló illuminata per le feste, con audioguida, giochi di luce e un calice di cava.",
@@ -698,14 +698,14 @@
       "paese": "Portogallo",
       "esperienze": [
         {
-          "descrizione": "Da Restauradores a Praça do Comércio: storia, aneddoti e scorci del centro con una guida italiana.",
-          "durata": "2 ore e 30 min - 3 ore",
-          "link": "https://www.civitatis.com/it/lisbona/free-tour-lisbona/",
-          "prezzoDa": 0,
-          "recensioni": 105557,
-          "sito": "Civitatis",
+          "descrizione": "Tre ore tra piazze, belvedere e vicoli dell'Alfama, con assaggi lungo la strada: Lisbona si capisce camminando.",
+          "durata": "3 ore",
+          "link": "https://www.getyourguide.it/lisbona-l42/tour-a-piedi-del-meglio-di-lisbona-rossio-chiado-e-alfama-t600/",
+          "prezzoDa": 22,
+          "recensioni": 3403,
+          "sito": "GetYourGuide",
           "tipo": "tour",
-          "titolo": "Free tour di Lisbona in italiano",
+          "titolo": "Il meglio di Lisbona a piedi: Rossio, Chiado e Alfama",
           "voto": 4.9
         },
         {
@@ -817,70 +817,70 @@
       "paese": "Regno Unito",
       "esperienze": [
         {
-          "descrizione": "Westminster, Big Ben e Buckingham Palace in un colpo solo, con una guida in italiano.",
-          "durata": "2 ore e 15 min",
-          "link": "https://www.civitatis.com/it/londra/free-tour-londra/",
-          "prezzoDa": 0,
-          "recensioni": 377,
-          "sito": "Civitatis",
+          "descrizione": "Buckingham Palace, Westminster, il Big Ben, St Paul e la Torre: il meglio di Londra in mezza giornata.",
+          "durata": "5 ore",
+          "link": "https://www.getyourguide.com/it-it/londra-l57/le-principali-attrazioni-di-londra-tour-guidato-a-piedi-con-una-divertente-guida-locale-t169045/",
+          "prezzoDa": 56,
+          "recensioni": 994,
+          "sito": "GetYourGuide",
           "tipo": "tour",
-          "titolo": "Free tour di Londra",
-          "voto": 4.55
+          "titolo": "Tour a piedi di 30 luoghi di Londra",
+          "voto": 4.8
         },
         {
-          "descrizione": "I gioielli della Corona, i corvi e mille anni di storia nella fortezza più famosa d'Inghilterra.",
-          "durata": null,
-          "link": "https://www.civitatis.com/it/londra/biglietto-torre-londra/",
-          "prezzoDa": 44.1,
-          "recensioni": 2296,
-          "sito": "Civitatis",
+          "descrizione": "Mille anni di storia tra fortezza, prigione e i Gioielli della Corona: una delle visite simbolo di Londra.",
+          "durata": "1 giorno",
+          "link": "https://www.getyourguide.com/it-it/londra-l57/londra-biglietto-per-la-mostra-della-torre-di-londra-e-dei-gioielli-della-corona-t21253/",
+          "prezzoDa": 46,
+          "recensioni": 33784,
+          "sito": "GetYourGuide",
           "tipo": "museo",
-          "titolo": "Biglietti per la Torre di Londra",
-          "voto": 4.45
+          "titolo": "Torre di Londra e Gioielli della Corona",
+          "voto": 4.6
         },
         {
-          "descrizione": "Tè, scones e pasticcini mentre il Tamigi scorre tra Tower Bridge e il Parlamento.",
-          "durata": "1 ora e 30 min",
-          "link": "https://www.civitatis.com/it/londra/giro-barca-te-pomeridiano/",
-          "prezzoDa": 58.41,
-          "recensioni": 68,
-          "sito": "Civitatis",
+          "descrizione": "Il mercato più antico di Londra raccontato in oltre 6 assaggi autentici della cucina britannica.",
+          "durata": "3 ore",
+          "link": "https://www.getyourguide.com/it-it/londra-l57/londra-tour-gastronomico-al-borough-market-con-oltre-6-degustazioni-autentiche-t67794/",
+          "prezzoDa": 110,
+          "recensioni": 629,
+          "sito": "GetYourGuide",
           "tipo": "cibo",
-          "titolo": "Giro in barca con tè pomeridiano",
-          "voto": 4.35
+          "titolo": "Tour gastronomico al Borough Market",
+          "voto": 4.8
         },
         {
-          "descrizione": "Set originali, costumi e la Sala Grande di Hogwarts: il sogno di ogni fan, con il trasporto da Londra.",
-          "durata": "6 ore e 20 min - 7 ore e 30 min",
-          "link": "https://www.civitatis.com/it/londra/tour-harry-potter-warner-bros/",
-          "prezzoDa": 101.8,
-          "recensioni": 4928,
-          "sito": "Civitatis",
+          "descrizione": "Set originali, costumi e la Sala Grande di Hogwarts, con il trasferimento da Londra già incluso.",
+          "durata": "7 ore",
+          "link": "https://www.getyourguide.com/it-it/londra-l57/warner-bros-studio-tour-di-londra-la-realizzazione-di-harry-potter-t31392/",
+          "prezzoDa": 110,
+          "recensioni": 28656,
+          "sito": "GetYourGuide",
           "tipo": "gita",
-          "titolo": "Warner Bros. Studio Tour Harry Potter",
-          "voto": 4.35
+          "titolo": "Warner Bros. Studio Tour: il mondo di Harry Potter",
+          "voto": 4.7
         },
         {
-          "descrizione": "Londra che si accende sul fiume: ponti, grattacieli e monumenti illuminati in due ore.",
+          "descrizione": "Di sera tra i vicoli di Whitechapel, sulle orme del mistero più famoso della Londra vittoriana.",
           "durata": "2 ore",
-          "link": "https://www.civitatis.com/it/londra/crociera-londra-tramonto/",
-          "prezzoDa": 47.68,
-          "recensioni": 828,
-          "sito": "Civitatis",
+          "link": "https://www.getyourguide.com/it-it/londra-l57/londra-tour-guidato-a-piedi-interattivo-di-jack-lo-squartatore-t359535/",
+          "prezzoDa": 21,
+          "recensioni": 9143,
+          "sito": "GetYourGuide",
           "tipo": "sera",
-          "titolo": "Crociera sul Tamigi al tramonto",
-          "voto": 4.25
+          "titolo": "Sulle tracce di Jack lo Squartatore",
+          "voto": 4.7
         },
         {
-          "descrizione": "Mezz'ora sospesi sopra il Tamigi con tutta Londra ai tuoi piedi, magica all'ora del tramonto.",
-          "durata": "30 min",
-          "link": "https://www.civitatis.com/it/londra/biglietti-london-eye/",
-          "prezzoDa": 34.57,
-          "recensioni": 4809,
-          "sito": "Civitatis",
+          "descrizione": "Londra dall'alto a 135 metri: al tramonto, il Tamigi e Westminster si accendono sotto di te.",
+          "durata": "30 minuti",
+          "link": "https://www.getyourguide.com/it-it/londra-l57/coca-cola-london-eye-ingresso-standard-o-fast-track-t170451/",
+          "prezzoDa": 35,
+          "recensioni": 41354,
+          "sito": "GetYourGuide",
           "tipo": "sera",
-          "titolo": "Biglietti per il London Eye",
-          "voto": 4.55
+          "titolo": "London Eye: biglietto d'ingresso",
+          "voto": 4.6
         }
       ],
       "guida": {
@@ -931,25 +931,25 @@
       "paese": "Spagna",
       "esperienze": [
         {
-          "descrizione": "Da Puerta del Sol a Plaza Mayor e al Palazzo Reale, la storia della capitale con una guida italiana.",
-          "durata": "2 ore - 2 ore e 30 min",
-          "link": "https://www.civitatis.com/it/madrid/free-tour-madrid/",
-          "prezzoDa": 0,
-          "recensioni": 9813,
-          "sito": "Civitatis",
+          "descrizione": "Il centro storico tra Plaza Mayor e Palazzo Reale, con storie, leggende e una sosta golosa con pintxo e bevanda.",
+          "durata": "2,5 ore",
+          "link": "https://www.getyourguide.com/it-it/madrid-l46/tour-a-piedi-di-madrid-pintxo-drink-t65402/",
+          "prezzoDa": 21,
+          "recensioni": 331,
+          "sito": "GetYourGuide",
           "tipo": "tour",
-          "titolo": "Free tour di Madrid in italiano",
+          "titolo": "Madrid a piedi con pintxo e drink",
           "voto": 4.7
         },
         {
-          "descrizione": "Velázquez, Goya ed El Greco raccontati in italiano: i capolavori del Prado senza perdersi tra le sale.",
-          "durata": "1 ora e 30 min - 2 ore",
-          "link": "https://www.civitatis.com/it/madrid/visita-guidata-museo-prado/",
-          "prezzoDa": 45,
-          "recensioni": 619,
-          "sito": "Civitatis",
+          "descrizione": "Velázquez, Goya, Bosch: uno dei musei più belli del mondo, con il biglietto già in tasca.",
+          "durata": "1 giorno",
+          "link": "https://www.getyourguide.com/it-it/madrid-l46/madrid-biglietto-d-ingresso-al-museo-del-prado-t32264/",
+          "prezzoDa": 18,
+          "recensioni": 23959,
+          "sito": "GetYourGuide",
           "tipo": "museo",
-          "titolo": "Visita guidata del Museo del Prado",
+          "titolo": "Museo del Prado: biglietto d'ingresso",
           "voto": 4.7
         },
         {
@@ -964,26 +964,26 @@
           "voto": 4.8
         },
         {
-          "descrizione": "La città delle tre culture, tra cattedrale, sinagoghe e vicoli medievali sul Tago, con guida italiana.",
-          "durata": "8 ore",
-          "link": "https://www.civitatis.com/it/madrid/escursione-toledo-un-giorno/",
-          "prezzoDa": 79,
-          "recensioni": 164,
-          "sito": "Civitatis",
+          "descrizione": "Due città patrimonio UNESCO: l'Alcázar e l'acquedotto romano di Segovia, la cattedrale e i vicoli di Toledo.",
+          "durata": "12 ore",
+          "link": "https://www.getyourguide.com/it-it/madrid-l46/da-madrid-tour-di-un-giorno-intero-di-segovia-e-toledo-t117462/",
+          "prezzoDa": 39,
+          "recensioni": 11306,
+          "sito": "GetYourGuide",
           "tipo": "gita",
-          "titolo": "Escursione di un giorno a Toledo",
-          "voto": 4.4
+          "titolo": "Toledo e Segovia in un giorno",
+          "voto": 4.7
         },
         {
-          "descrizione": "Un'ora di flamenco puro, chitarra, voce e ballo a pochi metri dal palco: la serata spagnola per eccellenza.",
+          "descrizione": "Un'ora di flamenco dal vivo, chitarra, canto e ballo a pochi passi dalla Gran Vía: la serata perfetta.",
           "durata": "1 ora",
-          "link": "https://www.civitatis.com/it/madrid/spettacolo-flamenco-madrid/",
-          "prezzoDa": 32,
-          "recensioni": 860,
-          "sito": "Civitatis",
+          "link": "https://www.getyourguide.com/it-it/madrid-l46/madrid-emociones-spettacolo-di-flamenco-dal-vivo-t198766/",
+          "prezzoDa": 27,
+          "recensioni": 16180,
+          "sito": "GetYourGuide",
           "tipo": "sera",
           "titolo": "Spettacolo al Teatro Flamenco Madrid",
-          "voto": 4.7
+          "voto": 4.8
         }
       ],
       "guida": {
@@ -1030,15 +1030,15 @@
       "paese": "Francia",
       "esperienze": [
         {
-          "descrizione": "Le stradine degli artisti, da Place Blanche a Place du Tertre, con una guida italiana: si paga quello che si vuole.",
-          "durata": "2 ore e 15 min - 2 ore e 30 min",
-          "link": "https://www.civitatis.com/it/parigi/tour-montmartre/",
-          "prezzoDa": 0,
-          "recensioni": 6025,
-          "sito": "Civitatis",
+          "descrizione": "Place du Tertre, vigne nascoste e il Sacro Cuore: il villaggio degli artisti raccontato da chi ci vive.",
+          "durata": "140 minuti",
+          "link": "https://www.getyourguide.com/it-it/parigi-l16/parigi-tour-a-piedi-di-montmartre-originale-con-esperto-locale-t512414/",
+          "prezzoDa": 23,
+          "recensioni": 2934,
+          "sito": "GetYourGuide",
           "tipo": "tour",
-          "titolo": "Free tour di Montmartre in italiano",
-          "voto": 4.7
+          "titolo": "Montmartre a piedi con una guida locale",
+          "voto": 4.9
         },
         {
           "descrizione": "Dritti dentro senza code: Gioconda, Venere di Milo e Nike di Samotracia con una guida esperta (in inglese).",
@@ -1074,15 +1074,15 @@
           "voto": 4.6
         },
         {
-          "descrizione": "Cena a bordo di un battello-ristorante mentre scorrono Notre-Dame e la Torre Eiffel illuminata.",
-          "durata": "1 ora e 15 min - 2 ore",
-          "link": "https://www.civitatis.com/it/parigi/giro-in-barca-cena-parigi/",
-          "prezzoDa": 87,
-          "recensioni": 2194,
-          "sito": "Civitatis",
+          "descrizione": "Parigi illuminata dall'acqua: Notre-Dame, il Louvre e la Torre Eiffel che scintilla, in poco più di un'ora.",
+          "durata": "70 minuti - 1,5 ore",
+          "link": "https://www.getyourguide.com/it-it/parigi-l16/parigi-crociera-serale-in-bateaux-mouches-e-cartolina-souvenir-t1282311/",
+          "prezzoDa": 17,
+          "recensioni": 7861,
+          "sito": "GetYourGuide",
           "tipo": "sera",
-          "titolo": "Crociera sulla Senna con cena",
-          "voto": 4.2
+          "titolo": "Crociera serale sulla Senna con i Bateaux-Mouches",
+          "voto": 4.4
         }
       ],
       "guida": {
@@ -1347,15 +1347,15 @@
       "paese": "Svizzera",
       "esperienze": [
         {
-          "descrizione": "La città vecchia, il lago e le chiese di Chagall e Giacometti raccontate da una guida in italiano.",
-          "durata": "1 ora e 30 min",
-          "link": "https://www.civitatis.com/it/zurigo/free-tour-zurigo/",
-          "prezzoDa": 0,
-          "recensioni": 1998,
-          "sito": "Civitatis",
+          "descrizione": "Il tour guidato più amato di Zurigo: Lindenhof, Niederdorf, Grossmünster e le case delle corporazioni.",
+          "durata": "2 ore",
+          "link": "https://www.getyourguide.com/zurich-l55/stories-of-the-old-town-discover-zuerich-s-historic-center-t13264/",
+          "prezzoDa": null,
+          "recensioni": 1229,
+          "sito": "GetYourGuide",
           "tipo": "tour",
-          "titolo": "Free tour di Zurigo",
-          "voto": 4.65
+          "titolo": "Città vecchia di Zurigo a piedi",
+          "voto": 4.6
         },
         {
           "descrizione": "Il museo del cioccolato con la fontana di cioccolato più alta del mondo e le degustazioni libere.",
@@ -1380,37 +1380,26 @@
           "voto": 4.8
         },
         {
-          "descrizione": "Le cascate più grandi d'Europa da vicino, con il loro rombo e il castello sullo sperone di roccia.",
-          "durata": "4 ore",
-          "link": "https://www.civitatis.com/it/zurigo/escursione-cascate-reno/",
-          "prezzoDa": 59.03,
-          "recensioni": 470,
-          "sito": "Civitatis",
+          "descrizione": "Le cascate più grandi d'Europa da vicino, con un viaggio tra i paesaggi svizzeri: mezza giornata da Zurigo.",
+          "durata": "4,5 ore",
+          "link": "https://www.getyourguide.com/zurich-l55/zurich-rhine-falls-day-trip-with-entry-tickets-t642613/",
+          "prezzoDa": null,
+          "recensioni": 1003,
+          "sito": "GetYourGuide",
           "tipo": "gita",
-          "titolo": "Escursione alle Cascate del Reno",
-          "voto": 4.55
+          "titolo": "Cascate del Reno in piccolo gruppo",
+          "voto": 4.6
         },
         {
-          "descrizione": "Neve e ghiacciai a 3.000 metri con la funivia rotante, poi il ponte di legno di Lucerna.",
+          "descrizione": "Neve e ghiacciai a 3.000 metri, la seggiovia Ice Flyer e poi il centro di Lucerna sul lago: una giornata da cartolina.",
           "durata": "10 ore",
-          "link": "https://www.civitatis.com/it/zurigo/escursione-monte-titlis/",
-          "prezzoDa": 220.03,
-          "recensioni": 667,
-          "sito": "Civitatis",
+          "link": "https://www.getyourguide.com/zurich-l55/from-zurich-mount-titlis-with-ice-flyer-and-lucerne-daytour-t1329/",
+          "prezzoDa": null,
+          "recensioni": 4197,
+          "sito": "GetYourGuide",
           "tipo": "gita",
-          "titolo": "Monte Titlis e Lucerna",
+          "titolo": "Monte Titlis con Ice Flyer e Lucerna",
           "voto": 4.7
-        },
-        {
-          "descrizione": "Città, giro sul lago e funivia fino al belvedere: Zurigo e le Alpi viste dall'alto.",
-          "durata": "4 ore e 30 min",
-          "link": "https://www.civitatis.com/it/zurigo/tour-completo-zurigo/",
-          "prezzoDa": 71.37,
-          "recensioni": 803,
-          "sito": "Civitatis",
-          "tipo": "tour",
-          "titolo": "Zurigo, traghetto e belvedere di Felsenegg",
-          "voto": 4.25
         }
       ],
       "guida": {
