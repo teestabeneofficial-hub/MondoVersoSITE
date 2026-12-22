@@ -38,7 +38,15 @@ export function affiliato(url, camp = 'sito') {
   if (giaAffiliato(url)) return url;
   const f = fornitore(url);
   if (!f) return url;
-  return `${ALLEZ}${f}?${qs({ aid: STAY22_AID, campaign: camp, link: url })}`;
+  // Stay22 non porta da solo date e persone del link: le passiamo a parte (verificato su Booking)
+  const extra = {};
+  try {
+    const s = new URL(url).searchParams;
+    const d = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v : null);
+    extra.checkin = d(s.get('checkin')); extra.checkout = d(s.get('checkout'));
+    const ad = s.get('group_adults') || s.get('adults'); if (/^\d{1,2}$/.test(ad || '')) extra.adults = ad;
+  } catch (e) { /* link senza parametri */ }
+  return `${ALLEZ}${f}?${qs({ aid: STAY22_AID, campaign: camp, ...extra, link: url })}`;
 }
 
 // Ricerca hotel su Booking in una città, per le date del viaggio
