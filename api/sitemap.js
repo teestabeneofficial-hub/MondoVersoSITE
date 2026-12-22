@@ -8,7 +8,7 @@ export default async function handler(req, res) {
   const urls = [
     ['/', 'daily', '1.0'], ['/offerte', 'daily', '0.9'],
     ...RACCOLTE.filter((r) => r.slug && !r.privata).map((r) => [`/offerte/${r.slug}`, 'daily', '0.8']),
-    ['/calendario', 'daily', '0.8'], ['/destinazioni', 'daily', '0.7'], ['/sorprendimi', 'weekly', '0.5'],
+    ['/destinazioni', 'daily', '0.7'], ['/sorprendimi', 'weekly', '0.5'],
     ['/guida', 'monthly', '0.5'], ['/come-funziona', 'monthly', '0.4'], ['/contatti', 'yearly', '0.2'], ['/policy', 'yearly', '0.2'],
     ...[...slugs].filter(Boolean).map((s) => [cityPath(s), 'daily', '0.8']),
     ...offers.map((o) => [offerPath(o.id), 'daily', '0.6', (o.pubblicata_il || oggi).slice(0, 10)]),

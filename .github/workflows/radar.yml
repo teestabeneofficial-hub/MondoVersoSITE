@@ -1,12 +1,9 @@
-# Radar automatico MondoVERSO: ogni mattina alle 6:30 (ora italiana) cerca i voli da Roma
-# e pubblica le offerte sul sito. Si può avviare anche a mano: Actions > Radar automatico > Run workflow.
+# Radar automatico MondoVERSO (non più programmato): cercava i voli da Roma e pubblicava le offerte sul sito. Si può avviare anche a mano: Actions > Radar automatico > Run workflow.
 name: Radar automatico
 
+# Spento il 22/12/2026: il sito ora mostra solo le offerte della Bacheca MondoVERSO (specchio della Bacheca).
+# Si può ancora avviare a mano: Actions > Radar automatico > Run workflow.
 on:
-  schedule:
-    # GitHub usa l'ora UTC: 5:30 UTC = 6:30 in inverno, 4:30 UTC = 6:30 con l'ora legale.
-    - cron: '30 5 * * *'
-    - cron: '30 4 * * *'
   workflow_dispatch:
     inputs:
       solo:

@@ -12,12 +12,12 @@ const ORDINI = { prezzo: 'Prezzo più basso', data: 'Data di partenza', nuove: '
 
 // La spiegazione di ogni raccolta: cosa trovi e cosa succede quando scegli un'offerta
 const PASSI = {
-  '': [['Filtra', 'Scegli città, mese o spesa massima: la pagina si aggiorna da sola.'], ['Apri un\'offerta', 'Con "Vedi l\'offerta" trovi orari dei voli, bagagli, hotel e cosa fare.'], ['Prenota', 'I pulsanti aprono il sito della compagnia aerea con date e persone già inserite. Prenoti e paghi lì.']],
-  weekend: [['Scegli il weekend', 'Partenza il venerdì dalle 19, ritorno la domenica sera: non perdi giorni di lavoro.'], ['Apri l\'offerta', 'Trovi gli orari, il prezzo a persona e, se c\'è, l\'hotel che abbiamo scelto vicino al centro.'], ['Prenota volo e hotel', 'Andata e ritorno si prenotano sul sito della compagnia, l\'hotel su Booking. Poi chiedici la guida gratis.']],
-  'gite-in-giornata': [['Scegli il giorno', 'Andata la mattina presto, ritorno la sera dello stesso giorno: almeno 6 ore in città.'], ['Niente hotel', 'Ti serve solo il volo e una borsa piccola: spesso è già inclusa nel prezzo.'], ['Prenota i due voli', 'Andata e ritorno hanno ciascuno il suo pulsante. Controlla che il ritorno sia la sera stessa.']],
-  ponti: [['Guarda la festa', 'Su ogni offerta c\'è il nome della festa: Pasqua, 25 aprile, 1 maggio, 2 giugno, Ognissanti, Natale.'], ['Conta i giorni', 'Si parte la sera prima del ponte e si torna l\'ultimo giorno di festa.'], ['Prenota presto', 'Nei ponti i prezzi salgono in fretta: se l\'offerta ti piace, non aspettare troppo.']],
-  'last-minute': [['Partenze vicine', 'Qui ci sono solo voli dei prossimi 7 giorni.'], ['Controlla subito', 'I prezzi last minute cambiano anche in poche ore: apri l\'offerta e verifica sul sito della compagnia.'], ['Prenota', 'Se il prezzo è ancora quello, prenota direttamente con i nostri link.']],
-  salvate: [['Salva con il cuore', 'Su ogni offerta c\'è un cuore: toccalo e l\'offerta finisce qui.'], ['Resta su questo dispositivo', 'Le salvate restano nel tuo browser: non serve registrarsi, ma non le vedi da un altro telefono.'], ['Le offerte scadute spariscono', 'Quando un viaggio è passato o non è più valido, non lo vedi più.']],
+  '': [['Scegli', 'Filtra per città, mese o spesa massima: la pagina si aggiorna da sola.'], ['Apri l\'offerta', 'Con "Vedi l\'offerta" trovi orari dei voli, bagagli, hotel e cosa fare.'], ['Prenota o scrivimi', 'Prenoti da solo con i link, oppure mi scrivi su WhatsApp e ti aiuto io.']],
+  proposte: [['Ogni lunedì', 'Scegliamo i weekend migliori: volo serale, hotel in centro, cosa vedere.'], ['Prezzo controllato', 'Prima di pubblicarle ricontrolliamo volo e camera sul sito della compagnia e su Booking.'], ['Prenota o scrivimi', 'Prenoti con i link dell\'offerta, oppure mi scrivi e ti mando il PDF.']],
+  'last-minute': [['Questo weekend', 'Solo voli diretti da Roma, andata venerdì sera e ritorno domenica sera.'], ['Aggiornati spesso', 'Li ricontrolliamo mercoledì, giovedì e venerdì: i posti finiscono in fretta.'], ['Decidi in fretta', 'Apri l\'offerta e verifica il prezzo sul sito della compagnia prima di pagare.']],
+  lampo: [['Sotto il solito', 'Segnaliamo un weekend quando costa meno del suo prezzo abituale.'], ['Durano poco', 'Il prezzo può salire in poche ore: controllalo prima di prenotare.'], ['Scrivimi', 'Vuoi che controlli io? Scrivimi su WhatsApp dall\'offerta.']],
+  ponti: [['Scegli la festa', 'Per ogni festa trovi le mete più economiche con voli diretti da Roma.'], ['Prezzi indicativi', 'Li controlliamo il 1° e il 15 di ogni mese: "Voli" apre la ricerca con le date.'], ['Prenota presto', 'Nei ponti i prezzi salgono in fretta: se ti piace, non aspettare.']],
+  salvate: [['Salva con il cuore', 'Su ogni offerta c\'è un cuore: toccalo e l\'offerta finisce qui.'], ['Resta su questo dispositivo', 'Le salvate restano nel tuo browser: non serve registrarsi.'], ['Torna quando vuoi', 'Se un\'offerta scade, sparisce da sola.']],
 };
 
 export default async function handler(req, res) {
@@ -66,7 +66,7 @@ export default async function handler(req, res) {
        <div data-saved-empty hidden>${empty('Non hai ancora salvato offerte. Tocca il cuore su un\'offerta per ritrovarla qui, anche domani.', '<a class="btn primario" href="/offerte">Guarda le offerte</a>')}</div>`
     : list.length
       ? `<p class="conteggio">${list.length} ${list.length === 1 ? 'offerta' : 'offerte'}${minimo != null ? `, la più economica a ${esc(euro(minimo))}` : ''}</p><div class="offerte-griglia">${list.map((o) => card(o, { oggi, foto: foto.get(o.citta_slug) })).join('')}</div>`
-      : empty(filtrata ? 'Nessuna offerta con questi filtri. Prova un altro mese o una spesa massima più alta.' : 'Oggi non ci sono offerte di questo tipo. Il radar ne cerca di nuove ogni mattina: torna domani, oppure attiva un avviso qui sotto e ti scriviamo noi.',
+      : empty(filtrata ? 'Nessuna offerta con questi filtri. Prova un altro mese o una spesa massima più alta.' : 'In questo momento non ci sono offerte in questa sezione. Le nuove arrivano anche sul canale WhatsApp e su Instagram: seguici, oppure iscriviti al radar qui sotto e ti scriviamo noi.',
         `<a class="btn primario" href="${filtrata ? path : '/offerte'}">${filtrata ? 'Togli i filtri' : 'Guarda tutte le offerte'}</a>${nomeCitta ? ` <a class="btn" href="${cityPath(cittaSel)}">Calendario di ${esc(nomeCitta)}</a>` : ''}`);
 
   const body = `

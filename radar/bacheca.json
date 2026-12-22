@@ -235,6 +235,390 @@
           "variazione": 26.78
         }
       }
+    },
+    {
+      "fonte": "avviso",
+      "andata": "2027-01-08",
+      "ritorno": "2027-01-10",
+      "meta": {
+        "citta": "Barcellona",
+        "paese": "Spagna",
+        "voli": {
+          "andata": {
+            "a": "BCN",
+            "arrivo": "2027-01-08T21:15",
+            "compagnia": "Wizz Air",
+            "da": "FCO",
+            "link": "https://www.wizzair.com/it-it/booking/select-flight/FCO/BCN/2027-01-08/null/2/0/0/null",
+            "livello": "typical",
+            "numero": "W46019",
+            "partenza": "2027-01-08T19:25",
+            "prezzoPersona": 35.5,
+            "sulSitoCompagnia": true,
+            "tipicoMaxPersona": 85,
+            "tipicoMinPersona": 20
+          },
+          "ritorno": {
+            "a": "FCO",
+            "arrivo": "2027-01-10T23:55",
+            "compagnia": "Wizz Air",
+            "da": "BCN",
+            "link": "https://www.wizzair.com/it-it/booking/select-flight/BCN/FCO/2027-01-10/null/2/0/0/null",
+            "livello": "typical",
+            "numero": "W46020",
+            "partenza": "2027-01-10T22:00",
+            "prezzoPersona": 29,
+            "sulSitoCompagnia": true,
+            "tipicoMaxPersona": 52.5,
+            "tipicoMinPersona": 20
+          },
+          "trolleyIncluso": false
+        },
+        "hotel": {
+          "alternativa": {
+            "link": "https://www.booking.com/hotel/es/lalguer.html?checkin=2027-01-08&checkout=2027-01-10&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR",
+            "nome": "Hotel Alguer Camp Nou",
+            "nota": "voto 8,3/10, 4,5 km dal centro, metro Collblanc",
+            "prezzoNotte": 55.09,
+            "totalePersona": 55.09
+          },
+          "camera": "camera matrimoniale standard",
+          "camere": 1,
+          "cancellazione": true,
+          "fonte": "Booking.com, prezzo reale per queste date (camera per 2 adulti, tasse come mostrate da Booking), rilevato il 10/12",
+          "foto": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/404944723.webp?k=dc1b640ce2af9e6882ff4dea937ea7cc8354a2728a2dee22b440c6aa2fa77c54&o=",
+          "link": "https://www.booking.com/hotel/es/pension-bertolin-barcelona.html?checkin=2027-01-08&checkout=2027-01-10&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR",
+          "nome": "Pensión Bertolín",
+          "notti": 2,
+          "prezzoNotte": 69.18,
+          "recensioni": 1970,
+          "rilevato": "2026-12-10",
+          "stima": false,
+          "totalePersona": 69.18,
+          "totaleSoggiorno": 138.36,
+          "voto": 8.6,
+          "zona": "Carrer del Carme 116, Ciutat Vella, 0,9 km dal centro, metro Sant Antoni a 250 metri"
+        },
+        "pacchettoPersona": 133.68,
+        "prezzoPersona": 64.5,
+        "daVedere": [
+          "Sagrada Família",
+          "Park Güell",
+          "Barri Gòtic",
+          "Mercato della Boqueria",
+          "Tapas e paella"
+        ],
+        "sogliaMotivo": "Il 20% dei 17 prezzi visti negli ultimi 60 giorni è sotto questa cifra."
+      }
+    },
+    {
+      "fonte": "avviso",
+      "andata": "2027-01-08",
+      "ritorno": "2027-01-10",
+      "meta": {
+        "citta": "Parigi",
+        "paese": "Francia",
+        "voli": {
+          "andata": {
+            "a": "ORY",
+            "arrivo": "2027-01-08T21:35",
+            "compagnia": "easyJet",
+            "da": "FCO",
+            "link": "https://www.easyjet.com/deeplink?lang=IT&dep=FCO&dest=ORY&dd=2027-01-08&apax=2&cpax=0&ipax=0",
+            "livello": "typical",
+            "numero": "U24942",
+            "partenza": "2027-01-08T19:30",
+            "prezzoPersona": 35,
+            "sulSitoCompagnia": true,
+            "tipicoMaxPersona": 150,
+            "tipicoMinPersona": 35
+          },
+          "ritorno": {
+            "a": "FCO",
+            "arrivo": "2027-01-11T00:25",
+            "compagnia": "Ryanair",
+            "da": "BVA",
+            "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-01-10&dateIn=&isConnectedFlight=false&isReturn=false&discount=0&promoCode=&originIata=BVA&destinationIata=FCO&tpAdults=2&tpTeens=0&tpChildren=0&tpInfants=0&tpStartDate=2027-01-10&tpEndDate=&tpDiscount=0&tpPromoCode=&tpOriginIata=BVA&tpDestinationIata=FCO",
+            "livello": "typical",
+            "numero": "FR200",
+            "partenza": "2027-01-10T22:20",
+            "prezzoPersona": 90,
+            "sulSitoCompagnia": true,
+            "tipicoMaxPersona": 95,
+            "tipicoMinPersona": 32.5
+          },
+          "trolleyIncluso": false
+        },
+        "hotel": {
+          "camera": "Camera Matrimoniale",
+          "camere": 1,
+          "cancellazione": true,
+          "condizioni": "Cancellazione gratuita fino al 05/01 compreso, nessun pagamento prima del 04/01; prezzo con lo sconto Offerta Inizio 2027 e Booking.com paga",
+          "fonte": "Booking.com, prezzo reale per queste date (camera per 2 adulti, tasse come mostrate da Booking), rilevato il 15/12",
+          "foto": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/223806109.webp?k=09bce85a22083b16df8a4e1f582a281fea38815834747b331a429d2198c6d120&o=",
+          "link": "https://www.booking.com/hotel/fr/grand-des-gobelins.html?checkin=2027-01-08&checkout=2027-01-10&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR",
+          "nome": "Grand Hôtel Des Gobelins",
+          "notti": 2,
+          "prezzoNotte": 95.01,
+          "recensioni": 2089,
+          "rilevato": "2026-12-15",
+          "stima": false,
+          "totalePersona": 95.01,
+          "totaleSoggiorno": 190.03,
+          "voto": 8.2,
+          "zona": "57 bd Saint-Marcel, XIII arrondissement, 2,1 km dal centro, metro Les Gobelins"
+        },
+        "pacchettoPersona": 220.01,
+        "prezzoPersona": 125,
+        "daVedere": [
+          "Torre Eiffel",
+          "Museo del Louvre",
+          "Montmartre e Sacré-Cœur",
+          "Notre-Dame e Île de la Cité",
+          "Crêpes e croissant"
+        ],
+        "rilevato": "2026-12-15T18:36:00+01:00",
+        "ricontrollo": {
+          "dopo": 220.01,
+          "nota": "Andata easyJet U24942 scesa di 6 € (ora 35 €), ritorno Ryanair FR200 salito di 20 € (ora 90 €); camera \"Camera Matrimoniale\" confermata ma salita a 95,01 € a notte (+21,41 €, sopra il limite di 80 €), con cancellazione gratuita fino al 05/01; tolta l'alternativa Residhome non ricontrollata.",
+          "prima": 184.6,
+          "quando": "2026-12-15T18:36:00+01:00",
+          "variazione": 35.41
+        },
+        "sogliaMotivo": "Il 20% dei 18 prezzi visti negli ultimi 60 giorni è sotto questa cifra."
+      }
+    },
+    {
+      "fonte": "avviso",
+      "andata": "2027-01-08",
+      "ritorno": "2027-01-10",
+      "meta": {
+        "citta": "Zurigo",
+        "paese": "Svizzera",
+        "voli": {
+          "andata": {
+            "a": "ZRH",
+            "arrivo": "2027-01-08T21:20",
+            "compagnia": "easyJet",
+            "da": "FCO",
+            "link": "https://www.easyjet.com/deeplink?lang=IT&dep=FCO&dest=ZRH&dd=2027-01-08&apax=2&cpax=0&ipax=0",
+            "livello": "typical",
+            "numero": "U22971",
+            "partenza": "2027-01-08T19:40",
+            "prezzoPersona": 80,
+            "sulSitoCompagnia": true,
+            "tipicoMaxPersona": 107.5,
+            "tipicoMinPersona": 25
+          },
+          "ritorno": {
+            "a": "FCO",
+            "arrivo": "2027-01-10T23:30",
+            "compagnia": "easyJet",
+            "da": "ZRH",
+            "link": "https://www.easyjet.com/deeplink?lang=IT&dep=ZRH&dest=FCO&dd=2027-01-10&apax=2&cpax=0&ipax=0",
+            "livello": "typical",
+            "numero": "U22972",
+            "partenza": "2027-01-10T21:55",
+            "prezzoPersona": 33.5,
+            "sulSitoCompagnia": true,
+            "tipicoMaxPersona": 70,
+            "tipicoMinPersona": 30
+          },
+          "trolleyIncluso": false
+        },
+        "hotel": {
+          "camera": "Camera Doppia con Letti Singoli",
+          "camere": 1,
+          "cancellazione": false,
+          "condizioni": "Non rimborsabile, pagamento alla struttura prima dell'arrivo; con lo sconto \"Offerta Prenota Prima\" (-10%)",
+          "fonte": "Booking.com, prezzo reale per queste date, ricontrollato il 18/12 alle 10:06 (tariffa non rimborsabile, pagamento alla struttura prima dell'arrivo)",
+          "foto": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/371336733.webp?k=8f6536b9b4d838a50bdef4e7ee122336967ef8a155c29101adad5f846043ce13&o=",
+          "link": "https://www.booking.com/hotel/ch/meininger-zurich-greencity.html?checkin=2027-01-08&checkout=2027-01-10&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR",
+          "nome": "MEININGER Hotel Zürich Greencity",
+          "notti": 2,
+          "prezzoNotte": 92.28,
+          "recensioni": 8450,
+          "rilevato": "2026-12-18",
+          "stima": false,
+          "totalePersona": 92.28,
+          "totaleSoggiorno": 184.56,
+          "voto": 8.2,
+          "zona": "Maneggstrasse 41, Wollishofen, 3,8 km dal centro, treno S4 da Manegg"
+        },
+        "pacchettoPersona": 205.78,
+        "prezzoPersona": 113.5,
+        "daVedere": [
+          "Città vecchia (Altstadt)",
+          "Lago di Zurigo",
+          "Bahnhofstrasse",
+          "Grossmünster",
+          "Fonduta e cioccolato"
+        ],
+        "rilevato": "2026-12-18T10:06:00+01:00",
+        "ricontrollo": {
+          "dopo": 205.78,
+          "nota": "Stessi voli: andata easyJet U22971 salita di 25 € (ora 80 €), ritorno easyJet U22972 sceso di 0,50 € (ora 33,50 €); camera \"Camera Doppia con Letti Singoli\" confermata a 92,28 € a notte (−0,12 €, sopra il limite di 80 €), non rimborsabile. Didascalie: corretta la riga \"Sotto il prezzo abituale\" (113,50 € è sopra la soglia di 102 €).",
+          "prima": 181.4,
+          "quando": "2026-12-18T10:06:00+01:00",
+          "variazione": 24.38
+        },
+        "sogliaMotivo": "Il 20% dei 18 prezzi visti negli ultimi 60 giorni è sotto questa cifra."
+      }
+    },
+    {
+      "fonte": "avviso",
+      "andata": "2027-01-15",
+      "ritorno": "2027-01-17",
+      "meta": {
+        "citta": "Barcellona",
+        "paese": "Spagna",
+        "voli": {
+          "andata": {
+            "a": "BCN",
+            "arrivo": "2027-01-15T21:10",
+            "compagnia": "Ryanair",
+            "da": "FCO",
+            "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-01-15&dateIn=&isConnectedFlight=false&isReturn=false&discount=0&promoCode=&originIata=FCO&destinationIata=BCN&tpAdults=2&tpTeens=0&tpChildren=0&tpInfants=0&tpStartDate=2027-01-15&tpEndDate=&tpDiscount=0&tpPromoCode=&tpOriginIata=FCO&tpDestinationIata=BCN",
+            "livello": "typical",
+            "numero": "FR6926",
+            "partenza": "2027-01-15T19:20",
+            "prezzoPersona": 33,
+            "sulSitoCompagnia": true,
+            "tipicoMaxPersona": 80,
+            "tipicoMinPersona": 20
+          },
+          "ritorno": {
+            "a": "FCO",
+            "arrivo": "2027-01-17T23:55",
+            "compagnia": "Wizz Air",
+            "da": "BCN",
+            "link": "https://www.wizzair.com/it-it/booking/select-flight/BCN/FCO/2027-01-17/null/2/0/0/null",
+            "livello": "low",
+            "numero": "W46020",
+            "partenza": "2027-01-17T22:00",
+            "prezzoPersona": 29,
+            "sulSitoCompagnia": true,
+            "tipicoMaxPersona": 50,
+            "tipicoMinPersona": 17.5
+          },
+          "trolleyIncluso": false
+        },
+        "hotel": {
+          "camera": "Camera Standard Matrimoniale/Doppia con Letti Singoli",
+          "camere": 1,
+          "cancellazione": true,
+          "condizioni": "Cancellazione gratuita fino al 13/01, nessun pagamento anticipato",
+          "fonte": "Booking.com, prezzo reale per queste date, ricontrollato il 18/12 alle 07:10",
+          "foto": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/783937403.webp?k=bc86b2ec5f6d6a5f9df24daf0cea583794a9f036e04c6da9e4b73f7426e8cade&o=",
+          "link": "https://www.booking.com/hotel/es/nh-diagonal-center.html?checkin=2027-01-15&checkout=2027-01-17&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR",
+          "nome": "NH Barcelona Diagonal Poblenou",
+          "notti": 2,
+          "prezzoNotte": 69.69,
+          "recensioni": 494,
+          "rilevato": "2026-12-18",
+          "stima": false,
+          "totalePersona": 69.69,
+          "totaleSoggiorno": 139.37,
+          "voto": 8.4,
+          "zona": "Alaba 94, Sant Martí (Poblenou), 2,2 km dal centro, metro Bogatell a 350 metri"
+        },
+        "pacchettoPersona": 131.69,
+        "prezzoPersona": 62,
+        "daVedere": [
+          "Sagrada Família",
+          "Park Güell",
+          "Barri Gòtic",
+          "Mercato della Boqueria",
+          "Tapas e paella"
+        ],
+        "rilevato": "2026-12-18T07:12:00+01:00",
+        "ricontrollo": {
+          "dopo": 131.69,
+          "nota": "Stessi voli ma più cari: andata Ryanair FR6926 salita di 7 € (ora 33 €), ritorno Wizz Air W46020 salito di 10 € (ora 29 €); l'Hostal Ruta de Francia non ha più la camera doppia con letti singoli (ora solo triple a 90 € a notte, sopra il limite di 80 €): hotel cambiato con NH Barcelona Diagonal Poblenou, \"Camera Standard Matrimoniale/Doppia con Letti Singoli\" a 69,69 € a notte, cancellazione gratuita fino al 13/01. Didascalie: corretta la riga \"Sotto il prezzo abituale\" (62 € è sopra la soglia di 51 €).",
+          "prima": 114.55,
+          "quando": "2026-12-18T07:12:00+01:00",
+          "variazione": 17.14
+        },
+        "sogliaMotivo": "Il 20% dei 22 prezzi visti negli ultimi 60 giorni è sotto questa cifra."
+      }
+    },
+    {
+      "fonte": "avviso",
+      "andata": "2027-01-15",
+      "ritorno": "2027-01-17",
+      "meta": {
+        "citta": "Parigi",
+        "paese": "Francia",
+        "voli": {
+          "andata": {
+            "a": "ORY",
+            "arrivo": "2027-01-15T22:50",
+            "compagnia": "Transavia",
+            "da": "FCO",
+            "link": "https://www.google.com/travel/flights/search?tfs=CBwQAhogEgoyMDI3LTAxLTE1KABqBwgBEgNGQ09yBwgBEgNPUllAAUABSAFwAYIBCwj___________8BmAEC&hl=it&curr=EUR&gl=IT",
+            "livello": "typical",
+            "numero": "TO3919",
+            "partenza": "2027-01-15T20:35",
+            "prezzoPersona": 93,
+            "sulSitoCompagnia": false,
+            "tipicoMaxPersona": 150,
+            "tipicoMinPersona": 37.5
+          },
+          "ritorno": {
+            "a": "FCO",
+            "arrivo": "2027-01-18T00:25",
+            "compagnia": "Ryanair",
+            "da": "BVA",
+            "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-01-17&dateIn=&isConnectedFlight=false&isReturn=false&discount=0&promoCode=&originIata=BVA&destinationIata=FCO&tpAdults=2&tpTeens=0&tpChildren=0&tpInfants=0&tpStartDate=2027-01-17&tpEndDate=&tpDiscount=0&tpPromoCode=&tpOriginIata=BVA&tpDestinationIata=FCO",
+            "livello": "typical",
+            "numero": "FR200",
+            "partenza": "2027-01-17T22:20",
+            "prezzoPersona": 68,
+            "sulSitoCompagnia": true,
+            "tipicoMaxPersona": 95,
+            "tipicoMinPersona": 32.5
+          },
+          "trolleyIncluso": false
+        },
+        "hotel": {
+          "camera": "Suite con 1 Camera da Letto",
+          "camere": 1,
+          "cancellazione": false,
+          "condizioni": "Non rimborsabile, pagamento online; con lo sconto \"Booking.com paga\" (-8%)",
+          "fonte": "Booking.com, prezzo reale per queste date, ricontrollato il 22/12 alle 09:34 (tariffa non rimborsabile, pagamento online)",
+          "foto": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/850251190.webp?k=d514e82b3aa7ba2943b052ab4e820a4fd8c773d71095660d79b4b1b33cecb367&o=",
+          "link": "https://www.booking.com/hotel/fr/suite-cocoon-paris.html?checkin=2027-01-15&checkout=2027-01-17&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR",
+          "nome": "Suite Cocoon Paris",
+          "nota": "Sul sito si chiama \"Suite con 1 Camera da Letto\": è un'unica unità di 15 m² al piano terra, letto king, bagno privato. Tariffa non rimborsabile, pagamento online; il 22/12 la tariffa è 75,27 € a notte con lo sconto \"Booking.com paga\", entro il limite di 80 €.",
+          "notti": 2,
+          "prezzoNotte": 75.27,
+          "recensioni": 225,
+          "rilevato": "2026-12-22",
+          "stima": false,
+          "totalePersona": 75.27,
+          "totaleSoggiorno": 150.55,
+          "voto": 8.2,
+          "zona": "31 Rue des Maronites, XX arrondissement, 2,8 km dal centro, metro Ménilmontant a 300 metri"
+        },
+        "pacchettoPersona": 236.27,
+        "prezzoPersona": 161,
+        "daVedere": [
+          "Torre Eiffel",
+          "Museo del Louvre",
+          "Montmartre e Sacré-Cœur",
+          "Notre-Dame e Île de la Cité",
+          "Crêpes e croissant"
+        ],
+        "rilevato": "2026-12-22T09:34:00+01:00",
+        "ricontrollo": {
+          "dopo": 236.27,
+          "nota": "Stessi voli ma più cari: andata Transavia TO3919 salita di 23 € (ora 93 €), ritorno Ryanair FR200 salito di 7,50 € (ora 68 €); camera \"Suite con 1 Camera da Letto\" confermata e scesa a 75,27 € a notte (−6,55 €, ora entro il limite di 80 €), non rimborsabile, con lo sconto \"Booking.com paga\". Didascalie: oltre ai prezzi aggiornata la nota dell'hotel (non più sopra il limite); \"Prezzo nella media\" resta vero (livello tipico, 161 € sopra la soglia di 125 €).",
+          "prima": 212.32,
+          "quando": "2026-12-22T09:34:00+01:00",
+          "variazione": 23.95
+        },
+        "sogliaMotivo": "Il 20% dei 23 prezzi visti negli ultimi 60 giorni è sotto questa cifra."
+      }
     }
   ],
   "citta": {

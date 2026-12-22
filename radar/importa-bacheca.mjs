@@ -44,6 +44,7 @@ function riga(o, adulti) {
   const nota = String((m.ricontrollo && m.ricontrollo.nota) || '');
   if (/da verificare a mano|NON PUBBLICARE/i.test(nota)) return { scarta: 'da verificare a mano' };
   if (o.fonte === 'lastminute' && m.sottoLimite === false) return { scarta: 'sopra il limite del last minute' };
+  const fonte = o.fonte === 'lastminute' ? 'lastminute' : o.fonte === 'avviso' || o.fonte === 'lampo' ? 'lampo' : 'proposta';
   const volo = num(v.totalePersona) != null ? Number(v.totalePersona) : num(m.prezzoPersona) != null ? Number(m.prezzoPersona) : (num(a.prezzoPersona) || 0) + (num(r.prezzoPersona) || 0);
   if (!(volo > 0)) return { scarta: 'manca il prezzo del volo' };
   const hotelOk = h && h.nome && num(h.totalePersona) != null && !h.stima;
@@ -72,6 +73,7 @@ function riga(o, adulti) {
     attivita: (Array.isArray(m.daVedere) ? m.daVedere : []).slice(0, 8).map((x) => ({ nome: typeof x === 'string' ? x : x.nome || String(x) })),
     ristoranti: [],
     pubblicata_il: (m.ricontrollo && m.ricontrollo.quando) || m.rilevato || new Date().toISOString(),
+    fonte, perche: m.perche ? String(m.perche).slice(0, 400) : m.sogliaMotivo ? String(m.sogliaMotivo).slice(0, 400) : null,
   };
 }
 
@@ -114,7 +116,7 @@ async function main() {
   }
   // Offerte e calendari pubblicati dalla scheda Radar della Bacheca: sono già nel formato del sito
   const togli = (r) => { const x = Object.assign({}, r); delete x.tipo; delete x.salvato; return x; };
-  const dalRadar = (Array.isArray(dati.righe) ? dati.righe : []).filter((r) => r && r.id && r.citta_slug && String(r.ritorno) >= adesso).map(togli);
+  const dalRadar = (Array.isArray(dati.righe) ? dati.righe : []).filter((r) => r && r.id && r.citta_slug && String(r.ritorno) >= adesso).map(togli).map((r) => Object.assign(r, { fonte: 'radar' }));
   if (dalRadar.length) {
     await sb('offerte?on_conflict=id', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: dalRadar });
     const nuove = [...new Map(dalRadar.map((r) => [r.citta_slug, { slug: r.citta_slug, nome: r.citta, paese: r.paese || null }])).values()];
@@ -149,6 +151,12 @@ async function main() {
   }
   await sb(`calendario?data=lt.${adesso}`, { method: 'DELETE' });
   await sb(`offerte?ritorno=lt.${adesso}`, { method: 'DELETE' });
+  // Specchio della Bacheca: sul sito restano solo le offerte che oggi sono nella Bacheca
+  const tenere = [...new Set([...righe, ...dalRadar].map((r) => r.id))];
+  if (tenere.length) {
+    const lista = tenere.map((id) => `"${id.replace(/"/g, '')}"`).join(',');
+    await sb(`offerte?id=not.in.(${encodeURIComponent(lista)})`, { method: 'DELETE' });
+  } else nota('Nessuna offerta nella Bacheca: le offerte del sito restano come sono.');
   nota(`Pubblicate ${righe.length} offerte: ${righe.map((r) => `${r.citta} ${r.totale || r.prezzo_volo} €`).join(', ') || 'nessuna'}.`);
 }
 

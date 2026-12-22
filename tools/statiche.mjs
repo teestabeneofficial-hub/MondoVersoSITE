@@ -37,7 +37,7 @@ const pagine = {
   <fieldset><legend>Il viaggio</legend><div class="griglia2">
     <label class="campo">Città<input type="text" name="citta" required placeholder="per esempio Valencia"></label>
     <label class="campo">Date<input type="text" name="date" placeholder="per esempio 8–10 gennaio"></label>
-    <label class="campo">Tipo di viaggio<select name="formula"><option value="weekend">Weekend</option><option value="giornata">Gita in giornata</option><option value="ponte">Ponte</option><option value="altro">Altro</option></select></label>
+    <label class="campo">Tipo di viaggio<select name="formula"><option value="weekend">Weekend</option><option value="ponte">Ponte</option><option value="altro">Altro</option></select></label>
     <label class="campo">Con chi viaggi<select name="con_chi"><option>Da solo</option><option>In coppia</option><option>Con amici</option><option>In famiglia</option></select></label>
     <label class="campo">Quante persone, e che età avete<input type="text" name="persone" placeholder="per esempio 3 amici, 25-28 anni"></label>
     <label class="campo">Il tuo hotel<input type="text" name="hotel" placeholder="nome o indirizzo; vuoto se non dormi lì"></label>
@@ -61,25 +61,25 @@ const pagine = {
 </form>`,
   },
   'come-funziona.html': {
-    title: 'Come funziona MondoVERSO: come troviamo i voli low cost da Roma',
-    description: 'Ogni mattina confrontiamo i voli da Roma, scartiamo gli orari scomodi e pubblichiamo solo i prezzi che abbiamo controllato. Prenoti direttamente con la compagnia.',
+    title: 'Come funziona MondoVERSO: proposte, last minute, offerte lampo e ponti da Roma',
+    description: 'Le offerte di MondoVERSO sono le stesse del canale WhatsApp e di Instagram: weekend con volo e hotel scelti e controllati da Andrea. Prenoti da solo con i link, oppure scrivi ad Andrea.',
     path: '/come-funziona',
-    body: `${intro({ crumbs: bc('/come-funziona', 'Come funziona'), titolo: 'Come funziona MondoVERSO', testo: 'MondoVERSO trova i voli più economici da Roma per partire il weekend, in giornata o nei ponti. Non vendiamo viaggi: ti diciamo dove e quando conviene partire, e prenoti direttamente con la compagnia aerea e con l\'hotel.' })}
+    body: `${intro({ crumbs: bc('/come-funziona', 'Come funziona'), titolo: 'Come funziona MondoVERSO', testo: 'Questo sito è la vetrina delle offerte di MondoVERSO: le stesse che trovi sul canale WhatsApp e su Instagram. Puoi guardarle e prenotare da solo, oppure scrivermi e ti aiuto io.' })}
 <section class="card">
-  <h2>Cosa facciamo noi, ogni mattina</h2>
+  <h2>Le quattro sezioni</h2>
   <ol class="passi">
-    <li><b>Cerchiamo</b><span>Un nostro programma confronta i voli da Fiumicino e Ciampino per decine di città: i prossimi weekend, le gite in giornata e i ponti.</span></li>
-    <li><b>Scartiamo</b><span>Togliamo gli orari scomodi: per un weekend si parte il venerdì sera e si torna la domenica sera; per una gita in giornata restano almeno sei ore in città.</span></li>
-    <li><b>Controlliamo</b><span>Su ogni offerta scriviamo quando abbiamo controllato il prezzo e se il trolley è compreso.</span></li>
-    <li><b>Pubblichiamo</b><span>Sul sito, sul canale WhatsApp e su Instagram, con i link che aprono la prenotazione con date e passeggeri già inseriti.</span></li>
+    <li><b>Proposte della settimana</b><span>Ogni lunedì scelgo i weekend migliori da Roma: volo serale, hotel in centro con un buon voto, cosa vedere. Prima di pubblicarle ricontrollo volo e camera.</span></li>
+    <li><b>Last minute</b><span>I voli diretti più economici per il weekend in corso, andata venerdì sera e ritorno domenica sera. Li aggiorno mercoledì, giovedì e venerdì.</span></li>
+    <li><b>Offerte lampo</b><span>Quando un weekend scende sotto il suo prezzo abituale, lo segnalo subito. Durano poco.</span></li>
+    <li><b>Ponti</b><span>Per ogni festa (Capodanno, Pasqua, 2 giugno...) le mete più economiche con voli diretti da Roma. Prezzi indicativi, aggiornati il 1° e il 15 del mese.</span></li>
   </ol>
 </section>
 <section class="card">
-  <h2>Cosa fai tu</h2>
+  <h2>Come prenoti</h2>
   <ol class="passi">
-    <li><b>Scegli un'offerta</b><span>Dalla home, dalle raccolte (weekend, gite, ponti) o dal calendario prezzi.</span></li>
-    <li><b>Premi i pulsanti per prenotare</b><span>Si apre il sito della compagnia aerea (e Booking per l'hotel) in una nuova scheda. Scegli i bagagli e paghi lì: noi non vediamo i tuoi dati.</span></li>
-    <li><b>Chiedi la guida gratis</b><span>Compili il modulo della guida e ti mandiamo su WhatsApp il programma ora per ora, di solito entro 2 giorni.</span></li>
+    <li><b>Da solo</b><span>Apri l'offerta e premi i pulsanti: si apre il sito della compagnia aerea e Booking per l'hotel, con date e persone già inserite. Paghi lì: io non vedo i tuoi dati.</span></li>
+    <li><b>Con me</b><span>Premi "Mi interessa: scrivimi": su WhatsApp ricontrollo il prezzo del giorno e ti mando il PDF con volo, hotel e consigli. Se vuoi, prenoto io per te con un piccolo servizio, sempre detto prima.</span></li>
+    <li><b>Senza cercare</b><span>Segui il canale WhatsApp o Instagram, oppure iscriviti al radar dei weekend: quando trovo il viaggio giusto per te, ti scrivo io.</span></li>
   </ol>
 </section>
 <section class="card chi">
@@ -95,8 +95,8 @@ const pagine = {
   <h2>Cosa vuol dire...</h2>
   <p><b>Prezzo a persona.</b> È sempre il prezzo per una persona, andata e ritorno. Nelle offerte volo + hotel comprende anche l'hotel, diviso per il numero di persone dell'offerta.</p>
   <p><b>Controllata 3 ore fa.</b> È quando abbiamo verificato il prezzo. I voli low cost cambiano prezzo spesso: più è recente, più è probabile che sia ancora quello.</p>
-  <p><b>Prezzo indicativo.</b> Nel calendario alcune date hanno il bordo tratteggiato: il prezzo viene dal calendario di Google Voli e non l'abbiamo ancora controllato noi. Va verificato.</p>
-  <p><b>−30% sul solito.</b> Google Voli conosce il prezzo abituale di ogni tratta: se oggi costa molto meno, lo scriviamo.</p>
+  <p><b>Prezzo indicativo.</b> Nei ponti il prezzo è quello più basso trovato per quella festa: va controllato con il pulsante "Voli" prima di prenotare.</p>
+  <p><b>Offerta lampo.</b> Il prezzo di quel weekend è sotto il suo prezzo abituale, secondo lo storico dei prezzi di Google Voli.</p>
   <h2>Come guadagniamo</h2>
   <p>Il sito è gratis. I link degli hotel, delle esperienze e delle ricerche voli su Kayak sono affiliati: se prenoti da lì, il partner ci riconosce una piccola commissione. Tu paghi lo stesso prezzo. Se prenoto io per te, ti chiedo un piccolo servizio, sempre detto prima: nessun costo nascosto sui prezzi che vedi. I pulsanti "Prenota" dei voli portano direttamente alla compagnia aerea (Ryanair, Wizz Air, easyJet...), dove il prezzo è il più basso e accumuli i punti dei programmi fedeltà.</p>
   <div class="bottoni"><a class="btn primario" href="/offerte">Guarda le offerte di oggi</a><a class="btn btn-wa" href="${esc(WHATSAPP)}" target="_blank" rel="noopener">${waIcon()}<span>Canale WhatsApp</span></a><a class="btn btn-ig" href="${esc(INSTAGRAM)}" target="_blank" rel="noopener">${igIcon()}<span>Instagram</span></a></div>

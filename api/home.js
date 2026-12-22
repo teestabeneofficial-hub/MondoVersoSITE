@@ -10,7 +10,7 @@ import {
 import { page, card, board, avvisiForm, faq, faqJsonld, cityTile, waIcon, itemList, empty } from './_layout.js';
 
 const DOMANDE = [
-  ['Cos\'è MondoVERSO?', 'Un sito gratuito che ogni mattina cerca i voli più economici da Roma per il weekend, le gite in giornata e i ponti. Pubblichiamo solo voli con orari comodi: per il weekend si parte il venerdì sera e si torna la domenica sera.'],
+  ['Cos\'è MondoVERSO?', 'La vetrina di Andrea, travel designer a Roma: qui trovi le stesse offerte che pubblico sul canale WhatsApp e su Instagram. Proposte della settimana con volo e hotel, last minute, offerte lampo e ponti, tutte da Fiumicino e Ciampino con orari comodi.'],
   ['Prenoto da voi?', 'No. Su ogni offerta trovi i pulsanti per prenotare: si apre il sito della compagnia aerea (o di Booking per l\'hotel) con date e passeggeri già inseriti. Prenoti e paghi lì, come faresti da solo. Noi non vediamo i tuoi dati di pagamento.'],
   ['Il prezzo è a persona?', 'Sì, sempre a persona e andata e ritorno. Nelle offerte volo + hotel comprende anche l\'hotel, diviso per il numero di persone indicato nell\'offerta.'],
   ['Il prezzo può cambiare?', 'Sì, i voli low cost cambiano prezzo anche più volte al giorno. Su ogni offerta scriviamo quando l\'abbiamo controllata: più è recente, più è probabile che il prezzo sia ancora quello.'],
@@ -36,7 +36,7 @@ export default async function handler(req, res) {
 <section class="benvenuto">
   <div class="card">
     <h1>Viaggi low cost da Roma, già controllati per te</h1>
-    <p class="lead">Ogni mattina cerchiamo i voli più economici da Fiumicino e Ciampino per il weekend, le gite in giornata e i ponti. ${offers.length ? `Oggi ci sono <b>${offers.length} offerte</b>${minimo != null ? `, la più economica a <b>${esc(euro(minimo))}</b> andata e ritorno` : ''}.` : 'Le offerte di oggi arrivano a breve.'}</p>
+    <p class="lead">Le offerte di MondoVERSO da Fiumicino e Ciampino: le proposte della settimana, i last minute, le offerte lampo e i ponti, con volo e hotel già controllati. ${offers.length ? `Oggi ci sono <b>${offers.length} offerte</b>${minimo != null ? `, la più economica a <b>${esc(euro(minimo))}</b> andata e ritorno` : ''}.` : 'Le offerte di oggi arrivano a breve.'}</p>
     <ol class="tre-passi">
       <li><b>Scegli un'offerta</b>Ogni offerta ha date, orari dei voli e prezzo a persona.</li>
       <li><b>Prenota con i nostri link</b>Si apre il sito della compagnia aerea con date e persone già inserite. Paghi lì.</li>
@@ -50,10 +50,10 @@ export default async function handler(req, res) {
 <section class="sezione" aria-labelledby="sceltaTitle">
   <h2 id="sceltaTitle">Che viaggio cerchi?</h2>
   <div class="scelte">
-    <a class="scelta" href="/offerte/weekend"><span class="ico" aria-hidden="true">🧳</span><b>Un weekend</b><span>Parti venerdì sera, torni domenica sera.</span><span class="quante">${conta(quante('weekend'))}</span></a>
-    ${quante('gite-in-giornata') ? `<a class="scelta" href="/offerte/gite-in-giornata"><span class="ico" aria-hidden="true">☀️</span><b>Una gita in giornata</b><span>Parti la mattina, torni la sera. Niente hotel.</span><span class="quante">${conta(quante('gite-in-giornata'))}</span></a>` : ''}
-    <a class="scelta" href="/offerte/ponti"><span class="ico" aria-hidden="true">🎉</span><b>Un ponte</b><span>Sfrutta le feste per stare via più giorni.</span><span class="quante">${quante('ponti') ? conta(quante('ponti')) : festePonti ? `${festePonti} ${festePonti === 1 ? 'festa' : 'feste'} con i prezzi` : 'nessuna offerta oggi'}</span></a>
-    <a class="scelta" href="/sorprendimi"><span class="ico" aria-hidden="true">🎲</span><b>Non so dove andare</b><span>Dicci quanto vuoi spendere, scegliamo noi.</span><span class="quante">Sorprendimi</span></a>
+    <a class="scelta" href="/offerte/proposte"><span class="ico" aria-hidden="true">🧳</span><b>Le proposte della settimana</b><span>Weekend con volo serale e hotel in centro, scelti ogni lunedì.</span><span class="quante">${conta(quante('proposte'))}</span></a>
+    <a class="scelta" href="/offerte/last-minute"><span class="ico" aria-hidden="true">⚡</span><b>Last minute</b><span>Voli diretti per questo weekend.</span><span class="quante">${conta(quante('last-minute'))}</span></a>
+    <a class="scelta" href="/offerte/lampo"><span class="ico" aria-hidden="true">🔥</span><b>Offerte lampo</b><span>Weekend sotto il prezzo abituale.</span><span class="quante">${conta(quante('lampo'))}</span></a>
+    <a class="scelta" href="/offerte/ponti"><span class="ico" aria-hidden="true">🎉</span><b>Ponti e festività</b><span>Le mete più economiche per ogni festa.</span><span class="quante">${quante('ponti') ? conta(quante('ponti')) : festePonti ? `${festePonti} ${festePonti === 1 ? 'festa' : 'feste'} con i prezzi` : 'in arrivo'}</span></a>
   </div>
 </section>
 
@@ -62,7 +62,7 @@ export default async function handler(req, res) {
   <form class="cerca search" action="/offerte" method="get" role="search">
     <label class="campo">Dove<select name="citta"><option value="">Ovunque</option>${mete.slice().sort((a, b) => a.citta.localeCompare(b.citta, 'it')).map((o) => `<option value="${esc(o.citta_slug)}">${esc(o.citta)}</option>`).join('')}</select></label>
     <label class="campo">Quando<select name="mese"><option value="">Qualsiasi mese</option>${mesi.map((m) => `<option value="${m}">${esc(monthName(m))}</option>`).join('')}</select></label>
-    <label class="campo">Tipo di viaggio<select name="tipo"><option value="">Tutti</option><option value="weekend">Weekend</option>${quante('gite-in-giornata') ? '<option value="gite-in-giornata">Gita in giornata</option>' : ''}<option value="ponti">Ponte</option></select></label>
+    <label class="campo">Tipo di viaggio<select name="tipo"><option value="">Tutte</option><option value="proposte">Proposte della settimana</option><option value="last-minute">Last minute</option><option value="lampo">Offerte lampo</option><option value="ponti">Ponti</option></select></label>
     <label class="campo">Spesa massima<span class="input-euro"><input type="number" name="max" min="10" step="any" placeholder="100" inputmode="numeric"><span>€</span></span></label>
     <button class="btn primario btn-grande" type="submit">Mostra le offerte</button>
   </form>
@@ -84,7 +84,6 @@ ${mete.length ? `<section class="sezione" aria-labelledby="meteTitle">
 <section class="sezione" aria-labelledby="strumentiTitle">
   <h2 id="strumentiTitle">Altri modi per trovare il viaggio giusto</h2>
   <div class="strumenti">
-    <a class="card strumento" href="/calendario"><span class="ico" aria-hidden="true">📆</span><h3>Calendario prezzi</h3><p class="nota">Hai le date libere ma non sai quando conviene? Vedi a colpo d'occhio i weekend più economici dei prossimi mesi, città per città.</p><span class="btn">Apri il calendario</span></a>
     <a class="card strumento" href="/sorprendimi"><span class="ico" aria-hidden="true">🎲</span><h3>Sorprendimi</h3><p class="nota">Dici quanto vuoi spendere e quando: peschiamo a caso una meta tra le offerte di oggi. Scopri dove vai solo quando premi il pulsante.</p><span class="btn">Dove mi porti?</span></a>
     <a class="card strumento" href="${KIWI}" target="_blank" rel="sponsored noopener"><span class="ico" aria-hidden="true">✈️</span><h3>Altri voli da Roma su Kiwi.com</h3><p class="nota">Cerchi una meta che non è tra le nostre offerte? Su Kiwi.com trovi le tariffe scontate da Roma, anche con voli di compagnie diverse. Link affiliato.</p><span class="btn">Cerca su Kiwi.com</span></a>
     <a class="card strumento" href="/guida"><span class="ico" aria-hidden="true">🗺️</span><h3>La guida del viaggio, gratis</h3><p class="nota">Hai prenotato con i nostri link? Rispondi a qualche domanda e ti mandiamo su WhatsApp il programma ora per ora.</p><span class="btn">Chiedi la guida</span></a>
@@ -109,10 +108,10 @@ ${avvisiForm()}
 </section>`;
 
   const descr = offers.length
-    ? `${offers.length} offerte di voli low cost da Roma controllate oggi: weekend, gite in giornata e ponti${minimo != null ? ` da ${euro(minimo)} andata e ritorno` : ''}.`
-    : 'Voli low cost da Roma per weekend, gite in giornata e ponti, controllati ogni mattina.';
+    ? `${offers.length} offerte di viaggio low cost da Roma: proposte della settimana, last minute, offerte lampo e ponti${minimo != null ? ` da ${euro(minimo)} andata e ritorno` : ''}.`
+    : 'Viaggi low cost da Roma: proposte della settimana con volo e hotel, last minute, offerte lampo e ponti.';
   send(res, 200, page({
-    title: 'MondoVERSO: voli low cost da Roma per weekend, gite in giornata e ponti',
+    title: 'MondoVERSO: viaggi low cost da Roma, weekend con volo e hotel',
     description: descr, path: '/', current: 'home', bodyClass: 'page-home',
     jsonld: [
       { '@context': 'https://schema.org', '@type': 'WebSite', name: 'MondoVERSO', url: `${SITE}/`, inLanguage: 'it-IT' },

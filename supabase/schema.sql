@@ -173,6 +173,11 @@ alter table public.calendario add column if not exists nome text;
 alter table public.calendario add column if not exists destinazione text;
 
 -- =====================================================================
+--  Versione 5: il sito come specchio della Bacheca (sezione di provenienza di ogni offerta)
+alter table public.offerte add column if not exists fonte text;      -- proposta, lastminute, lampo, radar
+alter table public.offerte add column if not exists perche text;
+
+-- =====================================================================
 --  ULTIMO PASSO: diventa amministratore.
 --  1. Registrati sul sito (pagina Accedi) con la tua email.
 --  2. Sostituisci qui sotto LA_TUA_EMAIL e premi di nuovo Run.

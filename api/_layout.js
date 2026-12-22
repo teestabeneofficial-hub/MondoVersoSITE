@@ -11,17 +11,17 @@ import {
 } from './_offerte.js';
 import { cercaVoli, kiwiVoli } from './_affiliati.js';
 
-export const VERSIONE_ASSET = '20261222g';
+export const VERSIONE_ASSET = '20261222h';
 // Stay22: trasforma da solo i link a Booking, Expedia, Hotels.com, Agoda, Trip.com, Vrbo e GetYourGuide in link affiliati
 const STAY22_ID = process.env.STAY22_LMA_ID || '6b2a68383af9d2595591dac6';
 
 const MENU = [
   ['/', 'Home', 'home'],
   ['/offerte', 'Tutte le offerte', 'offerte'],
-  ['/offerte/weekend', 'Weekend', 'weekend'],
-  ['/offerte/gite-in-giornata', 'Gite in giornata', 'gite-in-giornata'],
+  ['/offerte/proposte', 'Proposte', 'proposte'],
+  ['/offerte/last-minute', 'Last minute', 'last-minute'],
+  ['/offerte/lampo', 'Lampo', 'lampo'],
   ['/offerte/ponti', 'Ponti', 'ponti'],
-  ['/calendario', 'Calendario prezzi', 'calendario'],
   ['/destinazioni', 'Destinazioni', 'destinazioni'],
   ['/come-funziona', 'Come funziona', 'come-funziona'],
 ];
@@ -165,6 +165,8 @@ export function come(passi, titolo = 'Come funziona', aperto) {
 
 // Il nome breve del tipo di viaggio, per l'etichetta sulla foto
 export function tipo(o) {
+  if (o.fonte === 'lampo') return 'Offerta lampo';
+  if (o.fonte === 'lastminute') return 'Last minute';
   if (o.formula === 'ponte') return o.ricorrenza ? `Ponte di ${o.ricorrenza}` : 'Ponte';
   return formula(o).nome;
 }
