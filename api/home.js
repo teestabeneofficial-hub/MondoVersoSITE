@@ -57,17 +57,6 @@ export default async function handler(req, res) {
   </div>
 </section>
 
-<section class="card" aria-labelledby="cercaTitle">
-  <div><h2 id="cercaTitle">Cerca tra le offerte</h2><p class="nota">Scegli la città, il mese o quanto vuoi spendere: ti mostriamo solo le offerte che vanno bene. Puoi lasciare vuoti i campi che non ti interessano.</p></div>
-  <form class="cerca search" action="/offerte" method="get" role="search">
-    <label class="campo">Dove<select name="citta"><option value="">Ovunque</option>${mete.slice().sort((a, b) => a.citta.localeCompare(b.citta, 'it')).map((o) => `<option value="${esc(o.citta_slug)}">${esc(o.citta)}</option>`).join('')}</select></label>
-    <label class="campo">Quando<select name="mese"><option value="">Qualsiasi mese</option>${mesi.map((m) => `<option value="${m}">${esc(monthName(m))}</option>`).join('')}</select></label>
-    <label class="campo">Tipo di viaggio<select name="tipo"><option value="">Tutte</option><option value="proposte">Proposte della settimana</option><option value="last-minute">Last minute</option><option value="lampo">Offerte lampo</option><option value="ponti">Ponti</option></select></label>
-    <label class="campo">Spesa massima<span class="input-euro"><input type="number" name="max" min="10" step="any" placeholder="100" inputmode="numeric"><span>€</span></span></label>
-    <button class="btn primario btn-grande" type="submit">Mostra le offerte</button>
-  </form>
-</section>
-
 <section class="sezione" aria-labelledby="nuoveTitle">
   <div class="riga-testa"><h2 id="nuoveTitle">Le ultime offerte controllate</h2><a class="link" href="/offerte">Vedi tutte${offers.length ? ` le ${offers.length}` : ''}</a></div>
   <p class="nota">Le più recenti per prime. Tocca "Vedi l'offerta" per gli orari dei voli, i link per prenotare e cosa fare in città. Con il cuore la salvi e la ritrovi dopo, in alto a destra.</p>

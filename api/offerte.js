@@ -12,7 +12,7 @@ const ORDINI = { prezzo: 'Prezzo più basso', data: 'Data di partenza', nuove: '
 
 // La spiegazione di ogni raccolta: cosa trovi e cosa succede quando scegli un'offerta
 const PASSI = {
-  '': [['Scegli', 'Filtra per città, mese o spesa massima: la pagina si aggiorna da sola.'], ['Apri l\'offerta', 'Con "Vedi l\'offerta" trovi orari dei voli, bagagli, hotel e cosa fare.'], ['Prenota o scrivimi', 'Prenoti da solo con i link, oppure mi scrivi su WhatsApp e ti aiuto io.']],
+  '': [['Guarda le offerte', 'Le sceglie e le controlla Andrea, una per una: prezzi verificati, voli diretti da Roma.'], ['Apri l\'offerta', 'Con "Vedi l\'offerta" trovi orari dei voli, bagagli, hotel e cosa fare.'], ['Prenota o scrivimi', 'Prenoti da solo con i link, oppure mi scrivi su WhatsApp e ti aiuto io.']],
   proposte: [['Ogni lunedì', 'Scegliamo i weekend migliori: volo serale, hotel in centro, cosa vedere.'], ['Prezzo controllato', 'Prima di pubblicarle ricontrolliamo volo e camera sul sito della compagnia e su Booking.'], ['Prenota o scrivimi', 'Prenoti con i link dell\'offerta, oppure mi scrivi e ti mando il PDF.']],
   'last-minute': [['Questo weekend', 'Solo voli diretti da Roma, andata venerdì sera e ritorno domenica sera.'], ['Aggiornati spesso', 'Li ricontrolliamo mercoledì, giovedì e venerdì: i posti finiscono in fretta.'], ['Decidi in fretta', 'Apri l\'offerta e verifica il prezzo sul sito della compagnia prima di pagare.']],
   lampo: [['Sotto il solito', 'Segnaliamo un weekend quando costa meno del suo prezzo abituale.'], ['Durano poco', 'Il prezzo può salire in poche ore: controllalo prima di prenotare.'], ['Scrivimi', 'Vuoi che controlli io? Scrivimi su WhatsApp dall\'offerta.']],
@@ -52,27 +52,20 @@ export default async function handler(req, res) {
   const minimo = list.length ? Math.min(...list.map(price)) : null;
   const h1 = nomeCitta ? `${r.h1}: ${nomeCitta}` : mese ? `${r.h1} a ${monthName(mese)}` : r.h1;
 
-  const filtri = r.privata ? '' : `<form class="card filtri" action="${path}" method="get" data-autosubmit>
-    <label class="campo">Dove<select name="citta"><option value="">Ovunque</option>${mete.map((o) => `<option value="${esc(o.citta_slug)}"${o.citta_slug === cittaSel ? ' selected' : ''}>${esc(o.citta)}</option>`).join('')}</select></label>
-    <label class="campo">Quando<select name="mese"><option value="">Qualsiasi mese</option>${mesi.map((m) => `<option value="${m}"${m === mese ? ' selected' : ''}>${esc(fmtMonth(m))}</option>`).join('')}</select></label>
-    <label class="campo">Spesa massima<span class="input-euro"><input type="number" name="max" min="10" step="any" value="${max || ''}" placeholder="nessun limite" inputmode="numeric"><span>€</span></span></label>
-    <label class="campo">Ordina per<select name="ordine">${Object.entries(ORDINI).map(([k, v]) => `<option value="${k}"${k === ordine ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
-    <noscript><button class="btn primario" type="submit">Filtra</button></noscript>
-    ${filtrata ? `<a class="filtri-reset largo" href="${path}">Togli i filtri e mostra tutto</a>` : ''}
-  </form>`;
+  // Niente modulo di ricerca: le offerte le sceglie Andrea. I parametri ?citta, ?mese, ?max restano validi per i vecchi link.
+
 
   const risultati = r.privata
     ? `<div class="offerte-griglia" data-saved-list>${list.map((o) => card(o, { oggi, foto: foto.get(o.citta_slug), hidden: true })).join('')}</div>
        <div data-saved-empty hidden>${empty('Non hai ancora salvato offerte. Tocca il cuore su un\'offerta per ritrovarla qui, anche domani.', '<a class="btn primario" href="/offerte">Guarda le offerte</a>')}</div>`
     : list.length
       ? `<p class="conteggio">${list.length} ${list.length === 1 ? 'offerta' : 'offerte'}${minimo != null ? `, la più economica a ${esc(euro(minimo))}` : ''}</p><div class="offerte-griglia">${list.map((o) => card(o, { oggi, foto: foto.get(o.citta_slug) })).join('')}</div>`
-      : empty(filtrata ? 'Nessuna offerta con questi filtri. Prova un altro mese o una spesa massima più alta.' : 'In questo momento non ci sono offerte in questa sezione. Le nuove arrivano anche sul canale WhatsApp e su Instagram: seguici, oppure iscriviti al radar qui sotto e ti scriviamo noi.',
-        `<a class="btn primario" href="${filtrata ? path : '/offerte'}">${filtrata ? 'Togli i filtri' : 'Guarda tutte le offerte'}</a>${nomeCitta ? ` <a class="btn" href="${cityPath(cittaSel)}">Calendario di ${esc(nomeCitta)}</a>` : ''}`);
+      : empty(filtrata ? 'In questo momento non ci sono offerte così. Guarda tutte le offerte, o iscriviti al radar qui sotto e ti scriviamo noi.' : 'In questo momento non ci sono offerte in questa sezione. Le nuove arrivano anche sul canale WhatsApp e su Instagram: seguici, oppure iscriviti al radar qui sotto e ti scriviamo noi.',
+        `<a class="btn primario" href="${filtrata ? path : '/offerte'}">Guarda tutte le offerte</a>${nomeCitta ? ` <a class="btn" href="${cityPath(cittaSel)}">Calendario di ${esc(nomeCitta)}</a>` : ''}`);
 
   const body = `
 ${intro({ crumbs: bc.html, titolo: h1, testo: esc(r.intro), passi: PASSI[r.slug] || PASSI[''] })}
 ${chips(tutte, oggi, r.slug)}
-${filtri}
 ${list.length || !ponti.length ? `<section class="sezione">${risultati}</section>` : ''}
 ${ponti.length ? `<section class="sezione" aria-labelledby="pontiTitle"><h2 id="pontiTitle">I prossimi ponti da Roma</h2><p class="nota">Le mete più economiche per ogni festa, con i voli diretti da Fiumicino e Ciampino. Controlliamo i prezzi il 1° e il 15 di ogni mese.</p>${pontiProssimi(ponti)}</section>` : ''}
 ${r.privata ? '' : avvisiForm({ citta: nomeCitta || '' })}`;
