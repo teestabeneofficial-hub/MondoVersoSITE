@@ -8,7 +8,7 @@ import {
   rest, daysBetween, fotoCitta, caricaCitta, fotoPerOfferte, sconto, num, isLastMinute, send, relTime,
 } from './_offerte.js';
 import { affiliato, campagna, cercaHotel, cercaEsperienze, cercaVoli } from './_affiliati.js';
-import { page, card, tipo, saveButton, avvisiForm, breadcrumbs, empty, waIcon, come, esperienze, guidaPratica } from './_layout.js';
+import { page, card, tipo, saveButton, avvisiForm, breadcrumbs, empty, waIcon, come, esperienze, guidaPratica, servizi } from './_layout.js';
 
 const ID_OK = /^[A-Za-z0-9][A-Za-z0-9-]{2,120}$/;
 const persone = (o) => Math.max(1, Number(o.persone) || 1);
@@ -187,6 +187,7 @@ ${haHotel ? `<section class="sezione" aria-labelledby="hotelTitle">
   </div><p class="nota">I posti con le recensioni migliori su Google. Toccane uno per aprirlo su Google Maps.</p></div>` : ''}
   ${x.citta && esperienze(x.citta.esperienze, o.citta, o.citta_slug) ? `<div class="card"><h3>Esperienze da prenotare</h3>${esperienze(x.citta.esperienze, o.citta, o.citta_slug)}</div>` : ''}
   ${x.citta && x.citta.guida && Object.keys(x.citta.guida).length ? `<div class="card"><h3>Prima di partire: la guida pratica di ${esc(o.citta)}</h3>${guidaPratica(x.citta.guida, o.citta)}</div>` : ''}
+  <div class="card"><h3>Utili per il viaggio</h3>${servizi()}</div>
   <div class="card">
     <h3>🗺️ Il programma ${sameDay ? 'della giornata' : 'del weekend'}, ora per ora: gratis</h3>
     <p class="nota">Hai prenotato con i nostri link? Rispondi a qualche domanda (cosa ti piace, con chi viaggi, il tuo hotel): ti mandiamo su WhatsApp o per email il programma in PDF, di solito entro 2 giorni.</p>

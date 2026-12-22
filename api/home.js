@@ -3,6 +3,7 @@
  * Prima spiega cos'è MondoVERSO e come si usa in tre passi, poi fa scegliere il tipo di viaggio,
  * poi mostra le offerte. Stile della Bacheca: schede bianche su azzurro chiaro.
  */
+import { KIWI } from './_affiliati.js';
 import {
   SITE, WHATSAPP, WHATSAPP_CHAT, INSTAGRAM, esc, euro, price, today, offerteValide, caricaCitta, fotoPerOfferte, perCitta, send, monthName, RACCOLTE,
 } from './_offerte.js';
@@ -84,6 +85,7 @@ ${mete.length ? `<section class="sezione" aria-labelledby="meteTitle">
   <div class="strumenti">
     <a class="card strumento" href="/calendario"><span class="ico" aria-hidden="true">📆</span><h3>Calendario prezzi</h3><p class="nota">Hai le date libere ma non sai quando conviene? Vedi a colpo d'occhio i weekend più economici dei prossimi mesi, città per città.</p><span class="btn">Apri il calendario</span></a>
     <a class="card strumento" href="/sorprendimi"><span class="ico" aria-hidden="true">🎲</span><h3>Sorprendimi</h3><p class="nota">Dici quanto vuoi spendere e quando: peschiamo a caso una meta tra le offerte di oggi. Scopri dove vai solo quando premi il pulsante.</p><span class="btn">Dove mi porti?</span></a>
+    <a class="card strumento" href="${KIWI}" target="_blank" rel="sponsored noopener"><span class="ico" aria-hidden="true">✈️</span><h3>Altri voli da Roma su Kiwi.com</h3><p class="nota">Cerchi una meta che non è tra le nostre offerte? Su Kiwi.com trovi le tariffe scontate da Roma, anche con voli di compagnie diverse. Link affiliato.</p><span class="btn">Cerca su Kiwi.com</span></a>
     <a class="card strumento" href="/guida"><span class="ico" aria-hidden="true">🗺️</span><h3>La guida del viaggio, gratis</h3><p class="nota">Hai prenotato con i nostri link? Rispondi a qualche domanda e ti mandiamo su WhatsApp il programma ora per ora.</p><span class="btn">Chiedi la guida</span></a>
   </div>
 </section>

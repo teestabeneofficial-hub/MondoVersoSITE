@@ -4,13 +4,13 @@
  * Stile della Bacheca MondoVERSO: azzurro chiaro, schede bianche con la foto in alto, Open Sans, pulsanti arancioni.
  * La usano le funzioni in api/ e lo script tools/statiche.mjs che rigenera le pagine fisse.
  */
-import { affiliato, campagna, fornitore } from './_affiliati.js';
+import { affiliato, campagna, fornitore, SERVIZI } from './_affiliati.js';
 import {
   SITE, SUPABASE_URL, WHATSAPP, WHATSAPP_CHAT, INSTAGRAM, EMAIL, esc, euro, price, priceNote, offerPath, cityPath, formula, fmtRange, fmtDay,
   nightsWord, relTime, isLastMinute, isDeal, sconto, num, RACCOLTE,
 } from './_offerte.js';
 
-export const VERSIONE_ASSET = '20261222e';
+export const VERSIONE_ASSET = '20261222f';
 // Stay22: trasforma da solo i link a Booking, Expedia, Hotels.com, Agoda, Trip.com, Vrbo e GetYourGuide in link affiliati
 const STAY22_ID = process.env.STAY22_LMA_ID || '6b2a68383af9d2595591dac6';
 
@@ -311,6 +311,12 @@ export function guidaPratica(g, citta) {
   if (!voci.length) return '';
   return `<div class="guida-pratica">${voci.map(([k, ico, titolo]) => `<details class="voce-guida"${k === 'documenti' || k === 'aeroporto' ? ' open' : ''}><summary><span aria-hidden="true">${ico}</span> ${esc(titolo)}</summary>${val(g[k])}</details>`).join('')}</div>
   ${Array.isArray(g.fonti) && g.fonti.length ? `<p class="nota">Informazioni controllate su fonti ufficiali${g.fonti.length ? ` (${g.fonti.slice(0, 3).map((u) => { try { return `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace(/^www\./, ''))}</a>`; } catch (e) { return ''; } }).filter(Boolean).join(', ')})` : ''}. Prima di partire ricontrolla documenti e regole su <a href="https://www.viaggiaresicuri.it" target="_blank" rel="noopener">viaggiaresicuri.it</a>.</p>` : ''}`;
+}
+
+// Servizi utili per il viaggio (link affiliati Travelpayouts)
+export function servizi() {
+  return `<div class="servizi">${SERVIZI.map((s) => `<a class="servizio" href="${esc(s.url)}" target="_blank" rel="sponsored noopener"><span class="ico" aria-hidden="true">${s.ico}</span><span><b>${esc(s.nome)}</b><small>${esc(s.testo)}</small></span></a>`).join('')}</div>
+  <p class="nota">Link affiliati: se prenoti da qui, il sito ci riconosce una piccola commissione e tu paghi lo stesso prezzo.</p>`;
 }
 
 export function empty(text, extra = '') {

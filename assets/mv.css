@@ -117,7 +117,7 @@ a.scelta .quante { color: var(--arancio-ink); font-weight: 700; }
 .cerca { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: end; }
 .cerca .btn { grid-column: 1 / -1; }
 @media (max-width: 620px) { .cerca { grid-template-columns: 1fr 1fr; } }
-label.campo { display: grid; gap: 4px; font-weight: 700; font-size: 14px; min-width: 0; }
+label.campo { display: grid; gap: 4px; font-weight: 700; font-size: 14px; min-width: 0; align-content: start; }
 label.campo small { font-weight: 400; color: var(--muted); font-size: 12.5px; }
 input[type=text], input[type=email], input[type=tel], input[type=number], select, textarea { width: 100%; font: 16px var(--font); color: var(--fg); background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; min-height: 44px; }
 textarea { min-height: 110px; }
@@ -181,7 +181,7 @@ a.card.meta:hover { border-color: var(--azzurro); }
 .lista-citta span { color: var(--muted); }
 
 /* Strumenti */
-.strumenti { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.strumenti { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 860px) { .strumenti { grid-template-columns: 1fr; } }
 a.card.strumento { text-decoration: none; color: inherit; align-content: start; }
 a.card.strumento .ico { font-size: 28px; line-height: 1; }
@@ -365,6 +365,13 @@ a.giorno small { font-size: 11px; }
 .voce-guida[open] summary::after { content: "−"; }
 .voce-guida p, .voce-guida ul { font-size: 14.5px; color: var(--fg); margin: 0 0 12px; }
 .voce-guida ul { padding-left: 18px; display: grid; gap: 4px; }
+
+/* Servizi utili (link affiliati) */
+.servizi { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.servizio { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--fg); text-decoration: none; min-height: 44px; }
+.servizio:hover { border-color: var(--azzurro); }
+.servizio .ico { font-size: 22px; }
+.servizio small { display: block; color: var(--muted); font-size: 13px; }
 
 /* Chi c'è dietro */
 .card.chi { grid-template-columns: 96px minmax(0, 1fr); align-items: start; gap: 18px; }

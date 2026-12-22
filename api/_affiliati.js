@@ -5,6 +5,17 @@
 // le ricerche dei voli aprono Kayak tramite Stay22 (category=flight), che paga MondoVERSO sulle prenotazioni.
 
 export const STAY22_AID = process.env.STAY22_AID || 'mondoverso';
+
+// Tutti i link affiliati di MondoVERSO in un posto solo.
+// Stay22 (codice "mondoverso"): hotel, esperienze GetYourGuide, ricerche voli Kayak → funzioni qui sotto.
+// Travelpayouts: link brevi già pronti, creati da Andre nel suo account.
+export const KIWI = 'https://kiwi.tpx.gr/OncimOIu';           // Kiwi.com: voli scontati da Roma
+export const SERVIZI = [                                       // servizi utili per il viaggio (Travelpayouts)
+  { nome: 'Airalo', ico: '📱', testo: 'eSIM per internet all\'estero, senza costi di roaming', url: 'https://airalo.tpx.gr/OPVeiRJJ' },
+  { nome: 'Welcome Pickups', ico: '🚕', testo: 'Transfer prenotato dall\'aeroporto all\'hotel', url: 'https://tpx.gr/mYYGygma' },
+  { nome: 'Localrent', ico: '🚗', testo: 'Noleggio auto da agenzie locali', url: 'https://localrent.tpx.gr/h3UvqhF8' },
+  { nome: 'Kiwi.com', ico: '✈️', testo: 'Altri voli scontati in partenza da Roma', url: KIWI },
+];
 const ALLEZ = 'https://www.stay22.com/allez/';
 
 // Dominio del sito di prenotazione → nome del fornitore per Stay22
