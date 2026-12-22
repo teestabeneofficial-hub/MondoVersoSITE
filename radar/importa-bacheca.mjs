@@ -112,6 +112,23 @@ async function main() {
     await sb('citta?on_conflict=slug', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: citta });
     nota(`Guide ed esperienze aggiornate: ${citta.map((c) => `${c.nome} (${c.esperienze.length})`).join(', ')}.`);
   }
+  // Offerte e calendari pubblicati dalla scheda Radar della Bacheca: sono già nel formato del sito
+  const togli = (r) => { const x = Object.assign({}, r); delete x.tipo; delete x.salvato; return x; };
+  const dalRadar = (Array.isArray(dati.righe) ? dati.righe : []).filter((r) => r && r.id && r.citta_slug && String(r.ritorno) >= adesso).map(togli);
+  if (dalRadar.length) {
+    await sb('offerte?on_conflict=id', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: dalRadar });
+    const nuove = [...new Map(dalRadar.map((r) => [r.citta_slug, { slug: r.citta_slug, nome: r.citta, paese: r.paese || null }])).values()];
+    try { await sb('citta?on_conflict=slug', { method: 'POST', headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' }, body: nuove }); } catch (e) { /* le città che ci sono già restano */ }
+    nota(`Dal Radar della Bacheca: ${dalRadar.map((r) => `${r.citta} ${r.totale || r.prezzo_volo} €`).join(', ')}.`);
+  }
+  for (const c of (Array.isArray(dati.calendari) ? dati.calendari : [])) {
+    const righeCal = (c.righe || []).filter((r) => r && r.id && String(r.data) >= adesso);
+    if (!c.citta_slug || !c.formula || !c.origine || !righeCal.length) continue;
+    await sb(`calendario?citta_slug=eq.${encodeURIComponent(c.citta_slug)}&formula=eq.${encodeURIComponent(c.formula)}&origine=eq.${encodeURIComponent(c.origine)}`, { method: 'DELETE' });
+    await sb('calendario?on_conflict=id', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: righeCal });
+    nota(`Calendario dal Radar: ${c.citta_slug} (${righeCal.length} date).`);
+  }
+  await sb(`calendario?data=lt.${adesso}`, { method: 'DELETE' });
   await sb(`offerte?ritorno=lt.${adesso}`, { method: 'DELETE' });
   nota(`Pubblicate ${righe.length} offerte: ${righe.map((r) => `${r.citta} ${r.totale || r.prezzo_volo} €`).join(', ') || 'nessuna'}.`);
 }
