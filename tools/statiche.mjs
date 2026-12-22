@@ -95,7 +95,7 @@ const pagine = {
 <li><strong>Offerte salvate:</strong> restano solo nel tuo browser, su questo dispositivo. Non le riceviamo.</li>
 </ul>
 <h2>Chi ci aiuta</h2>
-<p>I dati sono conservati da Supabase e il sito è ospitato da Vercel. I caratteri vengono da Google Fonts e le foto delle città da Wikipedia (Wikimedia): questi servizi ricevono l'indirizzo IP del tuo dispositivo per mostrarti i contenuti.</p>
+<p>I dati sono conservati da Supabase e il sito è ospitato da Vercel. I caratteri vengono da Google Fonts, che riceve l'indirizzo IP del tuo dispositivo per mostrarti i caratteri. Le foto delle città vengono da Pixabay, ma le serviamo dal nostro sito: Pixabay non riceve i tuoi dati.</p>
 <h2>Link affiliati</h2>
 <p>Quando premi un link verso un partner (per esempio Booking, una compagnia aerea o un sito di esperienze), passi sul suo sito e valgono la sua informativa e i suoi cookie. Se prenoti, il partner può riconoscerci una commissione: non riceviamo i tuoi dati di pagamento.</p>
 <h2>Per quanto tempo</h2>
@@ -109,7 +109,7 @@ const pagine = {
 <p class="fine">Ultimo aggiornamento: [DATA].</p>
 <p>MondoVERSO non usa cookie di profilazione né statistiche. Nel tuo browser salviamo solo le offerte che salvi con il cuore, per mostrartele di nuovo. Per questo non ti chiediamo il consenso.</p>
 <h2>Servizi esterni</h2>
-<p>Per mostrarti i caratteri e le foto delle città il browser contatta Google Fonts e Wikimedia. Quando premi un link verso un partner (compagnie aeree, Booking, siti di esperienze), sul suo sito valgono i suoi cookie e la sua informativa.</p>
+<p>Per mostrarti i caratteri il browser contatta Google Fonts. Le foto delle città (da Pixabay) arrivano dal nostro sito. Quando premi un link verso un partner (compagnie aeree, Booking, siti di esperienze), sul suo sito valgono i suoi cookie e la sua informativa.</p>
 <p>Se in futuro aggiungeremo statistiche, te lo chiederemo prima con un avviso.</p>`),
   },
   'termini.html': {

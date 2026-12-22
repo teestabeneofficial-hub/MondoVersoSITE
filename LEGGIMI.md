@@ -42,8 +42,10 @@ portano alla pagina iniziale.
 
 - Le pagine sono generate dal server (cartella `api/`) e restano in cache 5 minuti:
   un'offerta pubblicata dal radar compare sul sito entro 5 minuti.
-- Le foto delle città: se nella tabella `citta` c'è una foto, si usa quella; altrimenti la foto
-  della voce di Wikipedia della città.
+- Le foto delle città vengono da **Pixabay**: su Vercel, *Settings*, *Environment Variables*, aggiungi
+  `PIXABAY_KEY` con la tua chiave (la trovi su pixabay.com/api/docs quando sei entrato), poi
+  *Redeploy*. Il sito scarica una foto per città e la tiene in cache 30 giorni: Pixabay non permette
+  di collegare le sue immagini per sempre. Se nella tabella `citta` metti una foto tua, vince quella.
 - I moduli "Avvisami quando scende" scrivono nella tabella `avvisi`.
 - Le pagine fisse (guida, privacy...) si rigenerano con `node tools/statiche.mjs` se cambi i testi
   in quel file. Nelle pagine legali restano da completare `[DATA]` e `[INDIRIZZO]`.

@@ -115,7 +115,7 @@ ${luoghi.length || consigli.length ? `<section class="section">
   <div class="wrap narrow">
     <h2>Domande su Roma – ${esc(nome)}</h2>
     ${faq(domande)}
-    ${foto && foto.pagina ? `<p class="fine-print">Foto: <a href="${esc(foto.pagina)}" target="_blank" rel="noopener">Wikipedia</a>.</p>` : ''}
+    ${foto && foto.credito ? `<p class="fine-print">Foto: <a href="${esc(foto.pagina)}" target="_blank" rel="noopener">${esc(foto.credito)}</a>.</p>` : ''}
   </div>
 </section>
 

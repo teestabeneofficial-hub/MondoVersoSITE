@@ -112,35 +112,15 @@ export async function offerteValide(filtro = '') {
 export const caricaCitta = () => rest('citta?select=slug,nome,paese,intro,foto,luoghi,consigli');
 export const caricaCalendario = (filtro = '') => rest(`calendario?select=*&data=gte.${today()}&origine=in.(${ROMA})${filtro}&order=data.asc&limit=3000`);
 
-/* Foto delle città: quella salvata nella tabella "citta", altrimenti quella della voce di Wikipedia.
-   Le foto restano in memoria finché la funzione è attiva, e le pagine sono in cache sulla rete di Vercel. */
-const FOTO = new Map();
-const thumb = (u, w) => (u && /\/thumb\//.test(u) ? u.replace(/\/\d+px-/, `/${w}px-`) : u);
-async function wiki(titolo) {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 2500);
-  try {
-    const r = await fetch(`https://it.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(titolo)}`, {
-      headers: { 'User-Agent': `MondoVERSO/2.0 (${SITE}; ${EMAIL})`, Accept: 'application/json' }, signal: ctrl.signal });
-    if (!r.ok) return null;
-    const j = await r.json();
-    if (j.type === 'disambiguation' || !j.thumbnail) return null;
-    return { foto: thumb(j.thumbnail.source, 960), grande: thumb(j.thumbnail.source, 1280), credito: 'Wikipedia', pagina: j.content_urls && j.content_urls.desktop ? j.content_urls.desktop.page : '' };
-  } catch (e) {
-    return null;
-  } finally {
-    clearTimeout(timer);
-  }
-}
+/* Foto delle città: quella salvata nella tabella "citta" (se l'hai scelta tu), altrimenti quella di Pixabay,
+   servita dal sito stesso su /foto/<città>.jpg (vedi api/foto.js). Senza la chiave PIXABAY_KEY niente foto. */
 export async function fotoCitta(nome, paese, salvata) {
-  if (salvata && /^https?:\/\//.test(salvata)) return { foto: salvata, grande: salvata, credito: '' };
-  const k = `${nome}|${paese || ''}`;
-  if (FOTO.has(k)) return FOTO.get(k);
-  if (process.env.MV_NO_WIKI) return null;
-  let f = await wiki(nome);
-  if (!f && paese) f = await wiki(`${nome} (${paese})`);
-  FOTO.set(k, f);
-  return f;
+  if (salvata && /^https?:\/\//.test(salvata) && !/wikimedia|wikipedia/.test(salvata)) return { foto: salvata, grande: salvata, credito: '' };
+  if (!process.env.PIXABAY_KEY && !process.env.MV_FOTO_PROVA) return null;
+  const slug = slugify(nome);
+  if (!slug) return null;
+  const u = `${process.env.MV_FOTO_PROVA || SITE}/foto/${slug}.jpg`;
+  return { foto: u, grande: u, credito: 'Pixabay', pagina: 'https://pixabay.com/' };
 }
 // Le foto di tutte le città di un elenco di offerte, in parallelo
 export async function fotoPerOfferte(offers, citta) {

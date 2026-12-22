@@ -123,7 +123,7 @@ export function footer() {
     </ul></nav>
   </div>
   <div class="wrap foot-note">
-    <p>Alcuni link sono affiliati: se prenoti da lì, MondoVERSO riceve una piccola commissione e tu paghi lo stesso prezzo. I prezzi sono controllati al momento della pubblicazione e possono cambiare sul sito della compagnia o dell'hotel. Le foto delle città vengono da Wikipedia. Scrivici: <a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>.</p>
+    <p>Alcuni link sono affiliati: se prenoti da lì, MondoVERSO riceve una piccola commissione e tu paghi lo stesso prezzo. I prezzi sono controllati al momento della pubblicazione e possono cambiare sul sito della compagnia o dell'hotel. Le foto delle città vengono da Pixabay. Scrivici: <a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>.</p>
   </div>
 </footer>`;
 }

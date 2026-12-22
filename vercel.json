@@ -18,7 +18,8 @@
     { "source": "/calendario", "destination": "/api/calendario" },
     { "source": "/sorprendimi", "destination": "/api/sorprendimi" },
     { "source": "/feed.xml", "destination": "/api/feed" },
-    { "source": "/sitemap.xml", "destination": "/api/sitemap" }
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/foto/:slug", "destination": "/api/foto?slug=:slug" }
   ],
   "headers": [
     {
