@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-22T18:14:06+01:00",
+  "aggiornato": "2026-12-25T12:13:52+01:00",
   "adulti": 2,
   "offerte": [
     {
@@ -316,6 +316,74 @@
       "andata": "2027-01-08",
       "ritorno": "2027-01-10",
       "meta": {
+        "citta": "Milano",
+        "paese": "Italia",
+        "voli": {
+          "andata": {
+            "a": "LIN",
+            "arrivo": "2027-01-08T20:15",
+            "compagnia": "ITA",
+            "da": "FCO",
+            "link": "https://www.google.com/travel/flights/search?tfs=CBwQAhogEgoyMDI3LTAxLTA4KABqBwgBEgNGQ09yBwgBEgNMSU5AAUABSAFwAYIBCwj___________8BmAEC&hl=it&curr=EUR&gl=IT",
+            "livello": "typical",
+            "numero": "AZ2056",
+            "partenza": "2027-01-08T19:00",
+            "prezzoPersona": 74.5,
+            "sulSitoCompagnia": false,
+            "tipicoMaxPersona": 90,
+            "tipicoMinPersona": 55
+          },
+          "ritorno": {
+            "a": "FCO",
+            "arrivo": "2027-01-10T22:10",
+            "compagnia": "ITA",
+            "da": "LIN",
+            "link": "https://www.google.com/travel/flights/search?tfs=CBwQAhogEgoyMDI3LTAxLTEwKABqBwgBEgNMSU5yBwgBEgNGQ09AAUABSAFwAYIBCwj___________8BmAEC&hl=it&curr=EUR&gl=IT",
+            "livello": "typical",
+            "numero": "AZ2125",
+            "partenza": "2027-01-10T21:00",
+            "prezzoPersona": 52.5,
+            "sulSitoCompagnia": false,
+            "tipicoMaxPersona": 67.5,
+            "tipicoMinPersona": 52.5
+          },
+          "trolleyIncluso": true
+        },
+        "hotel": {
+          "camera": "camera matrimoniale o doppia (economy)",
+          "camere": 1,
+          "cancellazione": false,
+          "fonte": "Booking.com, prezzo reale per queste date, rilevato il 25/12; più tasse indicate da Booking (circa 27 € per il soggiorno)",
+          "foto": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/902987526.webp?k=1bf793bfc3a6717713b8d0d294aacc50d735c927f9d25242900e28da2b51aa39&o=",
+          "link": "https://www.booking.com/hotel/it/city-center-house.html?checkin=2027-01-08&checkout=2027-01-10&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR",
+          "nome": "City center House",
+          "notti": 2,
+          "prezzoNotte": 38.18,
+          "recensioni": 26,
+          "rilevato": "2026-12-25",
+          "stima": false,
+          "totalePersona": 38.18,
+          "totaleSoggiorno": 76.36,
+          "voto": 8,
+          "zona": "Via Alvise Cadamosto, 6, Stazione Centrale, Milano · 2,1 km dal centro · stazione Porta Venezia a 300 metri"
+        },
+        "pacchettoPersona": 165.18,
+        "prezzoPersona": 127,
+        "daVedere": [
+          "Duomo e terrazze",
+          "Galleria Vittorio Emanuele II",
+          "Cenacolo di Leonardo",
+          "Aperitivo sui Navigli",
+          "Risotto alla milanese"
+        ],
+        "sogliaMotivo": "Il 20% dei 15 prezzi visti per weekend dello stesso periodo è sotto questa cifra."
+      }
+    },
+    {
+      "fonte": "avviso",
+      "andata": "2027-01-08",
+      "ritorno": "2027-01-10",
+      "meta": {
         "citta": "Parigi",
         "paese": "Francia",
         "voli": {
@@ -540,6 +608,74 @@
           "quando": "2026-12-18T07:12:00+01:00",
           "variazione": 17.14
         }
+      }
+    },
+    {
+      "fonte": "avviso",
+      "andata": "2027-01-15",
+      "ritorno": "2027-01-17",
+      "meta": {
+        "citta": "Londra",
+        "paese": "Regno Unito",
+        "voli": {
+          "andata": {
+            "a": "STN",
+            "arrivo": "2027-01-15T21:15",
+            "compagnia": "Ryanair",
+            "da": "CIA",
+            "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-01-15&dateIn=&isConnectedFlight=false&isReturn=false&discount=0&promoCode=&originIata=CIA&destinationIata=STN&tpAdults=2&tpTeens=0&tpChildren=0&tpInfants=0&tpStartDate=2027-01-15&tpEndDate=&tpDiscount=0&tpPromoCode=&tpOriginIata=CIA&tpDestinationIata=STN",
+            "livello": "typical",
+            "numero": "FR2509",
+            "partenza": "2027-01-15T19:35",
+            "prezzoPersona": 20,
+            "sulSitoCompagnia": true,
+            "tipicoMaxPersona": 132.5,
+            "tipicoMinPersona": 17.5
+          },
+          "ritorno": {
+            "a": "FCO",
+            "arrivo": "2027-01-18T01:20",
+            "compagnia": "Wizz Air",
+            "da": "LTN",
+            "link": "https://www.wizzair.com/it-it/booking/select-flight/LTN/FCO/2027-01-17/null/2/0/0/null",
+            "livello": "typical",
+            "numero": "W46006",
+            "partenza": "2027-01-17T21:45",
+            "prezzoPersona": 34.5,
+            "sulSitoCompagnia": true,
+            "tipicoMaxPersona": 50,
+            "tipicoMinPersona": 25
+          },
+          "trolleyIncluso": false
+        },
+        "hotel": {
+          "camera": "camera matrimoniale con bagno privato",
+          "camere": 1,
+          "cancellazione": false,
+          "fonte": "Booking.com, prezzo reale per queste date, rilevato il 25/12; a 5,5 km dal centro (oltre i 5 km: nei risultati nessuna camera privata più vicina sotto gli 80 € a notte), metro Stepney Green a 400 m; più tasse indicate da Booking (circa 25 € per il soggiorno)",
+          "foto": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/940828993.webp?k=38e0c9de3b3c0a0215239126bc9067b83edf79065aece9d26193dc753a43650b&o=",
+          "link": "https://www.booking.com/hotel/gb/ensuite-rooms-london.html?checkin=2027-01-15&checkout=2027-01-17&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR",
+          "nome": "The Whitechapel Residence",
+          "notti": 2,
+          "prezzoNotte": 62.76,
+          "recensioni": 78,
+          "rilevato": "2026-12-25",
+          "stima": false,
+          "totalePersona": 62.76,
+          "totaleSoggiorno": 125.51,
+          "voto": 8.2,
+          "zona": "E1 4UT 5a Asembly Passage, Tower Hamlets, Londra · 5,5 km dal centro · stazione Stepney Green a 400 metri"
+        },
+        "pacchettoPersona": 117.26,
+        "prezzoPersona": 54.5,
+        "daVedere": [
+          "British Museum",
+          "Tower of London e Tower Bridge",
+          "Borough Market",
+          "Camden Town",
+          "Fish and chips"
+        ],
+        "sogliaMotivo": "Il 20% degli 11 prezzi visti per weekend dello stesso periodo è sotto questa cifra."
       }
     },
     {
