@@ -1,239 +1,219 @@
 {
-  "aggiornato": "2026-12-25T12:13:52+01:00",
+  "aggiornato": "2026-12-28T12:13:49+01:00",
   "adulti": 2,
   "offerte": [
     {
       "fonte": "settimana",
-      "andata": "2027-01-08",
-      "ritorno": "2027-01-10",
+      "andata": "2027-01-15",
+      "ritorno": "2027-01-17",
       "meta": {
-        "citta": "Londra",
-        "paese": "Regno Unito",
+        "citta": "Palermo",
+        "paese": "Italia",
         "voli": {
           "andata": {
-            "a": "STN",
-            "arrivo": "2027-01-08T21:15",
-            "compagnia": "Ryanair",
-            "da": "CIA",
-            "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-01-08&dateIn=&isConnectedFlight=false&isReturn=false&discount=0&promoCode=&originIata=CIA&destinationIata=STN&tpAdults=2&tpTeens=0&tpChildren=0&tpInfants=0&tpStartDate=2027-01-08&tpEndDate=&tpDiscount=0&tpPromoCode=&tpOriginIata=CIA&tpDestinationIata=STN",
+            "a": "PMO",
+            "arrivo": "2027-01-15T21:50",
+            "compagnia": "Wizz Air",
+            "da": "FCO",
+            "link": "https://www.wizzair.com/it-it/booking/select-flight/FCO/PMO/2027-01-15/null/2/0/0/null",
             "livello": "typical",
-            "numero": "FR 2509",
-            "partenza": "2027-01-08T19:35",
-            "prezzoPersona": 28,
+            "numero": "W4 6255",
+            "partenza": "2027-01-15T20:40",
+            "prezzoPersona": 36,
             "sulSitoCompagnia": true,
-            "tipicoMaxPersona": 135,
-            "tipicoMinPersona": 17.5
+            "tipicoMaxPersona": 32.5,
+            "tipicoMinPersona": 12.5
           },
-          "cercaInsieme": "https://www.google.com/travel/flights?hl=it&curr=EUR&q=Flights%20to%20Londra%20from%20Roma%20on%202027-01-08%20through%202027-01-10",
+          "cercaInsieme": "https://www.google.com/travel/flights?hl=it&curr=EUR&q=Flights%20to%20Palermo%20from%20Rome%20on%202027-01-15%20through%202027-01-17",
           "ritorno": {
             "a": "FCO",
-            "arrivo": "2027-01-11T01:20",
-            "compagnia": "Wizz Air",
-            "da": "LTN",
-            "link": "https://www.wizzair.com/it-it/booking/select-flight/LTN/FCO/2027-01-10/null/2/0/0/null",
+            "arrivo": "2027-01-18T00:45",
+            "compagnia": "Ryanair",
+            "da": "PMO",
+            "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-01-17&dateIn=&isConnectedFlight=false&isReturn=false&discount=0&promoCode=&originIata=PMO&destinationIata=FCO&tpAdults=2&tpTeens=0&tpChildren=0&tpInfants=0&tpStartDate=2027-01-17&tpEndDate=&tpDiscount=0&tpPromoCode=&tpOriginIata=PMO&tpDestinationIata=FCO",
             "livello": "typical",
-            "numero": "W4 6006",
-            "partenza": "2027-01-10T21:45",
-            "prezzoPersona": 48,
+            "numero": "FR 4905",
+            "partenza": "2027-01-17T23:30",
+            "prezzoPersona": 15,
             "sulSitoCompagnia": true,
-            "tipicoMaxPersona": 50,
+            "tipicoMaxPersona": 62.5,
+            "tipicoMinPersona": 12.5
+          },
+          "totalePersona": 51,
+          "trolleyIncluso": false
+        },
+        "hotel": {
+          "camera": "camera doppia",
+          "camere": 1,
+          "cancellazione": false,
+          "fonte": "Booking.com, prezzo reale per queste date, rilevato il 28/12",
+          "foto": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/890230194.webp?k=720a5d0700a296f8a1f65681140138cc2db24d4bce77e303aa6f7be8b7e45d11&o=",
+          "link": "https://www.booking.com/hotel/it/bella-vita-palermo.html?checkin=2027-01-15&checkout=2027-01-17&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR",
+          "nome": "Bella Vita Palermo",
+          "notti": 2,
+          "prezzoNotte": 39.77,
+          "recensioni": 444,
+          "rilevato": "2026-12-28",
+          "stima": false,
+          "totalePersona": 39.77,
+          "totaleSoggiorno": 79.53,
+          "voto": 8.4,
+          "zona": "Via Giovanni Naso 16, Albergaria (mercato di Ballarò), 1,2 km dal centro, 10 minuti a piedi dalla Stazione Centrale"
+        },
+        "daVedere": [
+          "Cappella Palatina",
+          "Mercato di Ballarò",
+          "Cattedrale e i tetti",
+          "Teatro Massimo",
+          "Duomo di Monreale"
+        ],
+        "perche": "Volo diretto la sera a 51 € a persona andata e ritorno e B&B a due passi da Ballarò a meno di 40 € a notte. Gennaio è il mese giusto per lo street food e i mosaici arabo-normanni senza folla, con 15-16 gradi.",
+        "rilevato": "2026-12-28T07:52:00+01:00"
+      }
+    },
+    {
+      "fonte": "settimana",
+      "andata": "2027-01-15",
+      "ritorno": "2027-01-17",
+      "meta": {
+        "citta": "Zurigo",
+        "paese": "Svizzera",
+        "voli": {
+          "andata": {
+            "a": "ZRH",
+            "arrivo": "2027-01-15T21:20",
+            "compagnia": "easyJet",
+            "da": "FCO",
+            "link": "https://www.easyjet.com/deeplink?lang=IT&dep=FCO&dest=ZRH&dd=2027-01-15&apax=2&cpax=0&ipax=0",
+            "livello": "typical",
+            "numero": "U2 2971",
+            "partenza": "2027-01-15T19:40",
+            "prezzoPersona": 27,
+            "sulSitoCompagnia": true,
+            "tipicoMaxPersona": 102.5,
             "tipicoMinPersona": 25
           },
-          "totalePersona": 76,
+          "cercaInsieme": "https://www.google.com/travel/flights?hl=it&curr=EUR&q=Flights%20to%20Zurich%20from%20Rome%20on%202027-01-15%20through%202027-01-17",
+          "ritorno": {
+            "a": "FCO",
+            "arrivo": "2027-01-17T23:30",
+            "compagnia": "easyJet",
+            "da": "ZRH",
+            "link": "https://www.easyjet.com/deeplink?lang=IT&dep=ZRH&dest=FCO&dd=2027-01-17&apax=2&cpax=0&ipax=0",
+            "livello": "typical",
+            "numero": "U2 2972",
+            "partenza": "2027-01-17T21:55",
+            "prezzoPersona": 32.5,
+            "sulSitoCompagnia": true,
+            "tipicoMaxPersona": 67.5,
+            "tipicoMinPersona": 30
+          },
+          "totalePersona": 59.5,
           "trolleyIncluso": false
         },
         "hotel": {
-          "camera": "Camera Matrimoniale",
+          "alternativa": {
+            "link": "https://www.booking.com/hotel/ch/joyn-zurich.html?checkin=2027-01-15&checkout=2027-01-17&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR",
+            "nome": "Radisson Hotel & Suites Zurich",
+            "nota": "voto 8,1/10, 5,8 km dal centro a Opfikon, vicino all'aeroporto",
+            "prezzoNotte": 84.5,
+            "totalePersona": 84.5
+          },
+          "camera": "camera doppia",
           "camere": 1,
           "cancellazione": false,
-          "condizioni": "Non rimborsabile, pagamento online; prezzo con lo sconto Genius (accedendo a Booking.com)",
-          "fonte": "Booking.com, prezzo reale per queste date, rilevato il 21/12",
-          "foto": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/187991344.webp?k=374395e9be4d86bf0b8e3073169b2ec7879668a949191b3d1273f561b85ac28d&o=",
-          "link": "https://www.booking.com/hotel/gb/westbury.html?checkin=2027-01-08&checkout=2027-01-10&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR",
-          "nome": "Westbury Hotel",
+          "fonte": "Booking.com, prezzo reale per queste date, rilevato il 28/12",
+          "foto": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/371336733.webp?k=8f6536b9b4d838a50bdef4e7ee122336967ef8a155c29101adad5f846043ce13&o=",
+          "link": "https://www.booking.com/hotel/ch/meininger-zurich-greencity.html?checkin=2027-01-15&checkout=2027-01-17&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR",
+          "nome": "MEININGER Hotel Zürich Greencity",
           "notti": 2,
-          "prezzoNotte": 67.75,
-          "recensioni": 4441,
-          "rilevato": "2026-12-21",
+          "prezzoNotte": 98.11,
+          "recensioni": 8470,
+          "rilevato": "2026-12-28",
           "stima": false,
-          "totalePersona": 67.75,
-          "totaleSoggiorno": 135.5,
-          "voto": 8.3,
-          "zona": "22-24 Collingham Place, Kensington (Earl's Court), metro Gloucester Road a 500 m"
+          "totalePersona": 98.11,
+          "totaleSoggiorno": 196.21,
+          "voto": 8.2,
+          "zona": "Maneggstrasse 41, Wollishofen (Greencity), 3,8 km dal centro, S-Bahn S4 per Zürich HB"
         },
-        "pacchettoPersona": 143.75,
         "daVedere": [
-          "British Museum",
-          "Borough Market",
-          "Tower Bridge",
-          "Westminster e Big Ben",
-          "Saldi a Oxford Street"
+          "Città vecchia e Lindenhof",
+          "Grossmünster",
+          "Kunsthaus Zürich",
+          "Lindt Home of Chocolate",
+          "Uetliberg"
         ],
-        "perche": "I saldi di gennaio e i grandi musei gratuiti, con il volo a 76 € a persona e un hotel a Kensington a 68 € a notte la camera, raro per Londra. È l'unica capitale con voli diretti serali in tutte e due le direzioni a meno di 80 €.",
-        "rilevato": "2026-12-21T17:58:00+01:00",
-        "ricontrollo": {
-          "dopo": 143.75,
-          "nota": "Stessi voli: andata Ryanair FR 2509 scesa di 2 € (ora 28 €), ritorno Wizz Air W4 6006 invariato (48 €); camera \"Camera Matrimoniale\" del Westbury Hotel confermata ma salita a 67,75 € a notte (+4,93 €), non rimborsabile, prezzo con sconto Genius. Didascalie: aggiornati i prezzi in \"perché\" (volo 76 €, hotel 68 € a notte) e nella sintesi (76 € di volo); la \"Camera Doppia con Letti Singoli\" costa 66,41 € a notte con cancellazione gratuita fino al 7/1, se preferita.",
-          "prima": 140.82,
-          "quando": "2026-12-21T17:58:00+01:00",
-          "variazione": 2.93
-        }
+        "perche": "Voli easyJet serali a 59,50 € a persona andata e ritorno, in fondo alla fascia tipica di Google per questa tratta. Weekend d'inverno tra lago, città vecchia, fonduta e cioccolato, prima della folla dello sci.",
+        "rilevato": "2026-12-28T07:52:00+01:00"
       }
     },
     {
       "fonte": "settimana",
-      "andata": "2027-01-08",
-      "ritorno": "2027-01-10",
+      "andata": "2027-01-15",
+      "ritorno": "2027-01-17",
       "meta": {
-        "citta": "Madrid",
-        "paese": "Spagna",
+        "citta": "Atene",
+        "paese": "Grecia",
         "voli": {
           "andata": {
-            "a": "MAD",
-            "arrivo": "2027-01-09T00:05",
+            "a": "ATH",
+            "arrivo": "2027-01-15T22:25",
+            "compagnia": "Ryanair",
+            "da": "FCO",
+            "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-01-15&dateIn=&isConnectedFlight=false&isReturn=false&discount=0&promoCode=&originIata=FCO&destinationIata=ATH&tpAdults=2&tpTeens=0&tpChildren=0&tpInfants=0&tpStartDate=2027-01-15&tpEndDate=&tpDiscount=0&tpPromoCode=&tpOriginIata=FCO&tpDestinationIata=ATH",
+            "livello": "typical",
+            "numero": "FR 1198",
+            "partenza": "2027-01-15T19:25",
+            "prezzoPersona": 55,
+            "sulSitoCompagnia": true,
+            "tipicoMaxPersona": 95,
+            "tipicoMinPersona": 40
+          },
+          "cercaInsieme": "https://www.google.com/travel/flights?hl=it&curr=EUR&q=Flights%20to%20Athens%20from%20Rome%20on%202027-01-15%20through%202027-01-17",
+          "ritorno": {
+            "a": "FCO",
+            "arrivo": "2027-01-17T20:40",
             "compagnia": "ITA Airways",
-            "da": "FCO",
-            "link": "https://www.google.com/travel/flights/search?tfs=CBwQAhogEgoyMDI3LTAxLTA4KABqBwgBEgNGQ09yBwgBEgNNQURAAUABSAFwAYIBCwj___________8BmAEC&hl=it&curr=EUR&gl=IT",
+            "da": "ATH",
+            "link": "https://www.google.com/travel/flights/search?tfs=CBwQAhogEgoyMDI3LTAxLTE3KABqBwgBEgNBVEhyBwgBEgNGQ09AAUABSAFwAYIBCwj___________8BmAEC&hl=it&curr=EUR&gl=IT",
             "livello": "typical",
-            "numero": "AZ 64",
-            "partenza": "2027-01-08T21:30",
-            "prezzoPersona": 98.5,
+            "numero": "AZ 721",
+            "partenza": "2027-01-17T19:30",
+            "prezzoPersona": 106.5,
             "sulSitoCompagnia": false,
-            "tipicoMaxPersona": 90,
-            "tipicoMinPersona": 30
+            "tipicoMaxPersona": 135,
+            "tipicoMinPersona": 40
           },
-          "cercaInsieme": "https://www.google.com/travel/flights?hl=it&curr=EUR&q=Flights%20to%20Madrid%20from%20Roma%20on%202027-01-08%20through%202027-01-10",
-          "ritorno": {
-            "a": "FCO",
-            "arrivo": "2027-01-10T22:10",
-            "compagnia": "Ryanair",
-            "da": "MAD",
-            "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-01-10&dateIn=&isConnectedFlight=false&isReturn=false&discount=0&promoCode=&originIata=MAD&destinationIata=FCO&tpAdults=2&tpTeens=0&tpChildren=0&tpInfants=0&tpStartDate=2027-01-10&tpEndDate=&tpDiscount=0&tpPromoCode=&tpOriginIata=MAD&tpDestinationIata=FCO",
-            "livello": "typical",
-            "numero": "FR 9602",
-            "partenza": "2027-01-10T19:45",
-            "prezzoPersona": 61,
-            "sulSitoCompagnia": true,
-            "tipicoMaxPersona": 80,
-            "tipicoMinPersona": 22.5
-          },
-          "totalePersona": 159.5,
+          "totalePersona": 161.5,
           "trolleyIncluso": false
         },
         "hotel": {
-          "camera": "Camera Matrimoniale Deluxe",
+          "camera": "camera doppia",
           "camere": 1,
           "cancellazione": false,
-          "condizioni": "Non rimborsabile, pagamento online al momento della prenotazione",
-          "fonte": "Booking.com, prezzo reale per queste date, rilevato il 22/12",
-          "foto": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/935552861.webp?k=43e1f0010c3e19f7874743d8f44e9cbef39d180c45388cf8b55b531e925c743a&o=",
-          "link": "https://www.booking.com/hotel/es/hostal-filabres.html?checkin=2027-01-08&checkout=2027-01-10&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR",
-          "nome": "Hostal Filabres",
+          "fonte": "Booking.com, prezzo reale per queste date, rilevato il 28/12",
+          "foto": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/37798414.webp?k=5143df96df962c0b3c283fe1b2599a119aa016c57c91ac4c7e1ee654bab22223&o=",
+          "link": "https://www.booking.com/hotel/gr/minoa.html?checkin=2027-01-15&checkout=2027-01-17&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR",
+          "nome": "Minoa Athens Hotel",
           "notti": 2,
-          "prezzoNotte": 55.45,
-          "recensioni": 25,
-          "rilevato": "2026-12-22",
+          "prezzoNotte": 30.8,
+          "recensioni": 2482,
+          "rilevato": "2026-12-28",
           "stima": false,
-          "totalePersona": 55.45,
-          "totaleSoggiorno": 110.91,
-          "voto": 8,
-          "zona": "Calle de la Sierra de los Filabres 71, Puente de Vallecas, 4,1 km dal centro; metro Nueva Numancia (linea 1) a 250 m"
+          "totalePersona": 30.8,
+          "totaleSoggiorno": 61.6,
+          "voto": 8.3,
+          "zona": "Karolou 12, Omonoia, 1,5 km dal centro, metro Metaxourgio a 150 metri"
         },
-        "pacchettoPersona": 214.95,
         "daVedere": [
-          "Palacio Real",
-          "Prado gratis la sera",
-          "El Rastro",
-          "Mercado de San Miguel",
-          "Saldi in Gran Vía"
+          "Acropoli (gratis domenica)",
+          "Museo dell'Acropoli",
+          "Plaka e Anafiotika",
+          "Agorà Antica",
+          "Mercatino di Monastiraki"
         ],
-        "perche": "Le rebajas di gennaio sono appena partite (dal 7 gennaio) e il sabato sera il Prado è gratis dalle 18:00. Il volo non è economico, ma è l'unica altra meta con voli diretti serali sia all'andata sia al ritorno.",
-        "rilevato": "2026-12-22T15:47:00+01:00",
-        "ricontrollo": {
-          "dopo": 214.95,
-          "nota": "Stessi voli: andata ITA AZ 64 invariata (98,50 €), ritorno Ryanair FR 9602 salito di 2 € (ora 61 €); camera \"Camera Matrimoniale Deluxe\" dell'Hostal Filabres confermata a 55,45 € a notte (110,91 € in totale, invariato), non rimborsabile. Didascalie: solo prezzi e ora di rilevazione, le frasi restano vere.",
-          "prima": 212.96,
-          "quando": "2026-12-22T15:47:00+01:00",
-          "variazione": 1.99
-        }
-      }
-    },
-    {
-      "fonte": "settimana",
-      "andata": "2027-01-07",
-      "ritorno": "2027-01-10",
-      "meta": {
-        "citta": "Lisbona",
-        "paese": "Portogallo",
-        "voli": {
-          "andata": {
-            "a": "LIS",
-            "arrivo": "2027-01-07T21:50",
-            "compagnia": "TAP Air Portugal",
-            "da": "FCO",
-            "link": "https://www.google.com/travel/flights/search?tfs=CBwQAhogEgoyMDI3LTAxLTA3KABqBwgBEgNGQ09yBwgBEgNMSVNAAUABSAFwAYIBCwj___________8BmAEC&hl=it&curr=EUR&gl=IT",
-            "livello": "typical",
-            "numero": "TP 837",
-            "partenza": "2027-01-07T19:35",
-            "prezzoPersona": 104.5,
-            "sulSitoCompagnia": false,
-            "tipicoMaxPersona": 92.5,
-            "tipicoMinPersona": 27.5
-          },
-          "cercaInsieme": "https://www.google.com/travel/flights?hl=it&curr=EUR&q=Flights%20to%20Lisbona%20from%20Roma%20on%202027-01-07%20through%202027-01-10",
-          "ritorno": {
-            "a": "FCO",
-            "arrivo": "2027-01-10T23:59",
-            "compagnia": "Ryanair",
-            "da": "LIS",
-            "link": "https://www.ryanair.com/it/it/trip/flights/select?adults=2&teens=0&children=0&infants=0&dateOut=2027-01-10&dateIn=&isConnectedFlight=false&isReturn=false&discount=0&promoCode=&originIata=LIS&destinationIata=FCO&tpAdults=2&tpTeens=0&tpChildren=0&tpInfants=0&tpStartDate=2027-01-10&tpEndDate=&tpDiscount=0&tpPromoCode=&tpOriginIata=LIS&tpDestinationIata=FCO",
-            "livello": "typical",
-            "numero": "FR 9904",
-            "partenza": "2027-01-10T20:00",
-            "prezzoPersona": 107,
-            "sulSitoCompagnia": true,
-            "tipicoMaxPersona": 130,
-            "tipicoMinPersona": 30
-          },
-          "totalePersona": 211.5,
-          "trolleyIncluso": false
-        },
-        "hotel": {
-          "camera": "Suite",
-          "camere": 1,
-          "cancellazione": false,
-          "condizioni": "Non rimborsabile, pagamento online; prezzo con lo sconto Genius (serve accedere a Booking). La stessa Suite con cancellazione gratuita fino al 30/12 costa 60,71 € a notte",
-          "fonte": "Booking.com, prezzo reale per queste date, rilevato il 22/12",
-          "foto": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/191325127.webp?k=95b449b70705101707ea9492a59cbf5418091346ca588d456a65e43948c56ab5&o=",
-          "link": "https://www.booking.com/hotel/pt/guest-house-avenida-lisboa.html?checkin=2027-01-07&checkout=2027-01-10&group_adults=2&no_rooms=1&group_children=0&selected_currency=EUR",
-          "nome": "Guest House Avenida",
-          "notti": 3,
-          "prezzoNotte": 54.64,
-          "recensioni": 157,
-          "rilevato": "2026-12-22",
-          "stima": false,
-          "totalePersona": 81.96,
-          "totaleSoggiorno": 163.92,
-          "voto": 8.1,
-          "zona": "Rua Rodrigues Sampaio 50, Santo António, 1,1 km dal centro; metro Avenida (linea blu) a 400 m"
-        },
-        "pacchettoPersona": 293.46,
-        "daVedere": [
-          "Mosteiro dos Jerónimos",
-          "Castelo de São Jorge",
-          "Tram 28 e Alfama",
-          "Pastéis de Belém",
-          "Feira da Ladra"
-        ],
-        "perche": "Tre notti nella capitale più mite d'Europa a gennaio, con i saldi, la Feira da Ladra il sabato e i pastéis de nata di Belém. Il venerdì sera non ci sono voli diretti: si parte giovedì, e la suite con bagno privato a 55 € a notte compensa un volo caro.",
-        "rilevato": "2026-12-22T15:47:00+01:00",
-        "ricontrollo": {
-          "dopo": 293.46,
-          "nota": "Stessi voli: andata TAP TP 837 invariata (104,50 €), ritorno Ryanair FR 9904 sceso di 13 € (ora 107 €); camera \"Suite\" della Guest House Avenida confermata a 54,64 € a notte (163,92 € per 3 notti), ma questa tariffa è non rimborsabile con sconto Genius: la Suite con cancellazione gratuita fino al 30/12 costa 60,71 € a notte. Didascalie: nel blocco hotel e in daVerificare \"cancellazione gratuita\" → \"non rimborsabile\".",
-          "prima": 306.46,
-          "quando": "2026-12-22T15:47:00+01:00",
-          "variazione": -13
-        }
+        "perche": "Domenica 17 gennaio l'Acropoli è gratis (terza domenica del mese d'inverno): si risparmiano 30 € a persona. Hotel a Omonoia a 30,80 € a notte e una città viva anche d'inverno, con 12-15 gradi.",
+        "rilevato": "2026-12-28T07:52:00+01:00"
       }
     },
     {
@@ -758,6 +738,113 @@
     }
   ],
   "citta": {
+    "atene": {
+      "citta": "Atene",
+      "paese": "Grecia",
+      "esperienze": [
+        {
+          "descrizione": "Sali sull'Acropoli con il primo ingresso del mattino, prima della folla, con guida autorizzata anche in italiano.",
+          "durata": "2-4 ore",
+          "link": "https://www.getyourguide.com/it-it/atene-l91/tour-acropoli-e-partenone-a-primo-accesso-sconfiggi-la-folla-t466362/",
+          "prezzoDa": 34,
+          "recensioni": 2822,
+          "sito": "GetYourGuide",
+          "tipo": "tour",
+          "titolo": "Acropoli e Partenone all'apertura",
+          "voto": 4.8
+        },
+        {
+          "descrizione": "Le cariatidi e i marmi del Partenone a due passi dal colle, con audioguida sul telefono se la scegli.",
+          "durata": null,
+          "link": "https://www.getyourguide.com/it-it/atene-l91/biglietto-d-ingresso-salta-fila-al-museo-dell-acropoli-t450179/",
+          "prezzoDa": 26,
+          "recensioni": 3522,
+          "sito": "GetYourGuide",
+          "tipo": "museo",
+          "titolo": "Museo dell'Acropoli",
+          "voto": 4.4
+        },
+        {
+          "descrizione": "Assaggi dolci e salati tra il mercato centrale e le botteghe storiche, con una bevanda locale e le ricette da portare a casa.",
+          "durata": "4 ore",
+          "link": "https://www.getyourguide.com/it-it/atene-l91/atene-tour-a-piedi-del-cibo-di-strada-classico-con-6-degustazioni-t182324/",
+          "prezzoDa": 47,
+          "recensioni": 135,
+          "sito": "GetYourGuide",
+          "tipo": "cibo",
+          "titolo": "Tour gastronomico e mercato",
+          "voto": 5
+        },
+        {
+          "descrizione": "L'oracolo più famoso dell'antichità tra le montagne del Parnaso, in bus da Atene con guida.",
+          "durata": "10 ore",
+          "link": "https://www.getyourguide.com/it-it/atene-l91/tour-di-un-giorno-a-delfi-da-atene-t85056/",
+          "prezzoDa": 29,
+          "recensioni": 529,
+          "sito": "GetYourGuide",
+          "tipo": "gita",
+          "titolo": "Delfi in giornata",
+          "voto": 4.5
+        },
+        {
+          "descrizione": "Lungo la costa fino al Tempio di Poseidone, per vedere il sole calare sull'Egeo tra le colonne.",
+          "durata": "4 ore",
+          "link": "https://www.getyourguide.com/it-it/atene-l91/atene-capo-sounion-e-il-tempio-di-poseidone-al-tramonto-t56804/",
+          "prezzoDa": 18,
+          "recensioni": 2126,
+          "sito": "GetYourGuide",
+          "tipo": "sera",
+          "titolo": "Tramonto a Capo Sounion",
+          "voto": 4.5
+        }
+      ],
+      "guida": {
+        "aeroporto": [
+          {
+            "aeroporto": "ATH - Atene Eleftherios Venizelos",
+            "come": "Metro linea 3 (blu) fino a Syntagma e Monastiraki; in alternativa il bus express X95 per Syntagma, attivo 24 ore su 24.",
+            "durata": "circa 40 minuti in metro, circa 60 minuti in bus",
+            "nota": "Biglietto della metro alle macchinette in stazione; quello dell'X95 allo sportello tra le uscite 4 e 5 degli arrivi o a bordo. Metro ogni 30 minuti circa, dalle 6:30 alle 23:30: con gli arrivi serali tardi conviene l'X95 o il taxi.",
+            "prezzo": "Metro 10 € a persona, bus X95 6 €. Taxi a tariffa fissa: 35 € di giorno, 50 € da mezzanotte alle 5."
+          }
+        ],
+        "attenzione": [
+          "Borseggi sulla metro e nella folla di Monastiraki: zaino davanti e telefono in tasca chiusa.",
+          "Se uno sconosciuto simpatico ti invita a bere in un bar vicino a Syntagma, rifiuta: è una truffa nota con conti altissimi.",
+          "Taxi solo con tassametro acceso o a tariffa fissa dall'aeroporto; meglio prenotarli con un'app.",
+          "D'inverno l'Acropoli chiude presto nel pomeriggio: visitala la mattina e prenota l'orario."
+        ],
+        "cibo": [
+          "Souvlaki e gyros nella pita, nei chioschi intorno a piazza Monastiraki.",
+          "Mezze da dividere (tzatziki, melitzanosalata, polpette) nelle taverne di Psyrri.",
+          "Moussaka e piatti al forno nelle taverne tradizionali di Plaka.",
+          "Spanakopita e tyropita, le sfoglie con spinaci o formaggio, nei forni per colazione.",
+          "Loukoumades, frittelle al miele, nelle pasticcerie del centro."
+        ],
+        "documenti": "Carta d'identità elettronica (CIE) o passaporto, validi. Dal 3 agosto 2026 la carta d'identità cartacea non vale più per l'espatrio, anche se non è scaduta. Niente visto.",
+        "fonti": [
+          "https://www.aia.gr/en/traveller/transportation-airport/public-transportation-airport",
+          "https://www.thisisathens.org/acvb/getting-around/airport-transportation-metro-bus-taxi",
+          "https://www.oasa.gr/en/tickets/products/ath-ena-card/"
+        ],
+        "parole": [
+          "Kaliméra (ka-li-mè-ra) - Buongiorno",
+          "Efcharistó (ef-ha-ri-stò) - Grazie",
+          "Parakaló (pa-ra-ka-lò) - Per favore / Prego",
+          "Yiámas (ià-mas) - Salute (nel brindisi)"
+        ],
+        "prese": "Prese tipo C e F (Schuko), 230 V: entrano le spine piatte a 2 poli e le Schuko. Per la spina italiana a 3 poli in linea serve un adattatore.",
+        "quartieri": [
+          "Plaka: il borgo storico sotto l'Acropoli, romantico e tutto a piedi.",
+          "Monastiraki e Psyrri: mercatino, taverne e locali la sera, comodo per la metro dell'aeroporto.",
+          "Koukaki: tranquillo e autentico, vicino al Museo dell'Acropoli.",
+          "Syntagma: centrale, ben collegato e capolinea del bus X95."
+        ],
+        "soldi": "Euro. Carte accettate quasi ovunque, ma tieni qualche contante per chioschi e taverne piccole. La mancia non è obbligatoria: si arrotonda o si lascia il 5-10% se il servizio è stato buono.",
+        "telefono": "Paese UE: il roaming costa come in Italia, con le soglie del tuo piano. Controlla solo i limiti di traffico dati all'estero.",
+        "trasporti": "Il centro storico (Plaka, Monastiraki, Acropoli) si gira a piedi; per il resto metro, tram e bus. Per un weekend conviene il biglietto turistico 3 giorni da 20 €, che comprende anche l'andata e ritorno dall'aeroporto. Biglietto singolo da 90 minuti 1,20 €, giornaliero 4,10 € (secondo OASA)."
+      }
+    },
     "barcellona": {
       "citta": "Barcellona",
       "paese": "Spagna",
